@@ -100,6 +100,13 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   letter-spacing: .146em; text-transform: uppercase; color: var(--ink-faint); display: grid; gap: var(--f5); }
 .legend i { display: inline-block; width: .8em; height: .8em; margin-right: .6em; vertical-align: -.05em; }
 @media (max-width: 46rem) { .varieties { grid-template-columns: minmax(0, 1fr); } .varmap { max-width: 14rem; } }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: var(--f21); max-width: 33em; }
+.people > div { display: flex; flex-direction: column; gap: var(--f3); }
+.people > div:last-child { text-align: right; align-items: flex-end; }
+.people .who { font-weight: 600; font-size: var(--s025); color: var(--title); margin-bottom: var(--f5); }
+.people span { font-family: var(--mono); font-size: var(--s-075); letter-spacing: .05em; color: var(--ink-soft); }
+.people span span { font-size: inherit; letter-spacing: inherit; }
+@media (max-width: 30rem) { .people { grid-template-columns: minmax(0, 1fr); } .people > div:last-child { text-align: left; align-items: flex-start; } }
 @media (max-width: 46rem) { .grid { grid-template-columns: minmax(0, 1fr); gap: var(--f8); } }
 </style>
 </head>
@@ -166,7 +173,20 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <div class="grid">
     <h2><span data-l="en">People</span><span data-l="it" lang="it">Persone</span></h2>
     <div class="body">
-<p><a href="https://dmeoli.github.io">Donato Meoli</a> <span data-l="en">(founder, Università di Pisa)</span><span data-l="it" lang="it">(fondatore, Università di Pisa)</span> &middot; <a href="https://www.wdowiak.me">Eryk Wdowiak</a> (<a href="https://www.napizia.com">Napizia</a>)</p>
+<div class="people">
+  <div>
+    <a class="who" href="https://dmeoli.github.io">Donato Meoli</a>
+    <span>Dipartimento di Informatica</span>
+    <span><a href="https://www.unipi.it">Università di Pisa</a></span>
+    <span>Pisa, <span data-l="en">Italy</span><span data-l="it" lang="it">Italia</span></span>
+  </div>
+  <div>
+    <a class="who" href="https://www.wdowiak.me">Eryk Wdowiak</a>
+    <span><a href="https://arbasicula.org/">Arba Sicula</a></span>
+    <span><a href="https://www.napizia.com">Napizia</a></span>
+    <span>Brooklyn, NY, <span data-l="en">USA</span><span data-l="it" lang="it">Stati Uniti</span></span>
+  </div>
+</div>
     </div>
   </div>
 </section>
