@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vernacula Italiae</title>
+<meta name="description" content="Neural machine translation for the regional languages and dialects of Italy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ground: #e8e2f3; --ink: #2e2040; --ink-soft: #5f4b76; --rule: #d4c9e6;
+  --accent: #7338a8; --accent-2: #9363be; --lilac: #d4b9eb; --panel: #f2edf8;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --ground: #262235; --ink: #f6effc; --ink-soft: #c9bdd7; --rule: #4a4463;
+  --accent: #d4b9eb; --accent-2: #b98ee6; --lilac: #4e2c72; --panel: #302c44;
+} }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.55 Spectral, Georgia, serif; }
+main { max-width: 820px; margin: 0 auto; padding: 48px 24px 64px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+h1 { font-weight: 600; font-size: 44px; margin: 0; color: var(--accent); letter-spacing: .01em; }
+h2 { font-weight: 600; font-size: 24px; color: var(--accent); margin: 44px 0 10px;
+     border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+.tag { font-style: italic; color: var(--ink-soft); margin: 6px 0 0; font-size: 20px; }
+a { color: var(--accent); text-decoration-color: var(--accent-2); }
+.lang button { font: 500 13px 'IBM Plex Mono', monospace; background: none; border: 1px solid var(--rule);
+  color: var(--ink-soft); padding: 3px 9px; cursor: pointer; border-radius: 3px; }
+.lang button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ground); }
+html[data-lang="en"] [data-l="it"], html[data-lang="it"] [data-l="en"] { display: none; }
+form { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; margin-top: 14px; }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+select, textarea, button.go { font: 15px 'IBM Plex Mono', monospace; color: var(--ink); background: var(--ground);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 7px 9px; }
+button.go { background: var(--accent); color: var(--ground); border-color: var(--accent); cursor: pointer; }
+textarea { width: 100%; min-height: 96px; resize: vertical; font-family: Spectral, Georgia, serif; font-size: 18px; }
+output { display: block; min-height: 1.6em; margin-top: 12px; font-size: 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+th { font: 500 12px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
+.on { color: var(--accent); font-weight: 600; }
+footer { margin-top: 56px; font-size: 14px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Vernacula Italiae</h1>
+    <p class="tag"><span data-l="en">the native tongues of Italy</span><span data-l="it" lang="it">le lingue native d'Italia</span></p>
+  </div>
+  <div class="lang"><button data-set="en" aria-pressed="true">EN</button> <button data-set="it" aria-pressed="false">IT</button></div>
+</header>
+
+<p data-l="en">Vernacula Italiae is an open organization that preserves and promotes, in Italy and abroad, the regional languages and dialects of Italian culture: it collects texts written in each variety together with their translation, and trains on them neural translators between each variety, Italian and English, which are released openly with their data.</p>
+<p data-l="it" lang="it">Vernacula Italiae è un'organizzazione aperta che tutela e diffonde, in Italia e nel mondo, le lingue regionali e i dialetti della cultura italiana: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra traduttori neurali fra ciascuna varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati.</p>
+
+<h2><span data-l="en">Translate</span><span data-l="it" lang="it">Traduci</span></h2>
+<p data-l="en">The first translator is the Sicilian one, NLLB-200 adapted to the literary Sicilian of <a href="https://arbasicula.org/">Arba Sicula</a> (<a href="https://arxiv.org/abs/2610.30374">Climbing the Ladder</a>); the official one, kept up to date, is <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl">Napizia Translate</a>. The service sleeps when nobody uses it, so the first translation can take some seconds.</p>
+<p data-l="it" lang="it">Il primo traduttore è quello siciliano, NLLB-200 adattato al siciliano letterario di <a href="https://arbasicula.org/">Arba Sicula</a> (<a href="https://arxiv.org/abs/2610.30374">Climbing the Ladder</a>); quello ufficiale, tenuto aggiornato, è <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl">Napizia Translate</a>. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere qualche secondo.</p>
+<form id="tr">
+  <div class="bar">
+    <select id="dir" aria-label="Direction">
+      <option value="it-scn">Italiano &rarr; Sicilianu</option>
+      <option value="scn-it">Sicilianu &rarr; Italiano</option>
+      <option value="en-scn">English &rarr; Sicilianu</option>
+      <option value="scn-en">Sicilianu &rarr; English</option>
+    </select>
+    <button class="go" type="submit"><span data-l="en">Translate</span><span data-l="it" lang="it">Traduci</span></button>
+  </div>
+  <textarea id="in" aria-label="Text"></textarea>
+  <output id="out" aria-live="polite"></output>
+</form>
+
+<h2><span data-l="en">Varieties</span><span data-l="it" lang="it">Varietà</span></h2>
+<table>
+  <tr><th><span data-l="en">variety</span><span data-l="it" lang="it">varietà</span></th><th><span data-l="en">parallel pairs</span><span data-l="it" lang="it">coppie parallele</span></th><th><span data-l="en">translator</span><span data-l="it" lang="it">traduttore</span></th></tr>
+  <tr><td>Sicilianu</td><td>15,465 (Arba Sicula)</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
+  <tr><td>Ligure</td><td>77,936</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr><td>Ladin</td><td>37,247</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr><td>Lombard</td><td>34,411</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr><td>Piemontèis</td><td>4,714</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
+  <tr><td>Altamuràne</td><td>1,329</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
+</table>
+<p data-l="en">If you hold texts in a regional language or dialect of Italy with their translation (books, magazines, theatre, proverbs), write to us: every source is credited in the data and the models.</p>
+<p data-l="it" lang="it">Se avete testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scriveteci: ogni fonte è citata nei dati e nei modelli.</p>
+
+<h2><span data-l="en">People</span><span data-l="it" lang="it">Persone</span></h2>
+<p><a href="https://dmeoli.github.io">Donato Meoli</a> <span data-l="en">(founder, Università di Pisa)</span><span data-l="it" lang="it">(fondatore, Università di Pisa)</span> &middot; <a href="https://www.wdowiak.me">Eryk Wdowiak</a> (<a href="https://www.napizia.com">Napizia</a>)</p>
+
+<footer>
+  <a href="https://github.com/vernacula-italiae">GitHub</a> &middot; <a href="https://github.com/vernacula-italiae/vernacula">code</a> &middot; <a href="mailto:donato.meoli@outlook.com">donato.meoli@outlook.com</a>
+</footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, API = 'https://tradutturi-372868569544.europe-west1.run.app/translate';
+  var samples = { en: 'Where there is heart, there is hope.', it: 'Dove c’è cuore, c’è speranza.' };
+  var dir = document.getElementById('dir'), txt = document.getElementById('in'), out = document.getElementById('out'), touched = false;
+  function setLang(l) {
+    root.setAttribute('data-lang', l); root.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    if (!touched) { dir.value = l + '-scn'; txt.value = samples[l]; out.textContent = ''; }
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  dir.addEventListener('change', function () { touched = true; });
+  txt.addEventListener('input', function () { touched = true; });
+  var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || '').slice(0, 2) === 'it' ? 'it' : 'en'));
+  fetch(API.replace(/translate$/, ''), { mode: 'no-cors' }).catch(function () {});   // wake the service
+  document.getElementById('tr').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = dir.value.split('-'), it = root.getAttribute('data-lang') === 'it';
+    out.textContent = '…';
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                 body: JSON.stringify({ text: txt.value, src: d[0], tgt: d[1] }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { out.textContent = j.translation; },
+            function () { out.textContent = it ? 'Il servizio non risponde.' : 'The service does not answer.'; });
+  });
+})();
+</script>
+</body>
+</html>
