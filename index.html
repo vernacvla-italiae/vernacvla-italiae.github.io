@@ -73,6 +73,8 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
   border: 1px solid var(--rule); border-radius: var(--f5); padding: var(--f5) var(--f8); }
 .translate button { cursor: pointer; color: var(--accent); }
 .translate button:hover { border-color: var(--accent); }
+.translate .swap { padding-left: var(--f8); padding-right: var(--f8); }
+.translate .go { margin-left: auto; }
 table { border-collapse: collapse; width: 100%; max-width: 33em; margin-bottom: var(--line); }
 td, th { text-align: left; padding: var(--f5) var(--f8) var(--f5) 0; border-bottom: 1px solid var(--rule); }
 th { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter-spacing: .1em;
@@ -128,12 +130,9 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 <p data-l="it" lang="it">Il primo traduttore è quello siciliano, NLLB-200 adattato al siciliano letterario di <a href="https://arbasicula.org/">Arba Sicula</a> (<a href="https://arxiv.org/abs/2610.30374">Climbing the Ladder</a>); quello ufficiale, tenuto aggiornato, è <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl">Napizia Translate</a>. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere qualche secondo.</p>
 <form id="tr">
   <div class="bar">
-    <select id="dir" aria-label="Direction">
-      <option value="it-scn">Italiano &rarr; Sicilianu</option>
-      <option value="scn-it">Sicilianu &rarr; Italiano</option>
-      <option value="en-scn">English &rarr; Sicilianu</option>
-      <option value="scn-en">Sicilianu &rarr; English</option>
-    </select>
+    <select id="src" aria-label="From"></select>
+    <button class="swap" type="button" id="swap" aria-label="Swap" title="&#8644;">&#8644;</button>
+    <select id="tgt" aria-label="To"></select>
     <button class="go" type="submit"><span data-l="en">Translate</span><span data-l="it" lang="it">Traduci</span></button>
   </div>
   <textarea id="in" aria-label="Text"></textarea>
@@ -184,16 +183,36 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 (function () {
   var root = document.documentElement, API = 'https://tradutturi-372868569544.europe-west1.run.app/translate';
   var samples = { en: 'Where there is heart, there is hope.', it: 'Dove c’è cuore, c’è speranza.' };
-  var dir = document.getElementById('dir'), txt = document.getElementById('in'), out = document.getElementById('out'), touched = false;
+  // The languages of the translator, each written in itself: a variety translates to and from
+  // the two pivots, Italian and English. A variety goes here once its model is online.
+  var PIVOTS = { it: 'Italiano', en: 'English' }, VARIETIES = { scn: 'Sicilianu' };
+  var src = document.getElementById('src'), tgt = document.getElementById('tgt'),
+      txt = document.getElementById('in'), out = document.getElementById('out'), touched = false;
+  function opts(sel, names, keep) {
+    sel.innerHTML = '';
+    Object.keys(names).forEach(function (c) { sel.add(new Option(names[c], c)); });
+    if (keep && names[keep]) sel.value = keep;
+  }
+  function targets(keep) { opts(tgt, PIVOTS[src.value] ? VARIETIES : PIVOTS, keep); }
+  var all = {}; [PIVOTS, VARIETIES].forEach(function (m) { Object.keys(m).forEach(function (c) { all[c] = m[c]; }); });
+  opts(src, all); targets();
+  function pick(s, t) { src.value = s; targets(t); }
   function setLang(l) {
     root.setAttribute('data-lang', l); root.lang = l;
     document.querySelectorAll('.lang button[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
     try { localStorage.setItem('lang', l); } catch (e) {}
-    if (!touched) { dir.value = l + '-scn'; txt.value = samples[l]; out.textContent = ''; }
+    if (!touched) { pick(l, 'scn'); txt.value = samples[l]; out.textContent = ''; }
   }
   document.querySelectorAll('.lang button[data-set]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
-  dir.addEventListener('change', function () { touched = true; });
+  src.addEventListener('change', function () { touched = true; targets(tgt.value); });
+  tgt.addEventListener('change', function () { touched = true; });
   txt.addEventListener('input', function () { touched = true; });
+  document.getElementById('swap').addEventListener('click', function () {
+    touched = true;
+    var s = src.value, t = tgt.value, o = out.textContent;
+    pick(t, s);
+    if (o && o !== '…') { txt.value = o; out.textContent = ''; }
+  });
   function dark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
   var th = null; try { th = localStorage.getItem('theme'); } catch (e) {}
   if (th) root.setAttribute('data-theme', th);
@@ -206,10 +225,10 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   fetch(API.replace(/translate$/, ''), { mode: 'no-cors' }).catch(function () {});   // wake the service
   document.getElementById('tr').addEventListener('submit', function (e) {
     e.preventDefault();
-    var d = dir.value.split('-'), it = root.getAttribute('data-lang') === 'it';
+    var it = root.getAttribute('data-lang') === 'it';
     out.textContent = '…';
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-                 body: JSON.stringify({ text: txt.value, src: d[0], tgt: d[1] }) })
+                 body: JSON.stringify({ text: txt.value, src: src.value, tgt: tgt.value }) })
       .then(function (r) { return r.json(); })
       .then(function (j) { out.textContent = j.translation; },
             function () { out.textContent = it ? 'Il servizio non risponde.' : 'The service does not answer.'; });
