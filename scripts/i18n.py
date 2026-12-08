@@ -1,0 +1,101 @@
+"""Translate the Italian text of index.html into the varieties with our own translator, so that
+the page can be read in each of them and follows the model as it changes.
+
+    python3 scripts/i18n.py scn
+
+The text of every element marked data-l="it" (and every Italian string of the map cards,
+written as L('en', 'it') in the script) is sent to the translator, and i18n/<lang>.json maps it
+to its translation. A reader's correction goes in i18n/overrides/<lang>.json, which the page
+applies over the automatic one; this script never touches it.
+"""
+import html
+import json
+import re
+import sys
+import time
+import urllib.request
+from html.parser import HTMLParser
+from pathlib import Path
+
+API = "https://tradutturi-372868569544.europe-west1.run.app/translate"
+ROOT = Path(__file__).resolve().parent.parent
+KEEP = {"Arba Sicula", "Climbing the Ladder", "Napizia Translate"}   # names, left as they are
+EXTRA = ["Dove c’è cuore, c’è speranza.", "Il servizio non risponde."]
+
+
+def norm(s):
+    return " ".join(s.split())
+
+
+class Texts(HTMLParser):
+    """The whole text of each element marked data-l="it", links included: a sentence is
+    translated whole, and the page puts its links back around their names."""
+    def __init__(self):
+        super().__init__()
+        self.tag, self.depth, self.buf, self.out = None, 0, [], []
+
+    def handle_starttag(self, tag, attrs):
+        if self.tag is None and dict(attrs).get("data-l") == "it":
+            self.tag, self.depth, self.buf = tag, 1, []
+        elif tag == self.tag:
+            self.depth += 1
+
+    def handle_endtag(self, tag):
+        if tag == self.tag:
+            self.depth -= 1
+            if not self.depth:
+                self.tag = None
+                self.out.append(norm("".join(self.buf)))
+
+    def handle_data(self, data):
+        if self.tag:
+            self.buf.append(data)
+
+
+def texts(page):
+    body, script = page.split("<script>", 1)
+    p = Texts()
+    p.feed(body)
+    for it in re.findall(r"L\('(?:[^'\\]|\\.)*',\s*'((?:[^'\\]|\\.)*)'\)", script):
+        p.out.append(norm(html.unescape(re.sub(r"<[^>]+>", " ", it.replace("\\'", "'")))))
+    return list(dict.fromkeys([t for t in p.out + EXTRA if t and t not in KEEP]))
+
+
+def translate(text, tgt):
+    body = json.dumps({"text": text, "src": "it", "tgt": tgt}).encode()
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(API, body, {"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return json.load(r)["translation"]
+        except Exception:
+            time.sleep(10 * (attempt + 1))
+    raise RuntimeError(f"no answer for {text!r}")
+
+
+def keep_form(src, tgt):
+    """Give back what the model drops: the punctuation around a piece of sentence, the capital
+    of the first word, and the codes of a pair such as scn–en."""
+    m = re.match(r"^(\W*)(.*?)(\W*)$", src, re.S)
+    lead, trail = m.group(1), m.group(3)
+    tgt = tgt.strip().strip("".join(set(lead + trail)) or " ")
+    if src[len(lead):len(lead) + 1].isupper():
+        tgt = tgt[:1].upper() + tgt[1:]
+    for a, b in re.findall(r"\b([a-z]{2,3})–([a-z]{2,3})\b", src):
+        tgt = re.sub(rf"\b{a}\W{b}\b", f"{a}–{b}", tgt)
+    return lead + tgt + trail
+
+
+def main():
+    lang = sys.argv[1]
+    strings = {t: keep_form(t, translate(t, lang)) for t in texts((ROOT / "index.html").read_text(encoding="utf-8"))}
+    out = ROOT / "i18n" / f"{lang}.json"
+    out.parent.mkdir(exist_ok=True)
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    if strings != old:
+        out.write_text(json.dumps(strings, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{lang}: {len(strings)} strings, {'changed' if strings != old else 'unchanged'}")
+
+
+if __name__ == "__main__":
+    main()
