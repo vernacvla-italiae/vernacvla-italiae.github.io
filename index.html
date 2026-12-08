@@ -173,8 +173,8 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <tr><th><span data-l="en">variety</span><span data-l="it" lang="it">varietà</span></th><th><span data-l="en">parallel pairs</span><span data-l="it" lang="it">coppie parallele</span></th><th><span data-l="en">translator</span><span data-l="it" lang="it">traduttore</span></th></tr>
   <tr data-v="scn" tabindex="0"><td>Sicilianu</td><td>15,465 (Arba Sicula)</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
   <tr data-v="lij" tabindex="0"><td>Ligure</td><td>77,936</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
-  <tr data-v="lld" tabindex="0"><td>Ladin</td><td>37,247</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
-  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>34,411</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr data-v="lld" tabindex="0"><td>Ladin</td><td>37,247</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
+  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>34,411</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
   <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>4,714</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="alt" tabindex="0"><td>Altamuràne</td><td>1,329</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
 </table>
@@ -284,7 +284,10 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       status: L('online', 'in linea'), pairs: '15,465',
       sources: [[a('https://arbasicula.org/', 'Arba Sicula'), L('by permission', 'su autorizzazione'), L('bilingual journal, Sicilian and English', 'rivista bilingue, siciliano e inglese')]],
       people: a('https://www.wdowiak.me', 'Eryk Wdowiak') + ', Arba Sicula',
-      more: a('https://arxiv.org/abs/2610.30374', 'Climbing the Ladder') + ' &middot; ' + a('https://translate.napizia.com/cgi-bin/nllb-sicula.pl', 'Napizia Translate') },
+      more: a('https://arxiv.org/abs/2610.30374', 'Climbing the Ladder') + ' &middot; ' + a('https://translate.napizia.com/cgi-bin/nllb-sicula.pl', 'Napizia Translate'),
+      scores: [['scn &rarr; en', 29.0, 36.0], ['en &rarr; scn', 9.9, 26.3], ['scn &rarr; it', 42.2, 43.5], ['it &rarr; scn', 17.6, 27.0]],
+      scoresNote: L('NLLB-200 1.3B before and after the adaptation; scn&ndash;en on the literary test set of Arba Sicula, scn&ndash;it on the WikiMatrix one',
+        'NLLB-200 1.3B prima e dopo l\'adattamento; scn&ndash;en sul test letterario di Arba Sicula, scn&ndash;it su quello di WikiMatrix') },
     lij: { name: L('Ligurian', 'Ligure'), area: L('Liguria', 'Liguria'), code: 'lij',
       status: L('data ready', 'dati pronti'), pairs: '77,936',
       sources: [[a('https://huggingface.co/ConseggioLigure', 'ZenaMT'), 'CC BY 4.0', 'Conseggio Ligure'], OLDI],
@@ -323,7 +326,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     if (d.more) h += '<dt>' + L('read', 'leggi') + '</dt><dd>' + d.more + '</dd>';
     if (d.scores) h += '<dt>BLEU</dt><dd><table><tr><th></th><th>' + L('before', 'prima') + '</th><th>' + L('after', 'dopo') + '</th></tr>' +
       d.scores.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1].toFixed(1) + '</td><td>' + r[2].toFixed(1) + '</td></tr>'; }).join('') +
-      '</table><span class="lic">' + L('NLLB-200 1.3B on our test set, before and after the adaptation', 'NLLB-200 1.3B sul nostro test, prima e dopo l\'adattamento') + '</span></dd>';
+      '</table><span class="lic">' + (d.scoresNote || L('NLLB-200 1.3B on our test set, before and after the adaptation', 'NLLB-200 1.3B sul nostro test, prima e dopo l\'adattamento')) + '</span></dd>';
     card.innerHTML = h + '</dl>';
   }
   document.querySelectorAll('[data-v]').forEach(function (e) {
