@@ -181,7 +181,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <tr data-v="lld" tabindex="0"><td>Ladin</td><td>37,247</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
   <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>34,411</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
   <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>4,714</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
-  <tr data-v="alt" tabindex="0"><td>Altamuràne</td><td>1,329</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
+  <tr data-v="alt" tabindex="0"><td>Altamuràne</td><td>1,505</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
 </table>
 <div class="vcard" id="vcard" aria-live="polite"></div>
 </div>
@@ -348,9 +348,10 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       sources: [[a('https://huggingface.co/datasets/offelia39/pms-wiki-mined-corpora', 'pms-wiki-mined'), 'CC BY-SA 4.0', L('mined from Wikipedia', 'estratte da Wikipedia')]],
       people: 'offelia39 (Hugging Face)' },
     alt: { name: L('Altamurano', 'Altamurano'), area: L('Altamura, Apulia', 'Altamura, Puglia'), code: 'alt',
-      status: L('collecting data', 'raccolta dati'), pairs: '1,329',
-      sources: [[L('proverbs and dictionaries of local authors', 'proverbi e vocabolari di autori locali'), '', L('in contact with the authors', 'in contatto con gli autori')]],
-      people: L('the authors, once they agree', 'gli autori, quando avranno dato il permesso') }
+      status: L('collecting data', 'raccolta dati'), pairs: '1,505',
+      sources: [[a('https://www.altamuraieri.it/proverbi/a', L('proverbs of Altamura Ieri', 'proverbi di Altamura Ieri')), L('with the authors\' permission', 'con il permesso degli autori'), 'Vito e Giuseppe Ciccimarra'],
+                [a('https://www.vitobarone.it/altamura/proverbi.htm', L('proverbs of Altamura', 'proverbi altamurani')), L('with the author\'s permission', 'con il permesso dell\'autore'), 'Vito Barone']],
+      people: 'Vito e Giuseppe Ciccimarra (' + a('https://www.altamuraieri.it', 'Altamura Ieri') + '), ' + a('https://www.vitobarone.it', 'Vito Barone') }
   };
   var card = document.getElementById('vcard');
   function show(v) {
