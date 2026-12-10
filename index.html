@@ -178,16 +178,16 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 <table>
   <tr><th><span data-l="en">variety</span><span data-l="it" lang="it">varietà</span></th><th><span data-l="en">parallel pairs</span><span data-l="it" lang="it">coppie parallele</span></th><th><span data-l="en">translator</span><span data-l="it" lang="it">traduttore</span></th></tr>
   <tr data-v="scn" tabindex="0"><td>Sicilianu</td><td>15,465 (Arba Sicula)</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
+  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>143,944</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
   <tr data-v="lij" tabindex="0"><td>Ligure</td><td>116,865</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="srd" tabindex="0"><td>Sardu</td><td>98,644</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="lld" tabindex="0"><td>Ladin</td><td>72,391</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
-  <tr data-v="fur" tabindex="0"><td>Furlan</td><td>67,946</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
-  <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>62,510</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
-  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>44,524</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
-  <tr data-v="vec" tabindex="0"><td>Vèneto</td><td>44,359</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr data-v="fur" tabindex="0"><td>Furlan</td><td>67,948</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>62,512</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr data-v="vec" tabindex="0"><td>Vèneto</td><td>44,358</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="nap" tabindex="0"><td>Napulitano</td><td>30,622</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
-  <tr data-v="grk" tabindex="0"><td>Griko</td><td>9,936</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
-  <tr data-v="cos" tabindex="0"><td>Corsu</td><td>9,255</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr data-v="grk" tabindex="0"><td>Griko</td><td>9,945</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr data-v="cos" tabindex="0"><td>Corsu</td><td>9,256</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="eml" tabindex="0"><td>Emiliân-Rumagnòl</td><td>4,602</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="sal" tabindex="0"><td>Salentinu</td><td>2,641</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="apu" tabindex="0"><td>Pugliese</td><td>2,407</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
@@ -369,13 +369,13 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       people: a('https://www.micura.it', 'Istitut Ladin Micurá de Rü') + ', Samuel Frontull (' + L('University of Innsbruck', 'Università di Innsbruck') + '), J. Valer, Motorola, ' + CODETP,
       scores: [['lld &rarr; it', 9.4, 43.5], ['it &rarr; lld', 0.3, 19.2]] },
     lmo: { name: L('Lombard', 'Lombardo'), area: L('Lombardy and Ticino', 'Lombardia e Ticino'), code: 'lmo',
-      status: L('trained, not yet online', 'addestrato, non ancora in linea'), pairs: '44,524',
+      status: L('trained, not yet online', 'addestrato, non ancora in linea'), pairs: '143,944',
       sources: [OLDI, [a('https://github.com/edoardosignoroni/piotost', 'Piötòst'), '', 'Edoardo Signoroni'],
-                [a('https://huggingface.co/datasets/Audhwer/paci-mt-data', 'PacìMT'), 'CC BY-SA 4.0', ''], SMOL, CX, CODET, OPUS],
-      people: 'Edoardo Signoroni, PacìMT, Open Language Data Initiative, ' + CODETP,
+                [a('https://huggingface.co/datasets/Audhwer/paci-mt-data', 'PacìMT'), 'CC BY-SA 4.0', L('Edoardo Signoroni; eastern Lombard, with translations by Kimi', 'Edoardo Signoroni; lombardo orientale, con traduzioni di Kimi')], SMOL, CX, CODET, OPUS],
+      people: 'Edoardo Signoroni (' + L('Masaryk University', 'Università Masaryk') + '), Open Language Data Initiative, ' + CODETP,
       scores: [['lmo &rarr; it', 45.2, 47.8], ['it &rarr; lmo', 12.0, 21.4], ['lmo &rarr; en', 54.1, 55.6], ['en &rarr; lmo', 12.5, 21.4]] },
     pms: { name: L('Piedmontese', 'Piemontese'), area: L('Piedmont', 'Piemonte'), code: 'pms',
-      status: L('data ready', 'dati pronti'), pairs: '62,510',
+      status: L('data ready', 'dati pronti'), pairs: '62,512',
       sources: [[a('https://pms.wikisource.org', L('Piedmontese Bible', 'Bibbia piemontese')), 'CC BY-SA 4.0', L('verse by verse with the Riveduta of 1927', 'versetto per versetto con la Riveduta del 1927')],
                 [a('https://huggingface.co/datasets/offelia39/pms-wiki-mined-corpora', 'pms-wiki-mined'), 'CC BY-SA 4.0', L('mined from Wikipedia', 'estratte da Wikipedia')], CODET, CX, WEBLATE, OPUS],
       people: 'Wikisource, offelia39 (Hugging Face), ' + CODETP },
@@ -384,12 +384,12 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       sources: [OLDI, [a('https://www.sardegnacultura.it', 'SardegnaCultura'), L('non-commercial', 'non commerciale'), 'Regione Autonoma della Sardegna'], WEBLATE, CX, CODET, OPUS],
       people: 'Regione Autonoma della Sardegna, Open Language Data Initiative, sardware, ' + CODETP },
     fur: { name: L('Friulian', 'Friulano'), area: L('Friuli', 'Friuli'), code: 'fur',
-      status: L('data ready', 'dati pronti'), pairs: '67,946',
+      status: L('data ready', 'dati pronti'), pairs: '67,948',
       sources: [OLDI, PONTOON, [a('https://www.regione.fvg.it', L('Statute of Friuli-Venezia Giulia and regional law 29/2007', 'Statuto del Friuli-Venezia Giulia e legge regionale 29/2007')), L('public domain', 'pubblico dominio'), 'Regione Friuli-Venezia Giulia'],
                 [a('https://www.gutenberg.org', L('Divine Comedy in Friulian', 'Divina Commedia in friulano')), L('public domain', 'pubblico dominio'), 'Culos'], SMOL, CX, CODET, WEBLATE, OPUS],
       people: 'Regione Friuli-Venezia Giulia, Mozilla, Open Language Data Initiative, ' + CODETP },
     vec: { name: L('Venetian', 'Veneto'), area: L('Veneto', 'Veneto'), code: 'vec',
-      status: L('data ready', 'dati pronti'), pairs: '44,359',
+      status: L('data ready', 'dati pronti'), pairs: '44,358',
       sources: [OLDI, CODET, SMOL, CX, PONTOON, WEBLATE, OPUS],
       people: 'Open Language Data Initiative, ' + CODETP },
     nap: { name: L('Neapolitan', 'Napoletano'), area: L('Campania', 'Campania'), code: 'nap',
@@ -406,11 +406,11 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
                 [a('https://www.vitobarone.it/altamura/proverbi.htm', L('proverbs of Altamura', 'proverbi altamurani')), '', 'Vito Barone']],
       people: 'Vito e Giuseppe Ciccimarra (' + a('https://www.altamuraieri.it', 'Altamura Ieri') + '), ' + a('https://www.vitobarone.it', 'Vito Barone') },
     grk: { name: 'Griko', area: L('Grecìa Salentina, Apulia', 'Grecìa Salentina, Puglia'), code: 'grk',
-      status: L('data ready', 'dati pronti'), pairs: '9,936',
+      status: L('data ready', 'dati pronti'), pairs: '9,945',
       sources: [[a('https://bitbucket.org/antonis/grikoresource', L('Griko tales', 'racconti grichi')), 'CC BY-NC-SA 4.0', L('with their Italian translation', 'con la traduzione italiana')]],
       people: 'A. Anastasopoulos ' + L('and others', 'e altri') + ', Ghetonìa (Calimera)' },
     cos: { name: L('Corsican', 'Corso'), area: 'Corsica', code: 'cos',
-      status: L('data ready', 'dati pronti'), pairs: '9,255',
+      status: L('data ready', 'dati pronti'), pairs: '9,256',
       sources: [WEBLATE, CX],
       people: 'Weblate, Wikipedia' },
     eml: { name: L('Emilian-Romagnol', 'Emiliano-romagnolo'), area: 'Emilia-Romagna', code: 'eml',
