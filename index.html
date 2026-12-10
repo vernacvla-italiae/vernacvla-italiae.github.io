@@ -178,13 +178,13 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 <table>
   <tr><th><span data-l="en">variety</span><span data-l="it" lang="it">varietà</span></th><th><span data-l="en">parallel pairs</span><span data-l="it" lang="it">coppie parallele</span></th><th><span data-l="en">translator</span><span data-l="it" lang="it">traduttore</span></th></tr>
   <tr data-v="scn" tabindex="0"><td>Sicilianu</td><td>15,465 (Arba Sicula)</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>143,944</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
+  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>155,923</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
   <tr data-v="lij" tabindex="0"><td>Ligure</td><td>116,865</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr data-v="fur" tabindex="0"><td>Furlan</td><td>113,744</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="srd" tabindex="0"><td>Sardu</td><td>98,644</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
-  <tr data-v="fur" tabindex="0"><td>Furlan</td><td>91,888</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="lld" tabindex="0"><td>Ladin</td><td>72,391</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
   <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>62,512</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
-  <tr data-v="vec" tabindex="0"><td>Vèneto</td><td>44,358</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
+  <tr data-v="vec" tabindex="0"><td>Vèneto</td><td>57,201</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="nap" tabindex="0"><td>Napulitano</td><td>30,622</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="grk" tabindex="0"><td>Griko</td><td>9,945</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="cos" tabindex="0"><td>Corsu</td><td>9,256</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
@@ -342,6 +342,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   var SMOL = [a('https://huggingface.co/datasets/google/smol', 'SMOL'), 'CC BY 4.0', 'Google'];
   var PONTOON = [a('https://pontoon.mozilla.org', 'Pontoon'), 'MPL 2.0', L('interface strings of Mozilla', 'testi di interfaccia di Mozilla')];
   var WEBLATE = [a('https://huggingface.co/ayymen', 'Weblate'), L('free software licenses', 'licenze libere'), L('interface strings of free software', 'testi di interfaccia del software libero')];
+  var MINECRAFT = [a('https://huggingface.co/datasets/NetherQuartz/minecraft-translations', L('Minecraft translations', 'traduzioni di Minecraft')), '', L('Minecraft community translators', 'traduttori volontari di Minecraft')];
   var CODETP = 'ASIt (' + L('University of Padova', 'Università di Padova') + ')';
   var only = function (name, area, code, pairs) {
     return { name: name, area: area, code: code, status: L('collecting data', 'raccolta dati'), pairs: pairs, sources: [CODET], people: CODETP };
@@ -369,9 +370,9 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       people: a('https://www.micura.it', 'Istitut Ladin Micurá de Rü') + ', Samuel Frontull (' + L('University of Innsbruck', 'Università di Innsbruck') + '), J. Valer, Motorola, ' + CODETP,
       scores: [['lld &rarr; it', 9.4, 43.5], ['it &rarr; lld', 0.3, 19.2]] },
     lmo: { name: L('Lombard', 'Lombardo'), area: L('Lombardy and Ticino', 'Lombardia e Ticino'), code: 'lmo',
-      status: L('trained, not yet online', 'addestrato, non ancora in linea'), pairs: '143,944',
+      status: L('trained, not yet online', 'addestrato, non ancora in linea'), pairs: '155,923',
       sources: [OLDI, [a('https://github.com/edoardosignoroni/piotost', 'Piötòst'), '', 'Edoardo Signoroni'],
-                [a('https://huggingface.co/datasets/Audhwer/paci-mt-data', 'PacìMT'), 'CC BY-SA 4.0', L('Edoardo Signoroni; eastern Lombard, with translations by Kimi', 'Edoardo Signoroni; lombardo orientale, con traduzioni di Kimi')], SMOL, CX, CODET, OPUS],
+                [a('https://huggingface.co/datasets/Audhwer/paci-mt-data', 'PacìMT'), 'CC BY-SA 4.0', L('Edoardo Signoroni; eastern Lombard, with translations by Kimi', 'Edoardo Signoroni; lombardo orientale, con traduzioni di Kimi')], SMOL, CX, CODET, MINECRAFT, OPUS],
       people: 'Edoardo Signoroni (' + L('Masaryk University', 'Università Masaryk') + '), Open Language Data Initiative, ' + CODETP,
       scores: [['lmo &rarr; it', 45.2, 47.8], ['it &rarr; lmo', 12.0, 21.4], ['lmo &rarr; en', 54.1, 55.6], ['en &rarr; lmo', 12.5, 21.4]] },
     pms: { name: L('Piedmontese', 'Piemontese'), area: L('Piedmont', 'Piemonte'), code: 'pms',
@@ -384,14 +385,15 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       sources: [OLDI, [a('https://www.sardegnacultura.it', 'SardegnaCultura'), L('non-commercial', 'non commerciale'), 'Regione Autonoma della Sardegna'], WEBLATE, CX, CODET, OPUS],
       people: 'Regione Autonoma della Sardegna, Open Language Data Initiative, sardware, ' + CODETP },
     fur: { name: L('Friulian', 'Friulano'), area: L('Friuli', 'Friuli'), code: 'fur',
-      status: L('data ready', 'dati pronti'), pairs: '91,888',
+      status: L('data ready', 'dati pronti'), pairs: '113,744',
       sources: [OLDI, PONTOON, [a('https://www.regione.fvg.it', L('Statute of Friuli-Venezia Giulia and regional law 29/2007', 'Statuto del Friuli-Venezia Giulia e legge regionale 29/2007')), L('public domain', 'pubblico dominio'), 'Regione Friuli-Venezia Giulia'],
                 [a('https://www.gutenberg.org', L('Divine Comedy in Friulian', 'Divina Commedia in friulano')), L('public domain', 'pubblico dominio'), 'Culos'],
-                [a('https://www.glesiefurlane.org/bibie/', L('Bible in Friulian', 'Bibbia in friulano')), L('non-commercial', 'non commerciale'), 'Istitût Pio Paschini'], SMOL, CX, CODET, WEBLATE, OPUS],
-      people: 'Regione Friuli-Venezia Giulia, Istitût Pio Paschini, Mozilla, Open Language Data Initiative, ' + CODETP },
+                [a('https://www.glesiefurlane.org/bibie/', L('Bible in Friulian', 'Bibbia in friulano')), L('non-commercial', 'non commerciale'), 'Istitût Pio Paschini'],
+                [a('https://github.com/facebookresearch/flores/tree/main/nllb_md', 'NLLB-MD'), 'CC BY-SA 4.0', 'Meta'], MINECRAFT, SMOL, CX, CODET, WEBLATE, OPUS],
+      people: 'Regione Friuli-Venezia Giulia, Istitût Pio Paschini, Meta, Mozilla, Open Language Data Initiative, ' + CODETP },
     vec: { name: L('Venetian', 'Veneto'), area: L('Veneto', 'Veneto'), code: 'vec',
-      status: L('data ready', 'dati pronti'), pairs: '44,358',
-      sources: [OLDI, CODET, SMOL, CX, PONTOON, WEBLATE, OPUS],
+      status: L('data ready', 'dati pronti'), pairs: '57,201',
+      sources: [OLDI, CODET, SMOL, CX, PONTOON, WEBLATE, MINECRAFT, OPUS],
       people: 'Open Language Data Initiative, ' + CODETP },
     nap: { name: L('Neapolitan', 'Napoletano'), area: L('Campania', 'Campania'), code: 'nap',
       status: L('data ready', 'dati pronti'), pairs: '30,622',
