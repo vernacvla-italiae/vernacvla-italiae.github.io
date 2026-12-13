@@ -182,7 +182,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <tr data-v="lij" tabindex="0"><td>Ligure</td><td>125,872</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="fur" tabindex="0"><td>Furlan</td><td>114,787</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="srd" tabindex="0"><td>Sardu</td><td>103,263</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
-  <tr data-v="lld" tabindex="0"><td>Ladin</td><td>80,067</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
+  <tr data-v="lld" tabindex="0"><td>Ladin</td><td>80,892</td><td><span data-l="en">trained</span><span data-l="it" lang="it">addestrato</span></td></tr>
   <tr data-v="vec" tabindex="0"><td>Vèneto</td><td>78,750</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>68,380</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="nap" tabindex="0"><td>Napulitano</td><td>33,980</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
@@ -367,12 +367,15 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
                 [a('https://lij.wikisource.org', L('Inferno in Genoese', 'Inferno in genovese')), L('public domain', 'pubblico dominio'), 'Federico Gazzo, 1909'], OPUS, MEDIAWIKI, TRABALZA, BIONDELLI],
       people: 'Meta, C. Haberland, J. Maillard, S. Lusito (' + a('https://aclanthology.org/2024.sigul-1.21/', 'SIGUL 2024') + '), ' + a('https://www.conseggio-ligure.org/', 'Conseggio Ligure') + ', ' + CODETP },
     lld: { name: 'Ladin', area: L('Dolomites', 'Dolomiti'), code: 'lld',
-      status: L('trained, not yet online', 'addestrato, non ancora in linea'), pairs: '80,067',
+      status: L('trained, not yet online', 'addestrato, non ancora in linea'), pairs: '80,892',
+      note: L('Four varieties, each with its own language token: Val Badia (49,735 pairs), Gherdëina (23,036), Fassa (3,521) and the others, from Agordino, Cadore and Val di Non (4,600).',
+              'Quattro varietà, ciascuna col suo token di lingua: Val Badia (49.735 coppie), Gherdëina (23.036), Fassa (3.521) e le altre, di Agordino, Cadore e Val di Non (4.600).'),
       sources: [BOUQUET, [a('https://huggingface.co/sfrontull', L('Micurá de Rü dictionaries', 'dizionari del Micurá de Rü')), 'CC BY-NC-SA 4.0', 'Istitut Ladin Micurá de Rü'],
                 [a('https://huggingface.co/sfrontull', L('Pinocchio, statute of autonomy and other texts', 'Pinocchio, statuto di autonomia e altri testi')), '', 'Samuel Frontull'],
                 [a('https://github.com/jo-valer/machine-translation-ladin-fascian', L('Fassan Ladin', 'ladino fassano')), 'MIT', 'J. Valer'],
+                [a('https://www.ufficiostampa.provincia.tn.it/tags/view/Focus/Minoranze+linguistiche', L('press releases in Fassan Ladin', 'comunicati stampa in ladino fassano')), '', L('Provincia autonoma di Trento, Comun general de Fascia', 'Provincia autonoma di Trento, Comun general de Fascia')],
                 [a('https://www.motorola.com', 'Motorola'), '', L('interface strings of the phones', 'testi di interfaccia dei telefoni')], CODET, CX, OPUS, MEDIAWIKI],
-      people: a('https://www.micura.it', 'Istitut Ladin Micurá de Rü') + ', Meta, Samuel Frontull (' + L('University of Innsbruck', 'Università di Innsbruck') + '), J. Valer, Motorola, ' + CODETP,
+      people: a('https://www.micura.it', 'Istitut Ladin Micurá de Rü') + ', Meta, Samuel Frontull (' + L('University of Innsbruck', 'Università di Innsbruck') + '), J. Valer, Provincia autonoma di Trento, Motorola, ' + CODETP,
       scores: [['lld &rarr; it', 9.4, 43.5], ['it &rarr; lld', 0.3, 19.2]] },
     lmo: { name: L('Lombard', 'Lombardo'), area: L('Lombardy and Ticino', 'Lombardia e Ticino'), code: 'lmo',
       status: L('trained, not yet online', 'addestrato, non ancora in linea'), pairs: '166,628',
