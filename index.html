@@ -244,9 +244,18 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 (function () {
   var root = document.documentElement, API = 'https://tradutturi-372868569544.europe-west1.run.app/translate';
   var samples = { en: 'Where there is heart, there is hope.', it: 'Dove c’è cuore, c’è speranza.' };
-  // The languages of the translator, each written in itself: a variety translates to and from
-  // the two pivots, Italian and English. A variety goes here once its model is online.
-  var PIVOTS = { it: 'Italiano', en: 'English' }, VARIETIES = { scn: 'Sicilianu' };
+  // The languages of the translator, each written in itself. The service lists the ones its model
+  // knows (GET /languages); the Sicilian model before the joint one knows only scn, it and en, and
+  // translates a variety to and from the two pivots, while the joint one translates between any two.
+  var PIVOTS = { it: 'Italiano', en: 'English' }, VARIETIES = { scn: 'Sicilianu' }, ANY = false;
+  var SELF = { scn: 'Sicilianu', lij: 'Ligure', lmo: 'Lombard', lmo_east: 'Lombard (oriental)', vec: 'Vèneto',
+    fur: 'Furlan', srd: 'Sardu', lld: 'Ladin (Val Badia)', lld_gherd: 'Ladin (Gherdëina)', lld_fassan: 'Ladin (Fascia)',
+    lld_misc: 'Ladin', pms: 'Piemontèis', nap: 'Napulitano', eml: 'Emiliân-Rumagnòl',
+    alt: 'Altamuràne', apu: 'Pugliese', sal: 'Salentinu', cal: 'Calabrisi', luc: 'Lucano', abr: 'Abruzzese',
+    mol: 'Molisano', cit: 'Mediano', cos: 'Corsu', grk: 'Griko', oci: 'Occitan (lengadocian)', oci_alp: 'Occitan (alpin)',
+    cim: 'Zimbar', mhn: 'Bersntolerisch' };
+  // the languages of the page itself: a variety here has its translation of the site in i18n/
+  var SITE = { scn: 'Sicilianu' };
   var src = document.getElementById('src'), tgt = document.getElementById('tgt'),
       txt = document.getElementById('in'), out = document.getElementById('out'), touched = false;
   function opts(sel, names, keep) {
@@ -254,9 +263,17 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     Object.keys(names).forEach(function (c) { sel.add(new Option(names[c], c)); });
     if (keep && names[keep]) sel.value = keep;
   }
-  function targets(keep) { opts(tgt, PIVOTS[src.value] ? VARIETIES : PIVOTS, keep); }
-  var all = {}; [PIVOTS, VARIETIES].forEach(function (m) { Object.keys(m).forEach(function (c) { all[c] = m[c]; }); });
-  opts(src, all); targets();
+  var all = {};
+  function targets(keep) {
+    var t = {};
+    if (ANY) Object.keys(all).forEach(function (c) { if (c !== src.value) t[c] = all[c]; });
+    opts(tgt, ANY ? t : PIVOTS[src.value] ? VARIETIES : PIVOTS, keep);
+  }
+  function menus() {
+    all = {}; [PIVOTS, VARIETIES].forEach(function (m) { Object.keys(m).forEach(function (c) { all[c] = m[c]; }); });
+    var s = src.value, t = tgt.value; opts(src, all, s); targets(t);
+  }
+  menus();
   function pick(s, t) { src.value = s; targets(t); }
   // A variety shows the Italian text replaced by its translation, made by our translator
   // (scripts/i18n.py, i18n/<lang>.json) and corrected by a reader (i18n/overrides/<lang>.json).
@@ -288,7 +305,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     });
   };
   function setLang(l) {
-    var variety = !!VARIETIES[l];
+    var variety = !!SITE[l];
     root.setAttribute('data-lang', l); root.lang = l;
     root.setAttribute('data-base', l === 'en' ? 'en' : 'it');
     root.toggleAttribute('data-variety', variety);
@@ -319,7 +336,12 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   });
   var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(saved || ((navigator.language || '').slice(0, 2) === 'it' ? 'it' : 'en'));
-  fetch(API.replace(/translate$/, ''), { mode: 'no-cors' }).catch(function () {});   // wake the service
+  // waking the service, ask which languages it knows; without an answer the menus stay as they are
+  fetch(API.replace(/translate$/, 'languages')).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j) return;
+    var v = {}; Object.keys(j).forEach(function (c) { if (!PIVOTS[c]) v[c] = SELF[c] || j[c]; });
+    VARIETIES = v; ANY = true; menus();
+  }).catch(function () {});
   document.getElementById('tr').addEventListener('submit', function (e) {
     e.preventDefault();
     var en = root.getAttribute('data-base') === 'en';
