@@ -190,11 +190,13 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <tr data-v="eml" tabindex="0"><td>Emiliân-Rumagnòl</td><td>11,768</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="grk" tabindex="0"><td>Griko</td><td>9,945</td><td><span data-l="en">data ready</span><span data-l="it" lang="it">dati pronti</span></td></tr>
   <tr data-v="cit" tabindex="0"><td><span data-l="en">Central Italian dialects</span><span data-l="it" lang="it">Dialetti mediani</span></td><td>3,646</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
+  <tr data-v="cim" tabindex="0"><td>Zimbar</td><td>2,855</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="sal" tabindex="0"><td>Salentinu</td><td>2,663</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="apu" tabindex="0"><td>Pugliese</td><td>2,407</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="alt" tabindex="0"><td>Altamuràne</td><td>1,505</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="cal" tabindex="0"><td>Calabrisi</td><td>1,302</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="abr" tabindex="0"><td>Abruzzese</td><td>1,276</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
+  <tr data-v="mhn" tabindex="0"><td>Bersntolerisch</td><td>811</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="oci" tabindex="0"><td>Occitan</td><td>756</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="luc" tabindex="0"><td>Lucano</td><td>314</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
   <tr data-v="mol" tabindex="0"><td>Molisano</td><td>227</td><td><span data-l="en">collecting data</span><span data-l="it" lang="it">raccolta dati</span></td></tr>
@@ -434,7 +436,17 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     abr: only(L('Abruzzese', 'Abruzzese'), 'Abruzzo', 'abr', '1,276', [TRABALZA]),
     oci: only(L('Occitan', 'Occitano'), L('Occitan valleys of Piedmont', 'valli occitane del Piemonte'), 'oci', '756'),
     luc: only(L('Lucanian', 'Lucano'), 'Basilicata', 'luc', '314'),
-    mol: only(L('Molisan', 'Molisano'), 'Molise', 'mol', '227')
+    mol: only(L('Molisan', 'Molisano'), 'Molise', 'mol', '227'),
+    cim: { name: L('Cimbrian', 'Cimbro'), area: L('Lusérn, Trentino', 'Luserna, Trentino'), code: 'cim',
+      status: L('collecting data', 'raccolta dati'), pairs: '2,855',
+      sources: [[a('https://mediateca.istitutocimbro.it', L('examples of the Zimbarbort dictionary', 'esempi del dizionario Zimbarbort')), '', 'Kulturinstitut Lusérn'],
+                [a('https://www.ufficiostampa.provincia.tn.it/tags/view/Focus/Minoranze+linguistiche', L('press releases in Cimbrian', 'comunicati stampa in cimbro')), '', 'Provincia autonoma di Trento']],
+      people: a('https://www.istitutocimbro.it', 'Kulturinstitut Lusérn') + ', Provincia autonoma di Trento' },
+    mhn: { name: L('Mòcheno', 'Mòcheno'), area: L('Bersntol, Trentino', 'Valle dei Mòcheni, Trentino'), code: 'mhn',
+      status: L('collecting data', 'raccolta dati'), pairs: '811',
+      sources: [[a('https://www.ufficiostampa.provincia.tn.it/tags/view/Focus/Minoranze+linguistiche', L('press releases in Mòcheno', 'comunicati stampa in mòcheno')), '', 'Provincia autonoma di Trento'],
+                [a('https://www.bersntol.it', L('pages of the Bersntoler Kulturinstitut', 'pagine del Bersntoler Kulturinstitut')), '', L('Mòcheno and Italian', 'mòcheno e italiano')]],
+      people: a('https://www.bersntol.it', 'Bersntoler Kulturinstitut') + ', Provincia autonoma di Trento' }
   };
   var card = document.getElementById('vcard');
   function show(v) {
