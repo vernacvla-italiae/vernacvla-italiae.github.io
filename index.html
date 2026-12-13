@@ -46,11 +46,17 @@ a:hover, a:focus-visible { border-bottom-color: var(--link); }
 .lang button:hover { color: var(--link); }
 .lang button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--gold); }
 .lang span { color: var(--rule); align-self: center; }
-.lang select { font: inherit; letter-spacing: inherit; color: var(--ink-faint); background: none; border: 0;
-  border-bottom: 1px solid transparent; padding: var(--f3) var(--f5); cursor: pointer; text-transform: uppercase; }
-.lang select:hover { color: var(--link); }
-.lang select.on { color: var(--accent); border-bottom-color: var(--gold); }
-.lang select option { color: var(--ink); background: var(--tone-2); }
+.lang .more { position: relative; }
+.lang .more-btn { display: flex; align-items: center; gap: var(--f5); text-transform: uppercase; }
+.lang .more-btn svg { width: .7em; height: .45em; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform .15s; }
+.lang .more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.lang .more.on .more-btn { color: var(--accent); border-bottom-color: var(--gold); }
+.lang .more-list { position: absolute; right: 0; top: calc(100% + var(--f5)); z-index: 5; min-width: 100%;
+  display: flex; flex-direction: column; padding: var(--f5) 0; background: var(--tone-2);
+  border: 1px solid var(--rule); border-top: 1px solid var(--gold); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.lang .more-list[hidden] { display: none; }
+.lang .more-list button { text-align: right; white-space: nowrap; text-transform: uppercase; padding: var(--f3) var(--f13); border-bottom: 0; }
+.lang .more-list button[aria-pressed="true"] { color: var(--accent); }
 .lang .theme { display: flex; align-items: center; }
 .lang .theme svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8;
   stroke-linecap: round; stroke-linejoin: round; }
@@ -140,7 +146,10 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <span aria-hidden="true">&middot;</span>
   <button type="button" data-set="it" aria-pressed="false" title="Italiano">IT</button>
   <span aria-hidden="true">&middot;</span>
-  <select class="more" id="more" aria-label="Other languages" title="Other languages"></select>
+  <div class="more" id="more">
+    <button type="button" class="more-btn" aria-haspopup="true" aria-expanded="false"><span class="more-name">altre</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+    <div class="more-list" role="menu" hidden></div>
+  </div>
   <span aria-hidden="true">&middot;</span>
   <button type="button" class="theme" aria-label="Light or dark theme" title="Light or dark theme">
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -309,22 +318,22 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       e.lang = t ? l : 'it';
     });
   };
-  var more = document.getElementById('more');
-  more.add(new Option('altre', '')); more.options[0].hidden = true;
-  Object.keys(SITE).forEach(function (c) { more.add(new Option(SITE[c], c)); });
-  more.addEventListener('change', function () { if (more.value) setLang(more.value); });
-  // the menu is as wide as the name it shows, not as its longest name; on English and Italian it
-  // shows "more" or "altre"
-  function fit(l) {
-    more.options[0].text = l === 'en' ? 'more' : 'altre';
-    var m = document.createElement('span'), cs = getComputedStyle(more);
-    m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:' + cs.font + ';letter-spacing:' + cs.letterSpacing + ';text-transform:uppercase';
-    m.textContent = more.selectedOptions[0].text; document.body.appendChild(m);
-    more.style.width = (m.getBoundingClientRect().width + 34) + 'px'; m.remove();
-  }
+  // the varieties the page is translated into, in a menu next to English and Italian; its button
+  // shows the variety chosen, or "more" / "altre"
+  var more = document.getElementById('more'), mbtn = more.querySelector('.more-btn'),
+      mlist = more.querySelector('.more-list'), mname = more.querySelector('.more-name');
+  Object.keys(SITE).forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem');
+    b.dataset.set = c; b.lang = c; b.textContent = SITE[c]; mlist.appendChild(b);
+  });
+  function openMenu(o) { mlist.hidden = !o; mbtn.setAttribute('aria-expanded', o); }
+  mbtn.addEventListener('click', function (e) { e.stopPropagation(); openMenu(mlist.hidden); });
+  document.addEventListener('click', function () { openMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMenu(false); });
+  function fit(l) { mname.textContent = SITE[l] || (l === 'en' ? 'more' : 'altre'); }
   function setLang(l) {
     var variety = !!SITE[l];
-    more.value = variety ? l : ''; more.classList.toggle('on', variety); fit(l);
+    more.classList.toggle('on', variety); fit(l); openMenu(false);
     root.setAttribute('data-lang', l); root.lang = l;
     root.setAttribute('data-base', l === 'en' ? 'en' : 'it');
     root.toggleAttribute('data-variety', variety);
