@@ -46,6 +46,11 @@ a:hover, a:focus-visible { border-bottom-color: var(--link); }
 .lang button:hover { color: var(--link); }
 .lang button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--gold); }
 .lang span { color: var(--rule); align-self: center; }
+.lang select { font: inherit; letter-spacing: inherit; color: var(--ink-faint); background: none; border: 0;
+  border-bottom: 1px solid transparent; padding: var(--f3) var(--f5); cursor: pointer; text-transform: uppercase; }
+.lang select:hover { color: var(--link); }
+.lang select.on { color: var(--accent); border-bottom-color: var(--gold); }
+.lang select option { color: var(--ink); background: var(--tone-2); }
 .lang .theme { display: flex; align-items: center; }
 .lang .theme svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8;
   stroke-linecap: round; stroke-linejoin: round; }
@@ -135,7 +140,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <span aria-hidden="true">&middot;</span>
   <button type="button" data-set="it" aria-pressed="false" title="Italiano">IT</button>
   <span aria-hidden="true">&middot;</span>
-  <button type="button" data-set="scn" aria-pressed="false" title="Sicilianu">SCN</button>
+  <select class="more" id="more" aria-label="Other languages" title="Other languages"></select>
   <span aria-hidden="true">&middot;</span>
   <button type="button" class="theme" aria-label="Light or dark theme" title="Light or dark theme">
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -304,8 +309,22 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       e.lang = t ? l : 'it';
     });
   };
+  var more = document.getElementById('more');
+  more.add(new Option('altre', '')); more.options[0].hidden = true;
+  Object.keys(SITE).forEach(function (c) { more.add(new Option(SITE[c], c)); });
+  more.addEventListener('change', function () { if (more.value) setLang(more.value); });
+  // the menu is as wide as the name it shows, not as its longest name; on English and Italian it
+  // shows "more" or "altre"
+  function fit(l) {
+    more.options[0].text = l === 'en' ? 'more' : 'altre';
+    var m = document.createElement('span'), cs = getComputedStyle(more);
+    m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:' + cs.font + ';letter-spacing:' + cs.letterSpacing + ';text-transform:uppercase';
+    m.textContent = more.selectedOptions[0].text; document.body.appendChild(m);
+    more.style.width = (m.getBoundingClientRect().width + 34) + 'px'; m.remove();
+  }
   function setLang(l) {
     var variety = !!SITE[l];
+    more.value = variety ? l : ''; more.classList.toggle('on', variety); fit(l);
     root.setAttribute('data-lang', l); root.lang = l;
     root.setAttribute('data-base', l === 'en' ? 'en' : 'it');
     root.toggleAttribute('data-variety', variety);
@@ -335,7 +354,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     try { localStorage.setItem('theme', t); } catch (e) {}
   });
   var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
-  setLang(saved || ((navigator.language || '').slice(0, 2) === 'it' ? 'it' : 'en'));
+  setLang(saved && (PIVOTS[saved] || SITE[saved]) ? saved : ((navigator.language || '').slice(0, 2) === 'it' ? 'it' : 'en'));
   // waking the service, ask which languages it knows; without an answer the menus stay as they are
   fetch(API.replace(/translate$/, 'languages')).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j) return;
