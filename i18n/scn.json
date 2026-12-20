@@ -43,7 +43,6 @@
  "Siciliano": "Sicilianu",
  "Sicilia": "Sicilia",
  "rivista bilingue, siciliano e inglese": "rivista bilingui, sicilianu e ngrisi",
- "NLLB-200 1.3B prima e dopo l'adattamento; scn–en sul test letterario di Arba Sicula, scn–it su quello di WikiMatrix": "NLLB-200 1.3B prima e doppu l'adattamentu; scnen supra lu test littirariu di Arba Sicula, scnit supra chiḍḍu di WikiMatrix",
  "Ligure": "Liguri",
  "Liguria": "Liguria",
  "Inferno in genovese": "'Nfirnu 'n ginovisi",
@@ -116,7 +115,7 @@
  "leggi": "leggi",
  "prima": "prima",
  "dopo": "doppu",
- "NLLB-200 1.3B sul nostro test, prima e dopo l'adattamento": "NLLB-200 1.3B nnô nostru test, prima e doppu l'adattamentu",
+ "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà": "NLLB-200 3.3B nnô nostru test, senza e cu l'adattamentu a tutti li varietà",
  "Dove c’è cuore, c’è speranza.": "Unni c'è cori, c'è spiranza.",
  "Il servizio non risponde.": "Lu sirvizziu nun rispunni."
 }
