@@ -88,6 +88,9 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
 .translate button:hover { border-color: var(--accent); }
 .translate .swap { padding-left: var(--f8); padding-right: var(--f8); }
 .translate .go { margin-left: auto; }
+.translate .tools { display: flex; gap: var(--f8); align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
+.translate .tools button { font-size: var(--s-075); padding: var(--f3) var(--f8); }
+.translate .tools .count { margin-left: auto; }
 table { border-collapse: collapse; width: 100%; max-width: 33em; margin-bottom: var(--line); }
 td, th { text-align: left; padding: var(--f5) var(--f8) var(--f5) 0; border-bottom: 1px solid var(--rule); }
 th { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter-spacing: .1em;
@@ -178,6 +181,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   </div>
   <textarea id="in" aria-label="Text"></textarea>
   <output id="out" aria-live="polite"></output>
+  <div class="tools"><button type="button" id="listen" hidden><span data-l="en">listen</span><span data-l="it" lang="it">ascolta</span></button><button type="button" id="copy"><span data-l="en">copy</span><span data-l="it" lang="it">copia</span></button><button type="button" id="share"><span data-l="en">link</span><span data-l="it" lang="it">link</span></button><span class="note" id="note"></span><span class="count" id="count"></span></div>
 </form>
     </div>
   </div>
@@ -379,6 +383,63 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       .then(function (j) { out.textContent = j.translation; },
             function () { out.textContent = en ? 'The service does not answer.' : T('Il servizio non risponde.'); });
   });
+  // Ctrl+Enter (or Cmd+Enter) translates; the counter shows how much of the 5000 characters is used
+  var count = document.getElementById('count'), note = document.getElementById('note'), MAX = 5000;
+  txt.maxLength = MAX;
+  function counted() { count.textContent = txt.value.length > MAX * .8 ? txt.value.length + ' / ' + MAX : ''; }
+  txt.addEventListener('input', counted);
+  txt.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); document.getElementById('tr').requestSubmit(); }
+  });
+  function flash(msg) { var en = root.getAttribute('data-base') === 'en'; note.textContent = en ? msg[0] : T(msg[1]); setTimeout(function () { note.textContent = ''; }, 2500); }
+  function said() { var o = out.textContent; return o && o !== '…' ? o : ''; }
+  document.getElementById('copy').addEventListener('click', function () {
+    if (said() && navigator.clipboard) navigator.clipboard.writeText(said()).then(function () { flash(['copied', 'copiato']); });
+  });
+  // a link that opens the page with the same languages and text, kept after # so that it never reaches a server
+  document.getElementById('share').addEventListener('click', function () {
+    var u = location.origin + location.pathname + '#tr/' + src.value + '/' + tgt.value + '/' + encodeURIComponent(txt.value);
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { flash(['link copied', 'link copiato']); });
+  });
+  var m = /^#tr\/([a-z_]+)\/([a-z_]+)\/(.*)$/.exec(location.hash);
+  if (m) {
+    touched = true; txt.value = decodeURIComponent(m[3]).slice(0, MAX);
+    var go = function () { if (all[m[1]] && all[m[2]]) { pick(m[1], m[2]); document.getElementById('tr').requestSubmit(); return true; } };
+    if (!go()) setTimeout(function () { if (!go()) setTimeout(go, 4000); }, 1500);
+    document.getElementById('translate').scrollIntoView();
+  }
+  // listen: the voice of the browser. Italian and English are read by their own voice; a variety has
+  // none yet, so it is read by the Italian one, after its letters are written as Italian reads them
+  // VOICED: the varieties read by the Italian voice; empty until the readers of each variety agree
+  var synth = window.speechSynthesis, listen = document.getElementById('listen'), VOICED = {};
+  var SPELL = {
+    all: [[/ḍḍ/g, 'dd'], [/ḍ/g, 'd'], [/[âà](?=\s|$)/g, 'à'], [/â/g, 'a'], [/ê/g, 'e'], [/î/g, 'i'], [/ô/g, 'o'], [/û/g, 'u'], [/ë/g, 'e']],
+    lmo: [[/ö/g, 'e'], [/ü/g, 'iu']], lmo_east: [[/ö/g, 'e'], [/ü/g, 'iu']], pms: [[/ö/g, 'e'], [/ü/g, 'iu']],
+    eml: [[/ö/g, 'e'], [/ü/g, 'iu']], lij: [[/æ/g, 'e'], [/ö/g, 'e'], [/x/g, 'sg']], vec: [[/x/g, 'z']],
+    fur: [[/ç/g, 'ci'], [/cj/g, 'chi'], [/gj/g, 'ghi']], srd: [[/x/g, 'sg']]
+  };
+  function voice(l) {
+    var vs = synth.getVoices(), want = l === 'en' ? 'en' : 'it';
+    return vs.filter(function (v) { return v.lang.toLowerCase().indexOf(want) === 0; })[0] || null;
+  }
+  function spoken(t, l) {
+    if (l === 'en' || l === 'it') return t;
+    (SPELL.all.concat(SPELL[l] || [])).forEach(function (r) { t = t.replace(r[0], r[1]); });
+    return t;
+  }
+  function canListen() { var l = tgt.value; listen.hidden = !(synth && said() && (l === 'it' || l === 'en' || VOICED[l]) && voice(l)); }
+  if (synth) {
+    synth.onvoiceschanged = canListen;
+    new MutationObserver(canListen).observe(out, { childList: true, characterData: true, subtree: true });
+    tgt.addEventListener('change', canListen);
+    listen.addEventListener('click', function () {
+      if (synth.speaking) { synth.cancel(); return; }
+      var l = tgt.value, u = new SpeechSynthesisUtterance(spoken(said(), l));
+      u.voice = voice(l); u.lang = u.voice.lang; u.rate = .95;
+      synth.speak(u);
+      if (l !== 'en' && l !== 'it') flash(['read by an Italian voice, the pronunciation is approximate', 'letto da una voce italiana, la pronuncia è approssimata']);
+    });
+  }
 })();
 
 (function () {
