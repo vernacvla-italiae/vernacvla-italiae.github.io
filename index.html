@@ -92,6 +92,11 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
 .translate .tools { display: flex; gap: var(--f8); align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
 .translate .tools button { font-size: var(--s-075); padding: var(--f3) var(--f8); }
 .translate .tools .count { margin-left: auto; }
+.translate output:not([contenteditable="true"]) { cursor: help; }
+.translate .dict { font-size: var(--s-05); border-left: 2px solid var(--gold); padding: var(--f3) 0 var(--f3) var(--f13); }
+.translate .dict b { font-weight: 500; color: var(--ink); }
+.translate .dict .src { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
+.translate .dict p { margin: 0 0 var(--f3); max-width: none; }
 table { border-collapse: collapse; width: 100%; max-width: 33em; margin-bottom: var(--line); }
 td, th { text-align: left; padding: var(--f5) var(--f8) var(--f5) 0; border-bottom: 1px solid var(--rule); }
 th { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter-spacing: .1em;
@@ -183,6 +188,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <textarea id="in" aria-label="Text"></textarea>
   <output id="out" aria-live="polite"></output>
   <div class="tools"><button type="button" id="listen" hidden><span data-l="en">listen</span><span data-l="it" lang="it">ascolta</span></button><button type="button" id="copy"><span data-l="en">copy</span><span data-l="it" lang="it">copia</span></button><button type="button" id="share"><span data-l="en">link</span><span data-l="it" lang="it">link</span></button><button type="button" id="fix"><span data-l="en">correct</span><span data-l="it" lang="it">correggi</span></button><button type="button" id="send" hidden><span data-l="en">send the correction</span><span data-l="it" lang="it">invia la correzione</span></button><span class="note" id="note"></span><span class="count" id="count"></span></div>
+  <div class="dict" id="dict" hidden></div>
 </form>
     </div>
   </div>
@@ -429,6 +435,37 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     unfix();
   });
   document.getElementById('tr').addEventListener('submit', unfix);
+  // the dictionary under a word: a click on a word of the translation shows its entries in the open
+  // lexicons of the variety (dict/<lang>.json, written by scripts/dictionary.py), with their source
+  var dictBox = document.getElementById('dict'), DICT = {}, SOURCES = null;
+  function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }); }
+  function bare(w) { return w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC'); }
+  function wordAt(e) {
+    var r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+    if (!r && document.caretPositionFromPoint) { var p = document.caretPositionFromPoint(e.clientX, e.clientY); if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); } }
+    if (!r || r.startContainer.nodeType !== 3) return '';
+    var t = r.startContainer.textContent, i = r.startOffset, W = /[\p{L}\p{M}'’]/u, a = i, b = i;
+    while (a > 0 && W.test(t[a - 1])) a--;
+    while (b < t.length && W.test(t[b])) b++;
+    return t.slice(a, b).replace(/^['’]+|['’]+$/g, '');
+  }
+  out.addEventListener('click', function (e) {
+    if (out.contentEditable === 'true' || !said()) return;
+    var w = wordAt(e), l = tgt.value, en = root.getAttribute('data-base') === 'en';
+    if (!w) return;
+    if (!DICT[l]) DICT[l] = getJSON('dict/' + l + '.json');
+    Promise.all([DICT[l], SOURCES || (SOURCES = getJSON('dict/sources.json'))]).then(function (d) {
+      var hits = d[0] && (d[0][bare(w)] || d[0][bare(w.replace(/^[a-z]+['’]/i, ''))]), srcs = d[1] || [];
+      dictBox.hidden = false;
+      if (!hits) { dictBox.innerHTML = '<p><b>' + esc(w) + '</b> <span class="src">' + (en ? 'not in our dictionaries' : esc(T('non è nei nostri dizionari'))) + '</span></p>'; return; }
+      dictBox.innerHTML = hits.map(function (h) {
+        var s = srcs[h[3]] || {};
+        return '<p><b>' + esc(h[0]) + '</b> ' + esc(h[1]) + ' <span class="src">(' + h[2] + ') · ' +
+          (s.url ? '<a href="' + esc(s.url) + '">' + esc(s.title) + '</a>' : esc(s.title || '')) + ' · ' + esc(s.license || '') + '</span></p>';
+      }).join('');
+    });
+  });
+  new MutationObserver(function () { if (!said()) dictBox.hidden = true; }).observe(out, { childList: true, characterData: true, subtree: true });
   // listen: the voice of the browser. Italian and English are read by their own voice; a variety has
   // none yet, so it is read by the Italian one, after its letters are written as Italian reads them
   // VOICED: the varieties read by the Italian voice; empty until the readers of each variety agree

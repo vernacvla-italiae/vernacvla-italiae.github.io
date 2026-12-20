@@ -1,0 +1,247 @@
+[
+ {
+  "title": "Finamore, Dialetto e lingua (1898)",
+  "url": "https://archive.org/details/FinamoreDialettoLingua",
+  "license": "public domain"
+ },
+ {
+  "title": "Romani, Abruzzesismi (1907)",
+  "url": "https://it.wikisource.org/wiki/Abruzzesismi_(1907)",
+  "license": "public domain"
+ },
+ {
+  "title": "Scerbo, Sul dialetto calabro (1886)",
+  "url": "https://archive.org/details/ScerboDialettoCalabro",
+  "license": "public domain"
+ },
+ {
+  "title": "Schmeller, Cimbrisches Wörterbuch (1855): Cimbrian words and phrases with German and Italian glosses",
+  "url": "https://archive.org/details/10922281bsb",
+  "license": "public domain"
+ },
+ {
+  "title": "Wiktionary, Cimbrian headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Cimbrian/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Zingerle, Lusernisches Wörterbuch (1869): Lusérn words with their German meaning",
+  "url": "https://archive.org/details/bub_gb_XIIRAAAAMAAJ",
+  "license": "public domain"
+ },
+ {
+  "title": "Wikibooks, courses of Neapolitan and of the dialect of Pizzone",
+  "url": "https://en.wikibooks.org/wiki/Neapolitan,",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Corsican Wiktionary (co.wiktionary.org): headwords with their Italian, English and French translations",
+  "url": "https://dumps.wikimedia.org/cowiktionary/latest/cowiktionary-latest-pages-articles.xml.bz2",
+  "license": "CC BY-SA"
+ },
+ {
+  "title": "Wiktionary, Corsican headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Corsican/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Guerrini, Sonetti romagnoli (1920): the glosses",
+  "url": "https://wikisource.org/wiki/Index:Sonetti_Romagnoli.djvu",
+  "license": "public domain"
+ },
+ {
+  "title": "Wiktionary, Emilian and Romagnol headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Emilian/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Wiktionary, Franco-Provençal headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Franco-Proven%C3%A7al/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "PanLex, Friulian words with their Italian equivalents (fur-000)",
+  "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
+  "license": "CC0 1.0"
+ },
+ {
+  "title": "Wiktionary, Friulian headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Friulian/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "PanLex, Fascian Ladin words with their Italian equivalents (lld-000)",
+  "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
+  "license": "CC0 1.0"
+ },
+ {
+  "title": "Vocabolar dl ladin leterar, vol. 1 (Videsott 2020)",
+  "url": "https://wikisource.org/wiki/Index:Vocabolardlladinleterar.pdf",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Wiktionary, Ladin headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Ladin/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "PanLex, Ligurian glossaries (lij-000, lij-001, lij-002)",
+  "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
+  "license": "CC0 1.0"
+ },
+ {
+  "title": "Wiktionary, Ligurian headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Ligurian/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Gambini, Vocabolario pavese-italiano (1850)",
+  "url": "https://archive.org/details/vocabolario-pavese-italiano-ed-italiano",
+  "license": "public domain"
+ },
+ {
+  "title": "PanLex, western Lombard glossaries (lmo-000, lmo-001, lmo-002)",
+  "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
+  "license": "CC0 1.0"
+ },
+ {
+  "title": "Peri, Vocabolario cremonese italiano (1847)",
+  "url": "https://archive.org/details/bub_gb_p9DcJMpqIE4C",
+  "license": "public domain"
+ },
+ {
+  "title": "Wiktionary, Lombard headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Lombard/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Basile, Lo cunto de li cunti, ed. Croce (1891), glosses of the footnotes",
+  "url": "https://it.wikisource.org/wiki/Indice:Basile_-_Lu_cunto_de_li_cunti,_Vol.I.djvu",
+  "license": "public domain"
+ },
+ {
+  "title": "Di Giacomo, Canzone e ariette nove (1916), glossary",
+  "url": "https://nap.wikisource.org/wiki/Canzone_e_Ariette_nove/Glossario",
+  "license": "public domain"
+ },
+ {
+  "title": "Galiani and the Accademici Filopatridi, Vocabolario delle parole del dialetto napoletano (1789)",
+  "url": "https://archive.org/details/bub_gb_NxcJAAAAQAAJ",
+  "license": "public domain"
+ },
+ {
+  "title": "Gusumpaur, Vocabolario ornitologico napolitano-italiano (1874)",
+  "url": "https://archive.org/details/vocabolarioorni00gusugoog",
+  "license": "public domain"
+ },
+ {
+  "title": "Imbriani, Canti popolari avellinesi (1874), glosses of the footnotes",
+  "url": "https://archive.org/details/cantipopolariav00igoog",
+  "license": "public domain"
+ },
+ {
+  "title": "Molinaro Del Chiaro, Canti popolari raccolti in Napoli (1916), glosses of the footnotes",
+  "url": "https://archive.org/details/cantipopolarirac00moliuoft",
+  "license": "public domain"
+ },
+ {
+  "title": "Neapolitan Spoken Corpus, validated Neapolitan-Italian lexicon",
+  "url": "https://huggingface.co/datasets/michaelcacioli/Neapolitan-Spoken-Corpus",
+  "license": "CC BY-NC 4.0"
+ },
+ {
+  "title": "PanLex, Neapolitan glossary (variety nap-002)",
+  "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
+  "license": "CC0 1.0"
+ },
+ {
+  "title": "Puoti, Vocabolario domestico napoletano e toscano (2nd ed., 1850)",
+  "url": "https://archive.org/details/bub_gb_EEPBibz2HiEC",
+  "license": "public domain"
+ },
+ {
+  "title": "Wiktionary, Neapolitan headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Neapolitan/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "PanLex, Piedmontese glossaries (pms-000, pms-002)",
+  "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
+  "license": "CC0 1.0"
+ },
+ {
+  "title": "Ponza, Vocabolario piemontese-italiano (1860 edition)",
+  "url": "https://archive.org/details/vocabolariopiem02ponzgoog",
+  "license": "public domain"
+ },
+ {
+  "title": "Wiktionary, Piedmontese headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Piedmontese/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Wiktionary, Tarantino headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Tarantino/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "PanLex, Sardinian glossaries (srd-000, src-000, sro-000)",
+  "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
+  "license": "CC0 1.0"
+ },
+ {
+  "title": "Wiktionary, Sardinian headwords with their English glosses",
+  "url": "https://kaikki.org/dictionary/Sardinian/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Biundi, Vocabolario manuale completo siciliano-italiano (1851)",
+  "url": "https://archive.org/details/vocabolariomanua00biun",
+  "license": "public domain"
+ },
+ {
+  "title": "PanLex, Sicilian glossaries (scn-000, scn-001)",
+  "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
+  "license": "CC0 1.0"
+ },
+ {
+  "title": "Sicilian Wiktionary, headwords with their Italian and English translations",
+  "url": "https://dumps.wikimedia.org/scnwiktionary/latest/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Wiktionary, Sicilian headwords with their glosses",
+  "url": "https://kaikki.org/dictionary/Sicilian/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Angeli, Piccolo vocabolario veronese e toscano (1821)",
+  "url": "https://archive.org/details/bub_gb_jlRVj4h0uEYC",
+  "license": "public domain"
+ },
+ {
+  "title": "Boerio, Dizionario del dialetto veneziano (1867)",
+  "url": "https://archive.org/details/dizionariodeldi00boergoog",
+  "license": "public domain"
+ },
+ {
+  "title": "Boerio, Dizionario del dialetto veneziano (1867): Italian-Venetian index",
+  "url": "https://archive.org/details/dizionariodeldi00boergoog",
+  "license": "public domain"
+ },
+ {
+  "title": "Goldoni, Opere complete: the author's glosses of his Venetian lines",
+  "url": "https://it.wikisource.org/wiki/Indice:Goldoni_-_Opere_complete,_Venezia_1907,_I.djvu",
+  "license": "public domain"
+ },
+ {
+  "title": "PanLex, Venetian words with their Italian equivalents (vec-000)",
+  "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
+  "license": "CC0 1.0"
+ },
+ {
+  "title": "Wiktionary, Venetian headwords with their glosses",
+  "url": "",
+  "license": "CC BY-SA 4.0"
+ }
+]
