@@ -81,6 +81,7 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
   border: 1px solid var(--rule); border-radius: var(--f5); padding: var(--f8) var(--f13); min-height: 5.5em;
   display: block; width: 100%; }
 .translate output { color: var(--ink-soft); white-space: pre-wrap; }
+.translate output[contenteditable="true"] { color: var(--ink); border-color: var(--accent); outline: none; }
 .translate .bar { display: flex; gap: var(--f13); align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: var(--s-05); }
 .translate select, .translate button { font: inherit; color: var(--ink); background: var(--tone-2);
   border: 1px solid var(--rule); border-radius: var(--f5); padding: var(--f5) var(--f8); }
@@ -181,7 +182,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   </div>
   <textarea id="in" aria-label="Text"></textarea>
   <output id="out" aria-live="polite"></output>
-  <div class="tools"><button type="button" id="listen" hidden><span data-l="en">listen</span><span data-l="it" lang="it">ascolta</span></button><button type="button" id="copy"><span data-l="en">copy</span><span data-l="it" lang="it">copia</span></button><button type="button" id="share"><span data-l="en">link</span><span data-l="it" lang="it">link</span></button><span class="note" id="note"></span><span class="count" id="count"></span></div>
+  <div class="tools"><button type="button" id="listen" hidden><span data-l="en">listen</span><span data-l="it" lang="it">ascolta</span></button><button type="button" id="copy"><span data-l="en">copy</span><span data-l="it" lang="it">copia</span></button><button type="button" id="share"><span data-l="en">link</span><span data-l="it" lang="it">link</span></button><button type="button" id="fix"><span data-l="en">correct</span><span data-l="it" lang="it">correggi</span></button><button type="button" id="send" hidden><span data-l="en">send the correction</span><span data-l="it" lang="it">invia la correzione</span></button><span class="note" id="note"></span><span class="count" id="count"></span></div>
 </form>
     </div>
   </div>
@@ -391,7 +392,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   txt.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); document.getElementById('tr').requestSubmit(); }
   });
-  function flash(msg) { var en = root.getAttribute('data-base') === 'en'; note.textContent = en ? msg[0] : T(msg[1]); setTimeout(function () { note.textContent = ''; }, 2500); }
+  function flash(msg) { var en = root.getAttribute('data-base') === 'en'; note.textContent = en ? msg[0] : T(msg[1]); setTimeout(function () { note.textContent = ''; }, 4000); }
   function said() { var o = out.textContent; return o && o !== '…' ? o : ''; }
   document.getElementById('copy').addEventListener('click', function () {
     if (said() && navigator.clipboard) navigator.clipboard.writeText(said()).then(function () { flash(['copied', 'copiato']); });
@@ -408,6 +409,26 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     if (!go()) setTimeout(function () { if (!go()) setTimeout(go, 4000); }, 1500);
     document.getElementById('translate').scrollIntoView();
   }
+  // correct: the translation becomes editable, and the reader's version goes to the service, which keeps it
+  // (with the text, the languages and the model's translation, nothing about the reader) for the next data
+  var fix = document.getElementById('fix'), send = document.getElementById('send'), proposed = null;
+  fix.addEventListener('click', function () {
+    if (!said()) return;
+    proposed = { text: txt.value, src: src.value, tgt: tgt.value, model: said() };
+    out.contentEditable = 'true'; out.focus(); send.hidden = false; fix.hidden = true;
+    flash(['write the right translation, then send it', 'scrivi la traduzione giusta, poi inviala']);
+  });
+  function unfix() { out.contentEditable = 'false'; send.hidden = true; fix.hidden = false; proposed = null; }
+  send.addEventListener('click', function () {
+    var c = out.innerText.trim(), p = proposed;
+    if (!p || !c || c === p.model.trim()) { unfix(); return; }
+    p.correction = c;
+    fetch(API.replace(/translate$/, 'suggest'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+      .then(function (r) { flash(r.ok ? ['thank you, it will be reviewed and used to train the next model', 'grazie, la rivediamo e la usiamo per addestrare il prossimo modello'] : ['not sent', 'non inviata']); },
+            function () { flash(['not sent', 'non inviata']); });
+    unfix();
+  });
+  document.getElementById('tr').addEventListener('submit', unfix);
   // listen: the voice of the browser. Italian and English are read by their own voice; a variety has
   // none yet, so it is read by the Italian one, after its letters are written as Italian reads them
   // VOICED: the varieties read by the Italian voice; empty until the readers of each variety agree

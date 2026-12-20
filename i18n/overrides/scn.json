@@ -6,5 +6,7 @@
  "rivista bilingue, siciliano e inglese": "rivista bilingui, sicilianu e nglisi",
  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora, fra cui il siciliano di Arba Sicula (Climbing the Ladder); il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.": "Un sulu modellu traduci tra dui quali si sia dî varietà dâ tabbella, l'italianu e lu nglisi: NLLB-200 3.3B adattatu ê testi paralleli arricugghiuti finu a ora, tra cui lu sicilianu di Arba Sicula (Climbing the Ladder); lu modellu, li so punteggi e li so limiti canusciuti sunnu supra Hugging Face. Pô sicilianu, lu tradutturi ufficiali, tinutu agghiurnatu, è Napizia Translate. Lu sirvizziu si addurmisci quannu nuddu lu usa, quinni la prima traduzzioni pò richièdiri nzinu a un minutu.",
  "link": "link",
- "ascolta": "ascuta"
+ "ascolta": "ascuta",
+ "correggi": "currèggi",
+ "invia la correzione": "manna la currizzioni"
 }
