@@ -1,7 +1,7 @@
 """Translate the Italian text of index.html into the varieties with our own translator, so that
 the page can be read in each of them and follows the model as it changes.
 
-    python3 scripts/i18n.py scn
+    python3 scripts/i18n.py scn [--new]
 
 The text of every element marked data-l="it" (and every Italian string of the map cards,
 written as L('en', 'it') in the script) is sent to the translator, and i18n/<lang>.json maps it
@@ -88,10 +88,14 @@ def keep_form(src, tgt):
 
 def main():
     lang = sys.argv[1]
-    strings = {t: keep_form(t, translate(t, lang)) for t in texts((ROOT / "index.html").read_text(encoding="utf-8"))}
     out = ROOT / "i18n" / f"{lang}.json"
     out.parent.mkdir(exist_ok=True)
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    # --new: keep the translations already made, so that a reader's review of them is not undone
+    # by a new model, and translate only the strings the page did not have
+    keep = old if "--new" in sys.argv else {}
+    strings = {t: keep[t] if t in keep else keep_form(t, translate(t, lang))
+               for t in texts((ROOT / "index.html").read_text(encoding="utf-8"))}
     if strings != old:
         out.write_text(json.dumps(strings, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{lang}: {len(strings)} strings, {'changed' if strings != old else 'unchanged'}")
