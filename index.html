@@ -506,10 +506,10 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   });
   new MutationObserver(function () { if (!said()) dictBox.hidden = true; }).observe(out, { childList: true, characterData: true, subtree: true });
   // listen: the voice of the browser. Italian and English are read by their own voice; a variety has
-  // none yet, so it is read by the Italian one, after its letters are written as Italian reads them
+  // none yet, so it is read by the Italian one, after its letters are written as Italian reads them and
+  // every accent is removed (some Italian voices read 'varietà' as 'variet A-grave')
   var synth = window.speechSynthesis, listen = document.getElementById('listen');
   var SPELL = {
-    all: [[/ḍḍ/g, 'dd'], [/ḍ/g, 'd'], [/(^|[\s(])[âà](?=[\s,.;:!?]|$)/g, '$1a'], [/[âà](?=[\s,.;:!?]|$)/g, 'à'], [/â/g, 'a'], [/ê/g, 'e'], [/î/g, 'i'], [/ô/g, 'o'], [/û/g, 'u'], [/ë/g, 'e']],
     lmo: [[/ö/g, 'e'], [/ü/g, 'iu']], lmo_east: [[/ö/g, 'e'], [/ü/g, 'iu']], pms: [[/ö/g, 'e'], [/ü/g, 'iu']],
     eml: [[/ö/g, 'e'], [/ü/g, 'iu']], lij: [[/æ/g, 'e'], [/ö/g, 'e'], [/x/g, 'sg']], vec: [[/x/g, 'z']],
     fur: [[/ç/g, 'ci'], [/cj/g, 'chi'], [/gj/g, 'ghi']], srd: [[/x/g, 'sg']]
@@ -520,8 +520,8 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   }
   function spoken(t, l) {
     if (l === 'en' || l === 'it') return t;
-    (SPELL.all.concat(SPELL[l] || [])).forEach(function (r) { t = t.replace(r[0], r[1]); });
-    return t;
+    (SPELL[l] || []).forEach(function (r) { t = t.replace(r[0], r[1]); });
+    return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');   // some voices spell out an accent
   }
   function canListen() { listen.hidden = !(synth && said() && voice(tgt.value)); }
   if (synth) {
