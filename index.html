@@ -51,7 +51,7 @@ a:hover, a:focus-visible { border-bottom-color: var(--link); }
 .lang .more-btn svg { width: .7em; height: .45em; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform .15s; }
 .lang .more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .lang .more.on .more-btn { color: var(--accent); border-bottom-color: var(--gold); }
-.lang .more-list { position: absolute; right: 0; top: calc(100% + var(--f5)); z-index: 5; min-width: 100%;
+.lang .more-list { position: absolute; right: 0; top: calc(100% + var(--f5)); z-index: 5; min-width: 100%; max-height: 70vh; overflow-y: auto;
   display: flex; flex-direction: column; padding: var(--f5) 0; background: var(--tone-2);
   border: 1px solid var(--rule); border-top: 1px solid var(--gold); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
 .lang .more-list[hidden] { display: none; }
@@ -285,7 +285,10 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     mol: 'Molisano', cit: 'Mediano', cos: 'Corsu', grk: 'Griko', oci: 'Occitan (lengadocian)', oci_alp: 'Occitan (alpin)',
     cim: 'Zimbar', mhn: 'Bersntolerisch' };
   // the languages of the page itself: a variety here has its translation of the site in i18n/
-  var SITE = { scn: 'Sicilianu' };
+  var SITE = {};
+  ['scn', 'srd', 'lmo', 'fur', 'lij', 'nap', 'vec', 'lld', 'pms', 'cos', 'eml', 'apu', 'cit', 'grk', 'mol', 'sal', 'cal',
+   'cim', 'luc', 'abr', 'oci', 'alt', 'mhn'].sort(function (a, b) { return SELF[a].localeCompare(SELF[b]); })
+    .forEach(function (c) { SITE[c] = SELF[c]; });
   var src = document.getElementById('src'), tgt = document.getElementById('tgt'),
       txt = document.getElementById('in'), out = document.getElementById('out'), touched = false;
   function opts(sel, names, keep) {
@@ -506,7 +509,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   // none yet, so it is read by the Italian one, after its letters are written as Italian reads them
   var synth = window.speechSynthesis, listen = document.getElementById('listen');
   var SPELL = {
-    all: [[/ḍḍ/g, 'dd'], [/ḍ/g, 'd'], [/[âà](?=\s|$)/g, 'à'], [/â/g, 'a'], [/ê/g, 'e'], [/î/g, 'i'], [/ô/g, 'o'], [/û/g, 'u'], [/ë/g, 'e']],
+    all: [[/ḍḍ/g, 'dd'], [/ḍ/g, 'd'], [/(^|[\s(])[âà](?=[\s,.;:!?]|$)/g, '$1a'], [/[âà](?=[\s,.;:!?]|$)/g, 'à'], [/â/g, 'a'], [/ê/g, 'e'], [/î/g, 'i'], [/ô/g, 'o'], [/û/g, 'u'], [/ë/g, 'e']],
     lmo: [[/ö/g, 'e'], [/ü/g, 'iu']], lmo_east: [[/ö/g, 'e'], [/ü/g, 'iu']], pms: [[/ö/g, 'e'], [/ü/g, 'iu']],
     eml: [[/ö/g, 'e'], [/ü/g, 'iu']], lij: [[/æ/g, 'e'], [/ö/g, 'e'], [/x/g, 'sg']], vec: [[/x/g, 'z']],
     fur: [[/ç/g, 'ci'], [/cj/g, 'chi'], [/gj/g, 'ghi']], srd: [[/x/g, 'sg']]

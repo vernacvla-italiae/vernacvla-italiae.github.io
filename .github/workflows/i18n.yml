@@ -13,7 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/i18n.py scn
+      # on a push only the strings the page did not have are translated; the weekly run redoes them all
+      - run: |
+          for l in $(python3 -c "import re; s = open('index.html').read(); print(*re.findall(r\"'([a-z_]+)'\", re.search(r'var SITE = \{\};\s*\[(.*?)\]', s, re.S).group(1)))"); do
+            python3 scripts/i18n.py $l ${{ github.event_name == 'push' && '--new' || '' }}
+          done
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
