@@ -39,5 +39,7 @@
   "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà": "NLLB-200 3.3B sön nosc test, zënza y cun l'adatamënt a dötes les varietés",
   "Dove c’è cuore, c’è speranza.": "Olache al é cör, él speranza.",
   "Pugliese": "Pugliesc",
-  "Divina Commedia in friulano": "Divina Comedia en furlan"
+  "Divina Commedia in friulano": "Divina Comedia en furlan",
+  "svuota": "juta",
+  "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "I dac vëgn dai tesć che é tla lista, cun fontana y lizenza, tl codesc dla pipeline (sources.py): dilan a si auturs y editurs, y por le sizilian a Arba Sicula, Gaetano Cipolla y Arthur Dieli."
 }

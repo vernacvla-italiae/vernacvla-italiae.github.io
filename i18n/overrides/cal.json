@@ -55,5 +55,8 @@
  "fonti": "fonti",
  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà": "NLLB-200 3.3B supra u nostru test, senza e cu l'adattamentu a tutti i varietà",
  "Dove c’è cuore, c’è speranza.": "Duve c'è cori, c'è speranza.",
- "Il servizio non risponde.": "U serviziu nun rispundi."
+ "Il servizio non risponde.": "U serviziu nun rispundi.",
+ "svuota": "divaca",
+ "modello del": "mudellu du",
+ "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "I dati vèninu d'i testi elencati, cu fonti e licenza, nt'u codici da pipeline (sources.py): grazzi ai so autori e edituri, e pe u sicilianu a Arba Sicula, Gaetano Cipolla e Arthur Dieli."
 }

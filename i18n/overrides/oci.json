@@ -95,5 +95,8 @@
  "dopo": "aprèp",
  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà": "NLLB-200 3.3B sus nòstre tèst, sens e amb l'adaptacion a totas las varietats",
  "Dove c’è cuore, c’è speranza.": "Ont i a de còr, i a d'esperança.",
- "Il servizio non risponde.": "Lo servici respond pas."
+ "Il servizio non risponde.": "Lo servici respond pas.",
+ "svuota": "voida",
+ "modello del": "modèl del",
+ "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "Las donadas venon dels tèxtes listats, amb font e licéncia, dins lo còdi de la pipeline (sources.py): gràcias a lors autors e editors, e pel sicilian a Arba Sicula, Gaetano Cipolla e Arthur Dieli."
 }

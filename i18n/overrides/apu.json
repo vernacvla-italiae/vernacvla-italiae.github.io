@@ -90,5 +90,8 @@
  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà": "NLLB-200 3.3B sus a 'u test nuèstre, senze e cu l'adattamende a tutte le varietà",
  "Dove c’è cuore, c’è speranza.": "Addò stè 'u core, stè 'a speranze.",
  "Il servizio non risponde.": "'U servizie non ge responne.",
- "Salentino": "Salentine"
+ "Salentino": "Salentine",
+ "svuota": "sdevache",
+ "modello del": "modelle d'u",
+ "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "Le date avènene da le teste elencate, cu 'a sorgende e 'a licenze, jndr'à 'u codece d'a pipeline (sources.py): grazie a l'autore e a l'editore lore, e pe 'u siciliane a Arba Sicula, Gaetano Cipolla e Arthur Dieli."
 }

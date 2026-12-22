@@ -99,5 +99,7 @@
  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà": "NLLB-200 3.3B af inser test, a'ne ont pet en u'passen af òlla de varietetn",
  "Dove c’è cuore, c’è speranza.": "Bou as hèrz ist, ist hoffnung.",
  "Il servizio non risponde.": "Der dinst enkeit nèt.",
- "Il miracolo delle noci, nei dialetti": "S mirakl va de nuss, en de dialektn"
+ "Il miracolo delle noci, nei dialetti": "S mirakl va de nuss, en de dialektn",
+ "svuota": "lar mòchen",
+ "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "De datn kemmen va de tekstn as gnennt sai', pet quell ont lizenz, en de code va de pipeline (sources.py): dònk en de autorn ont en de verleger, ont ver s sizilianisch en Arba Sicula, Gaetano Cipolla ont Arthur Dieli."
 }

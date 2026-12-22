@@ -103,5 +103,8 @@
  "dopo": "darnå",
  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà": "NLLB-200 3.3B af ünsarn test, åna un pitt dar adatatziong af alle di varietétn",
  "Dove c’è cuore, c’è speranza.": "Bo 'z iz hèrtz, 'z iz hoffnung.",
- "Il servizio non risponde.": "Dar dianst rispùndart nèt."
+ "Il servizio non risponde.": "Dar dianst rispùndart nèt.",
+ "svuota": "aulearn",
+ "modello del": "modèll von",
+ "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "Di date khemmen vo di tèkste boda soin genennt, pitt kuèll un lizentz, in kode vodar pipeline (sources.py): vorgèllz Gott in autórn un in redaktór, un vor 'z sitzilianar in Arba Sicula, Gaetano Cipolla un Arthur Dieli."
 }
