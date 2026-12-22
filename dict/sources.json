@@ -62,7 +62,7 @@
  {
   "title": "PanLex, Friulian words with their Italian equivalents (fur-000)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
-  "license": "CC0 1.0"
+  "license": "CC BY-NC-SA 4.0"
  },
  {
   "title": "Wiktionary, Friulian headwords with their glosses",
@@ -72,7 +72,7 @@
  {
   "title": "PanLex, Fascian Ladin words with their Italian equivalents (lld-000)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
-  "license": "CC0 1.0"
+  "license": "CC BY-NC-SA 4.0"
  },
  {
   "title": "Vocabolar dl ladin leterar, vol. 1 (Videsott 2020)",
@@ -87,7 +87,7 @@
  {
   "title": "PanLex, Ligurian glossaries (lij-000, lij-001, lij-002)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
-  "license": "CC0 1.0"
+  "license": "CC BY-NC-SA 4.0"
  },
  {
   "title": "Wiktionary, Ligurian headwords with their glosses",
@@ -102,7 +102,7 @@
  {
   "title": "PanLex, western Lombard glossaries (lmo-000, lmo-001, lmo-002)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
-  "license": "CC0 1.0"
+  "license": "CC BY-NC-SA 4.0"
  },
  {
   "title": "Peri, Vocabolario cremonese italiano (1847)",
@@ -152,7 +152,7 @@
  {
   "title": "PanLex, Neapolitan glossary (variety nap-002)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
-  "license": "CC0 1.0"
+  "license": "CC BY-NC-SA 4.0"
  },
  {
   "title": "Puoti, Vocabolario domestico napoletano e toscano (2nd ed., 1850)",
@@ -167,7 +167,7 @@
  {
   "title": "PanLex, Piedmontese glossaries (pms-000, pms-002)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
-  "license": "CC0 1.0"
+  "license": "CC BY-NC-SA 4.0"
  },
  {
   "title": "Ponza, Vocabolario piemontese-italiano (1860 edition)",
@@ -187,7 +187,7 @@
  {
   "title": "PanLex, Sardinian glossaries (srd-000, src-000, sro-000)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
-  "license": "CC0 1.0"
+  "license": "CC BY-NC-SA 4.0"
  },
  {
   "title": "Wiktionary, Sardinian headwords with their English glosses",
@@ -202,7 +202,7 @@
  {
   "title": "PanLex, Sicilian glossaries (scn-000, scn-001)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
-  "license": "CC0 1.0"
+  "license": "CC BY-NC-SA 4.0"
  },
  {
   "title": "Sicilian Wiktionary, headwords with their Italian and English translations",
@@ -237,7 +237,7 @@
  {
   "title": "PanLex, Venetian words with their Italian equivalents (vec-000)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
-  "license": "CC0 1.0"
+  "license": "CC BY-NC-SA 4.0"
  },
  {
   "title": "Wiktionary, Venetian headwords with their glosses",
