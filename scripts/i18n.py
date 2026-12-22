@@ -4,8 +4,8 @@ the page can be read in each of them and follows the model as it changes.
     python3 scripts/i18n.py scn [--new]
 
 The text of every element marked data-l="it" (and every Italian string of the script: the map
-cards, written as L('en', 'it'), the strings passed to T(), and the names of the tenses of the
-conjugator) is sent to the translator, and i18n/<lang>.json maps it
+cards, written as L('en', 'it'), the strings passed to T(), the messages of flash(), written as
+['en', 'it'], and the names of the tenses of the conjugator) is sent to the translator, and i18n/<lang>.json maps it
 to its translation. A reader's correction goes in i18n/overrides/<lang>.json, which the page
 applies over the automatic one; this script never touches it.
 """
@@ -61,6 +61,8 @@ def texts(page):
         p.out.append(norm(html.unescape(re.sub(r"<[^>]+>", " ", it.replace("\\'", "'")))))
     # the strings the script translates with T(), and the names of the tenses of the conjugator
     p.out += re.findall(r"\bT\('([^']+)'\)", script)
+    for call in re.findall(r"flash\((.*)", script):
+        p.out += re.findall(r"\['(?:[^'\\]|\\.)*', '((?:[^'\\]|\\.)*)'\]", call)
     tense, nonfin = (re.search(rf"var {v} = (.*?);", script, re.S).group(1) for v in ("TENSE", "NONFIN"))
     p.out += re.findall(r": '([^']+)'", tense) + re.findall(r"\['\w+', '([^']+)'", nonfin)
     return list(dict.fromkeys([t for t in p.out + EXTRA if t and t not in KEEP]))
@@ -96,8 +98,9 @@ def main():
     out = ROOT / "i18n" / f"{lang}.json"
     out.parent.mkdir(exist_ok=True)
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
-    # --new: keep the translations already made, so that a reader's review of them is not undone
-    # by a new model, and translate only the strings the page did not have
+    # --new (on a push): keep the translations already made and translate only the strings the page did
+    # not have; without it (the weekly run) every string is translated again by the model served.
+    # A reader's correction is in i18n/overrides/ and holds in both cases
     keep = old if "--new" in sys.argv else {}
     strings = {t: keep[t] if t in keep else keep_form(t, translate(t, lang))
                for t in texts((ROOT / "index.html").read_text(encoding="utf-8"))}

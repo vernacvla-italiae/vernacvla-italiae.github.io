@@ -2,8 +2,9 @@
 lowercase and without accents, to its entries [headword, gloss, pivot language, source],
 dict/<lang>.rev.json maps an Italian or English word to the entries whose gloss it is (for a translation
 from the variety), and dict/sources.json lists the sources (title, url, license). Only the lexicons whose
-license lets them be published are read (public domain, CC0, CC BY, CC BY-SA, GPL); those for research
-only are left out, and so are those whose sample was too noisy (NOISY).
+license lets them be published are read (public domain, CC0, GPL, and CC BY in all its forms, the
+non-commercial ones too, which a site without commerce that credits each source may publish); those for
+research only are left out, and so are those whose sample was too noisy (NOISY).
 
     python3 scripts/dictionary.py <data dir written by the fetchers>
 """

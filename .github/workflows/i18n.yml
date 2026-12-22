@@ -5,7 +5,7 @@ on:
     - cron: "17 4 * * 1"
   workflow_dispatch:
   push:
-    paths: [index.html, scripts/i18n.py]
+    paths: [index.html, scripts/i18n.py, scripts/pages.py]
 permissions:
   contents: write
 jobs:
@@ -18,8 +18,10 @@ jobs:
           for l in $(python3 -c "import re; s = open('index.html').read(); print(*re.findall(r\"'([a-z_]+)'\", re.search(r'var SITE = \{\};\s*\[(.*?)\]', s, re.S).group(1)))"); do
             python3 scripts/i18n.py $l ${{ github.event_name == 'push' && '--new' || '' }}
           done
+      # the page of each variety is a copy of index.html: made again after every change
+      - run: python3 scripts/pages.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add i18n
-          git diff --cached --quiet || (git commit -m "Translations from the current models" && git push)
+          git add i18n index.html *.html sitemap.xml
+          git diff --cached --quiet || (git commit -m "Translations from the current models, and the pages of the varieties" && git push)
