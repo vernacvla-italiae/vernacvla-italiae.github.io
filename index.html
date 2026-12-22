@@ -330,7 +330,19 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     var s = src.value, t = tgt.value; opts(src, all, s); targets(t);
   }
   menus();
-  function pick(s, t) { src.value = s; targets(t); }
+  function pick(s, t) { src.value = s; targets(t); remember(); }
+  // the address follows the languages and the text, as on the other translators, so that the address
+  // bar and the share button always give what is on the screen; it is kept after #, so it never
+  // reaches a server
+  function stateURL(text) {
+    return location.origin + location.pathname + '#tr/' + src.value + '/' + tgt.value + '/' + (text ? encodeURIComponent(txt.value) : '');
+  }
+  var rememberT;
+  function remember() {
+    if (!touched) return;
+    clearTimeout(rememberT);
+    rememberT = setTimeout(function () { history.replaceState(null, '', stateURL(txt.value.trim())); }, 400);
+  }
   // A variety shows the Italian text replaced by its translation, made by our translator
   // (scripts/i18n.py, i18n/<lang>.json) and corrected by a reader (i18n/overrides/<lang>.json).
   var I18N = {}, orig = new WeakMap();
@@ -388,9 +400,9 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     });
   }
   document.querySelectorAll('.lang button[data-set]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
-  src.addEventListener('change', function () { touched = true; targets(tgt.value); });
-  tgt.addEventListener('change', function () { touched = true; });
-  txt.addEventListener('input', function () { touched = true; });
+  src.addEventListener('change', function () { touched = true; targets(tgt.value); remember(); });
+  tgt.addEventListener('change', function () { touched = true; remember(); });
+  txt.addEventListener('input', function () { touched = true; remember(); });
   document.getElementById('swap').addEventListener('click', function () {
     touched = true;
     var s = src.value, t = tgt.value, o = out.textContent;
@@ -430,35 +442,44 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   txt.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); document.getElementById('tr').requestSubmit(); }
   });
-  // share: the system's share menu where there is one (phones), else the link is copied
-  document.querySelector('.shr').addEventListener('click', function () {
-    var b = this, url = location.origin + location.pathname;
-    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
-    function done() { b.classList.add('done'); setTimeout(function () { b.classList.remove('done'); }, 1500); }
+  // share what is on the screen: the sentence and its translation with their link, or the languages
+  // chosen, or else the site; through the system's share menu where there is one (phones), else the
+  // link is copied
+  function share(url, done) {
+    var o = said(), text = o && txt.value.trim() ? txt.value.trim() + '\n→ ' + o : '';
+    if (navigator.share) { navigator.share(text ? { title: document.title, text: text, url: url } : { title: document.title, url: url }).catch(function () {}); return; }
     function old() { var a = document.createElement('textarea'); a.value = url; document.body.appendChild(a); a.select();
                      try { if (document.execCommand('copy')) done(); } finally { a.remove(); } }
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, old); else old();
+  }
+  document.querySelector('.shr').addEventListener('click', function () {
+    var b = this;
+    share(touched ? stateURL(txt.value.trim()) : location.origin + location.pathname,
+          function () { b.classList.add('done'); setTimeout(function () { b.classList.remove('done'); }, 1500); });
   });
   function flash(msg) { var en = root.getAttribute('data-base') === 'en'; note.textContent = en ? msg[0] : T(msg[1]); setTimeout(function () { note.textContent = ''; }, 4000); }
   function said() { var o = out.textContent; return o && o !== '…' ? o : ''; }
   document.getElementById('clear').addEventListener('click', function () {
-    unfix(); txt.value = ''; out.textContent = ''; showAlts([]); counted(); txt.focus();
+    unfix(); txt.value = ''; out.textContent = ''; showAlts([]); counted(); remember(); txt.focus();
   });
   document.getElementById('copy').addEventListener('click', function () {
     if (said() && navigator.clipboard) navigator.clipboard.writeText(said()).then(function () { flash(['copied', 'copiato']); });
   });
-  // a link that opens the page with the same languages and text, kept after # so that it never reaches a server
+  // the link of the sentence: the page with the same languages and text
   document.getElementById('share').addEventListener('click', function () {
-    var u = location.origin + location.pathname + '#tr/' + src.value + '/' + tgt.value + '/' + encodeURIComponent(txt.value);
-    if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { flash(['link copied', 'link copiato']); });
+    share(stateURL(true), function () { flash(['link copied', 'link copiato']); });
   });
-  var m = /^#tr\/([a-z_]+)\/([a-z_]+)\/(.*)$/.exec(location.hash);
-  if (m) {
-    touched = true; txt.value = decodeURIComponent(m[3]).slice(0, MAX);
-    var go = function () { if (all[m[1]] && all[m[2]]) { pick(m[1], m[2]); document.getElementById('tr').requestSubmit(); return true; } };
+  // a link of the translator (#tr/<from>/<to>/<text>), when the page opens or while it is open
+  function opened() {
+    var m = /^#tr\/([a-z_]+)\/([a-z_]+)\/(.*)$/.exec(location.hash);
+    if (!m) return;
+    touched = true; txt.value = decodeURIComponent(m[3]).slice(0, MAX); out.textContent = ''; counted();
+    var go = function () { if (all[m[1]] && all[m[2]]) { pick(m[1], m[2]); if (txt.value.trim()) document.getElementById('tr').requestSubmit(); return true; } };
     if (!go()) setTimeout(function () { if (!go()) setTimeout(go, 4000); }, 1500);
     document.getElementById('translate').scrollIntoView();
   }
+  opened();
+  addEventListener('hashchange', opened);
   // correct: the translation becomes editable, and the reader's version goes to the service, which keeps it
   // (with the text, the languages and the model's translation, nothing about the reader) for the next data
   var fix = document.getElementById('fix'), send = document.getElementById('send'), proposed = null;
