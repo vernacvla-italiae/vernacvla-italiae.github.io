@@ -57,7 +57,10 @@ a:hover, a:focus-visible { border-bottom-color: var(--link); }
 .lang .more-list[hidden] { display: none; }
 .lang .more-list button { text-align: right; white-space: nowrap; text-transform: uppercase; padding: var(--f3) var(--f13); border-bottom: 0; }
 .lang .more-list button[aria-pressed="true"] { color: var(--accent); }
-.lang .theme { display: flex; align-items: center; }
+.lang .theme, .lang .shr { display: flex; align-items: center; }
+.lang .shr .ok, .lang .shr.done svg:first-child { display: none; }
+.lang .shr.done .ok { display: block; color: var(--accent); }
+.lang .shr svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .lang .theme svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8;
   stroke-linecap: round; stroke-linejoin: round; }
 .lang .theme .sun { display: none; }
@@ -93,6 +96,10 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
 .translate .tools { display: flex; gap: var(--f8); align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
 .translate .tools button { font-size: var(--s-075); padding: var(--f3) var(--f8); }
 .translate .tools .count { margin-left: auto; }
+.translate .mdate { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); margin-top: var(--f13); }
+#people .thanks { margin-top: var(--f34); }
+.translate .keys { display: flex; gap: var(--f5); flex-wrap: wrap; }
+.translate .keys button { font-family: var(--serif); font-size: var(--s0); line-height: 1; min-width: 2em; padding: var(--f5) var(--f8); }
 .translate output:not([contenteditable="true"]) { cursor: help; }
 .translate .alts { font-size: var(--s-05); color: var(--ink-faint); display: grid; gap: var(--f3); }
 .translate .alts button { font: inherit; text-align: left; color: var(--ink-soft); background: none; border: 0; padding: 0; cursor: pointer; }
@@ -163,6 +170,11 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     <div class="more-list" role="menu" hidden></div>
   </div>
   <span aria-hidden="true">&middot;</span>
+  <button type="button" class="shr" aria-label="Share" title="Share">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+    <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  </button>
+  <span aria-hidden="true">&middot;</span>
   <button type="button" class="theme" aria-label="Light or dark theme" title="Light or dark theme">
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -191,11 +203,13 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     <button class="go" type="submit"><span data-l="en">Translate</span><span data-l="it" lang="it">Traduci</span></button>
   </div>
   <textarea id="in" aria-label="Text"></textarea>
+  <div class="keys" id="keys" hidden></div>
   <output id="out" aria-live="polite"></output>
-  <div class="tools"><button type="button" id="listen" hidden><span data-l="en">listen</span><span data-l="it" lang="it">ascolta</span></button><button type="button" id="copy"><span data-l="en">copy</span><span data-l="it" lang="it">copia</span></button><button type="button" id="share"><span data-l="en">link</span><span data-l="it" lang="it">link</span></button><button type="button" id="fix"><span data-l="en">correct</span><span data-l="it" lang="it">correggi</span></button><button type="button" id="send" hidden><span data-l="en">send the correction</span><span data-l="it" lang="it">invia la correzione</span></button><span class="note" id="note"></span><span class="count" id="count"></span></div>
+  <div class="tools"><button type="button" id="clear"><span data-l="en">clear</span><span data-l="it" lang="it">svuota</span></button><button type="button" id="listen" hidden><span data-l="en">listen</span><span data-l="it" lang="it">ascolta</span></button><button type="button" id="copy"><span data-l="en">copy</span><span data-l="it" lang="it">copia</span></button><button type="button" id="share"><span data-l="en">link</span><span data-l="it" lang="it">link</span></button><button type="button" id="fix"><span data-l="en">correct</span><span data-l="it" lang="it">correggi</span></button><button type="button" id="send" hidden><span data-l="en">send the correction</span><span data-l="it" lang="it">invia la correzione</span></button><span class="note" id="note"></span><span class="count" id="count"></span></div>
   <div class="alts" id="alts" hidden></div>
   <div class="dict" id="dict" hidden></div>
 </form>
+<p class="mdate" id="mdate" hidden><span data-l="en">model of</span><span data-l="it" lang="it">modello del</span> <time></time></p>
     </div>
   </div>
 </section>
@@ -258,6 +272,8 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     <span>Brooklyn, NY, <span data-l="en">USA</span><span data-l="it" lang="it">Stati Uniti</span></span>
   </div>
 </div>
+<p class="thanks" data-l="en">The data come from the texts listed, with source and licence, in the code of the pipeline (<a href="https://github.com/vernacvla-italiae/vernacvla/blob/main/vernacvla/sources.py">sources.py</a>): thanks to their authors and publishers, and for Sicilian to <a href="https://arbasicula.org/">Arba Sicula</a>, Gaetano Cipolla and Arthur Dieli.</p>
+<p class="thanks" data-l="it" lang="it">I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (<a href="https://github.com/vernacvla-italiae/vernacvla/blob/main/vernacvla/sources.py">sources.py</a>): grazie ai loro autori ed editori, e per il siciliano ad <a href="https://arbasicula.org/">Arba Sicula</a>, Gaetano Cipolla e Arthur Dieli.</p>
     </div>
   </div>
 </section>
@@ -301,6 +317,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     var t = {};
     if (ANY) Object.keys(all).forEach(function (c) { if (c !== src.value) t[c] = all[c]; });
     opts(tgt, ANY ? t : PIVOTS[src.value] ? VARIETIES : PIVOTS, keep);
+    keyRow();
   }
   function menus() {
     all = {}; [PIVOTS, VARIETIES].forEach(function (m) { Object.keys(m).forEach(function (c) { all[c] = m[c]; }); });
@@ -407,8 +424,29 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   txt.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); document.getElementById('tr').requestSubmit(); }
   });
+  // the date of the model: when its weights were last uploaded to Hugging Face
+  fetch('https://huggingface.co/api/models/vernacvla-italiae/nllb-200-3.3B-varieties-of-italy/tree/main?expand=true')
+    .then(function (r) { return r.json(); }).then(function (fs) {
+      var w = fs.filter(function (f) { return f.path === 'adapter_model.safetensors'; })[0], d = w && new Date(w.lastCommit.date);
+      if (!d) return;
+      var box = document.getElementById('mdate'); box.querySelector('time').dateTime = d.toISOString().slice(0, 10);
+      box.querySelector('time').textContent = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+      box.hidden = false;
+    }).catch(function () {});
+  // share: the system's share menu where there is one (phones), else the link is copied
+  document.querySelector('.shr').addEventListener('click', function () {
+    var b = this, url = location.origin + location.pathname;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+    function done() { b.classList.add('done'); setTimeout(function () { b.classList.remove('done'); }, 1500); }
+    function old() { var a = document.createElement('textarea'); a.value = url; document.body.appendChild(a); a.select();
+                     try { if (document.execCommand('copy')) done(); } finally { a.remove(); } }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, old); else old();
+  });
   function flash(msg) { var en = root.getAttribute('data-base') === 'en'; note.textContent = en ? msg[0] : T(msg[1]); setTimeout(function () { note.textContent = ''; }, 4000); }
   function said() { var o = out.textContent; return o && o !== '…' ? o : ''; }
+  document.getElementById('clear').addEventListener('click', function () {
+    unfix(); txt.value = ''; out.textContent = ''; showAlts([]); counted(); txt.focus();
+  });
   document.getElementById('copy').addEventListener('click', function () {
     if (said() && navigator.clipboard) navigator.clipboard.writeText(said()).then(function () { flash(['copied', 'copiato']); });
   });
@@ -430,10 +468,41 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   fix.addEventListener('click', function () {
     if (!said()) return;
     proposed = { text: txt.value, src: src.value, tgt: tgt.value, model: said() };
-    out.contentEditable = 'true'; out.focus(); send.hidden = false; fix.hidden = true;
+    out.contentEditable = 'true'; out.focus(); send.hidden = false; fix.hidden = true; keyRow();
     flash(['write the right translation, then send it', 'scrivi la traduzione giusta, poi inviala']);
   });
-  function unfix() { out.contentEditable = 'false'; send.hidden = true; fix.hidden = false; proposed = null; }
+  function unfix() { out.contentEditable = 'false'; send.hidden = true; fix.hidden = false; proposed = null; keyRow(); }
+  // keys for the letters of each variety's spelling that a keyboard may lack (any keyboard: graves too),
+  // chosen on its standard orthography and on our data; they type into the text, or into the translation
+  // being corrected, and with Shift in capitals
+  var KEYS = {
+    scn: 'àèìòùâêîôûḍ', cal: 'àèìòùéó', sal: 'àèìòùéó', grk: 'àèìòùé', cos: 'àèìòù', nap: 'àèìòùéóâêîô',
+    apu: 'àèìòùéóôə', alt: 'àèìòùéə', luc: 'àèìòùéóë', abr: 'àèìòùéó', mol: 'àèìòùéóə', cit: 'àèìòùéó', srd: 'àèìòù',
+    lij: 'àèìòùéóâêîôûöæç', pms: 'àèìòùéóë', oci: 'àèòáéíóúïüç', oci_alp: 'àèòáéíóúïüç', lmo: 'àèìòùéóöü',
+    lmo_east: 'àèìòùéóöü', eml: 'àèìòùéóäâêîôû', vec: 'àèìòùéół', fur: 'àèìòùâêîôûç', lld: 'áéíóúâêîôëöü',
+    lld_gherd: 'àìòùéóëść', lld_fassan: 'àèìòùéóć', lld_misc: 'àèìòùéó', cim: 'àèìòùéóöüå', mhn: 'èò'
+  };
+  var keysBox = document.getElementById('keys');
+  function keyRow() {
+    if (!keysBox) return;
+    var l = out.contentEditable === 'true' ? tgt.value : src.value, ks = KEYS[l] || '';
+    keysBox.innerHTML = '';
+    Array.from(ks).forEach(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.tabIndex = -1;
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function (e) {
+        var c = e.shiftKey ? k.toUpperCase() : k;
+        if (out.contentEditable === 'true') { out.focus(); document.execCommand('insertText', false, c); return; }
+        var a = txt.selectionStart, z = txt.selectionEnd;
+        txt.setRangeText(c, a, z, 'end'); txt.focus();
+        txt.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      keysBox.appendChild(b);
+    });
+    keysBox.hidden = !ks;
+  }
+  tgt.addEventListener('change', keyRow);
+  keyRow();
   send.addEventListener('click', function () {
     var c = out.innerText.trim(), p = proposed;
     if (!p || !c || c === p.model.trim()) { unfix(); return; }
