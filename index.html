@@ -107,6 +107,14 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
 .translate .dict b { font-weight: 500; color: var(--ink); }
 .translate .dict .src { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
 .translate .dict p { margin: 0 0 var(--f3); max-width: none; }
+.translate .dict .conj { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.translate .dict table { border-collapse: collapse; margin: var(--f3) 0 var(--f8); width: auto; max-width: none; }
+.translate .dict th, .translate .dict td { padding: 0 var(--f13) 0 0; text-align: left; vertical-align: top;
+  border: 0; font: inherit; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.translate .dict th { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-soft); }
+.translate .dict td span { white-space: nowrap; }
+.translate .dict td.p { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
+.translate .dict tr.pl td { padding-top: var(--f3); }
 table { border-collapse: collapse; width: 100%; max-width: 33em; margin-bottom: var(--line); }
 td, th { text-align: left; padding: var(--f5) var(--f8) var(--f5) 0; border-bottom: 1px solid var(--rule); }
 th { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter-spacing: .1em;
@@ -555,16 +563,77 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     if (!w || back && (src.value === 'it' || src.value === 'en')) return;
     if (!DICT[l]) DICT[l] = getJSON('dict/' + l + '.json');
     Promise.all([DICT[l], SOURCES || (SOURCES = getJSON('dict/sources.json'))]).then(function (d) {
-      var hits = d[0] && (d[0][bare(w)] || d[0][bare(w.replace(/^[a-z]+['’]/i, ''))]), srcs = d[1] || [];
+      var hits = d[0] && [bare(w), bare(w.replace(/^[a-z]+['’]/i, ''))].concat(back ? base(bare(w)) : [])
+        .map(function (k) { return d[0][k]; }).filter(Boolean)[0], srcs = d[1] || [];
       dictBox.hidden = false;
-      if (!hits) { dictBox.innerHTML = '<p><b>' + esc(w) + '</b> <span class="src">' + (en ? 'not in our dictionaries' : esc(T('non è nei nostri dizionari'))) + '</span></p>'; return; }
-      dictBox.innerHTML = hits.map(function (h) {
-        var s = srcs[h[3]] || {};
-        return '<p><b>' + esc(h[0]) + '</b> ' + esc(h[1]) + ' <span class="src">(' + h[2] + ') · ' +
-          (s.url ? '<a href="' + esc(s.url) + '">' + esc(s.title) + '</a>' : esc(s.title || '')) + ' · ' + esc(s.license || '') + '</span></p>';
-      }).join('');
-    });
+      if (!hits) { dictBox.innerHTML = '<p class="none"><b>' + esc(w) + '</b> <span class="src">' + (en ? 'not in our dictionaries' : esc(T('non è nei nostri dizionari'))) + '</span></p>'; return; }
+      dictBox.innerHTML = entries(hits, srcs);
+    }).then(function () { conjugations(back ? src.value : tgt.value, back ? null : w, en); });
   });
+  // the Italian and English glosses are mostly infinitives and singulars: a form missing from them is
+  // tried as the base forms it most likely comes from (parlato, parliamo -> parlare; eats, eating -> eat)
+  var BASE = [[/(at[oaie]|iamo|ate|ano|avo|ava|avi|avamo|avate|avano|ero|erai|era|eremo|erete|eranno)$/, ['are']],
+    [/(ut[oaie]|ete|evo|eva|evi|evamo|evate|evano)$/, ['ere']], [/(it[oaie]|ite|ivo|iva|ivi|ivamo|ivate|ivano|isco|isce|iscono)$/, ['ire']],
+    [/(iamo|ono)$/, ['ere', 'ire']], [/[oaie]$/, ['are', 'ere', 'ire', 'o', 'a', 'e']], [/ied$/, ['y']], [/(ing|ed|es|s)$/, ['', 'e']]];
+  function base(w) {
+    var out = [];
+    BASE.forEach(function (b) { if (b[0].test(w)) b[1].forEach(function (e) { var k = w.replace(b[0], e); if (k.length > 2 && k !== w && out.indexOf(k) < 0) out.push(k); }); });
+    return out;
+  }
+  function entries(hits, srcs) {
+    return hits.map(function (h) {
+      var s = srcs[h[3]] || {};
+      return '<p><b>' + esc(h[0]) + '</b> ' + esc(h[1]) + ' <span class="src">(' + h[2] + ') · ' +
+        (s.url ? '<a href="' + esc(s.url) + '">' + esc(s.title) + '</a>' : esc(s.title || '')) + ' · ' + esc(s.license || '') + '</span></p>';
+    }).join('');
+  }
+  // the conjugator: the Wiktionary tables of the verbs of the variety (conj/<lang>.json, written by
+  // scripts/conjugation.py), offered for the clicked form and for the headwords the dictionary showed
+  var CONJ = {}, CONJS = ['apu', 'cim', 'cos', 'eml', 'frp', 'fur', 'lij', 'lmo', 'nap', 'scn', 'vec'];
+  var TENSE = { pres: 'presente', impf: 'imperfetto', pret: 'passato remoto', perf: 'passato prossimo', fut: 'futuro',
+    cond: 'condizionale', spres: 'congiuntivo presente', simpf: 'congiuntivo imperfetto', sbj1: 'congiuntivo I',
+    sbj2: 'congiuntivo II', imp: 'imperativo' };
+  var TENSE_EN = { pres: 'present', impf: 'imperfect', pret: 'preterite', perf: 'perfect', fut: 'future',
+    cond: 'conditional', spres: 'present subjunctive', simpf: 'imperfect subjunctive', sbj1: 'subjunctive I',
+    sbj2: 'subjunctive II', imp: 'imperative' };
+  var NONFIN = [['infinitive', 'infinito', 'infinitive'], ['gerund', 'gerundio', 'gerund'], ['pp', 'participio passato', 'past participle'],
+    ['ppr', 'participio presente', 'present participle'], ['auxiliary', 'ausiliare', 'auxiliary']];
+  function conjugations(l, w, en) {
+    if (CONJS.indexOf(l) < 0) return;
+    if (!CONJ[l]) CONJ[l] = getJSON('conj/' + l + '.json');
+    CONJ[l].then(function (c) {
+      if (!c) return;
+      var lemmas = w ? (c.f[bare(w)] || c.f[bare(w.replace(/^[a-z]+['’]/i, ''))] || []).slice() : [];
+      if (!c.b) { c.b = {}; Object.keys(c.v).forEach(function (v) { c.b[bare(v)] = v; }); }
+      dictBox.querySelectorAll('p > b').forEach(function (b) { var v = c.b[bare(b.textContent)]; if (v && lemmas.indexOf(v) < 0) lemmas.push(v); });
+      // a conjugated form missing from the dictionary: the entries of its infinitive instead
+      if (w && lemmas.length && dictBox.querySelector('p.none'))
+        Promise.all([DICT[l], SOURCES]).then(function (d) {
+          var hits = d[0] && d[0][bare(lemmas[0])];
+          var none = dictBox.querySelector('p.none');
+          if (hits && none) { none.insertAdjacentHTML('afterend', entries(hits, d[1] || [])); none.remove(); }
+        });
+      lemmas.slice(0, 3).forEach(function (v) {
+        var p = document.createElement('p'), b = document.createElement('button');
+        b.type = 'button'; b.className = 'conj';
+        b.textContent = (en ? 'conjugation of ' : T('coniugazione di') + ' ') + v;
+        b.addEventListener('click', function () { b.disabled = true; p.insertAdjacentHTML('beforeend', conjTable(v, c.v[v], l, en)); });
+        p.appendChild(b); dictBox.hidden = false; dictBox.appendChild(p);
+      });
+    });
+  }
+  function conjTable(v, d, l, en) {
+    var keys = Object.keys(d.t), cell = function (x) { return (typeof x === 'string' ? [x] : x).map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('<br>'); };
+    var h = '<table><tr><th></th>' + keys.map(function (k) { return '<th>' + esc(en ? TENSE_EN[k] : T(TENSE[k])) + '</th>'; }).join('') + '</tr>';
+    for (var i = 0; i < 6; i++)
+      h += '<tr' + (i === 3 ? ' class="pl"' : '') + '><td class="p">' + (i % 3 + 1) + (i < 3 ? 'sg' : 'pl') + '</td>' +
+        keys.map(function (k) { return '<td>' + cell(d.t[k][i]) + '</td>'; }).join('') + '</tr>';
+    h += '</table>' + NONFIN.filter(function (n) { return d.n[n[0]]; }).map(function (n) {
+      return '<b>' + esc(en ? n[2] : T(n[1])) + '</b> ' + esc(d.n[n[0]].join(', '));
+    }).join(' · ');
+    var page = 'https://en.wiktionary.org/wiki/' + encodeURIComponent(v);
+    return h + ' <span class="src">· <a href="' + page + '">Wiktionary</a> · CC BY-SA 4.0</span>';
+  }
   new MutationObserver(function () { if (!said()) dictBox.hidden = true; }).observe(out, { childList: true, characterData: true, subtree: true });
   // listen: the voice of the browser. Italian and English are read by their own voice; a variety has
   // none yet, so it is read by the Italian one, after its letters are written as Italian reads them and

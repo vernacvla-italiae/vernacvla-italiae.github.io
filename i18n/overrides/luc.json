@@ -80,6 +80,20 @@
  "mòcheno e italiano": "mòcheno e taliane",
  "fonti": "fonte",
  "svuota": "svacanda",
- "modello del": "modelle d'u",
- "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "I date vènene d'i teste elencate, cu fonte e licenza, nd'u còdice d'a pipeline (sources.py): grazie a i autore e a i editore lore, e pe u siciliane a Arba Sicula, Gaetano Cipolla e Arthur Dieli."
+ "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "I date vènene d'i teste elencate, cu fonte e licenza, nd'u còdice d'a pipeline (sources.py): grazie a i autore e a i editore lore, e pe u siciliane a Arba Sicula, Gaetano Cipolla e Arthur Dieli.",
+ "non è nei nostri dizionari": "nun sta nd'i dizziunarie nuostre",
+ "coniugazione di": "coniugazzione di",
+ "imperfetto": "imperfette",
+ "passato remoto": "passate remote",
+ "passato prossimo": "passate prossime",
+ "futuro": "future",
+ "congiuntivo presente": "cungiuntive presente",
+ "congiuntivo imperfetto": "cungiuntive imperfette",
+ "congiuntivo II": "cungiuntive II",
+ "imperativo": "imperative",
+ "infinito": "nfinite",
+ "gerundio": "gerundie",
+ "participio passato": "participie passate",
+ "participio presente": "participie presente",
+ "ausiliare": "ausiliare"
 }

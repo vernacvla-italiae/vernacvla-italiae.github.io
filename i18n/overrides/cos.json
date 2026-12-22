@@ -42,6 +42,15 @@
  "Divina Commedia in friulano": "Divina Cumedia in friulanu",
  "non commerciale": "non cummerciale",
  "svuota": "viota",
- "modello del": "mudellu di u",
- "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "I dati venenu da i testi listati, cù fonte è licenza, in u codice di a pipeline (sources.py): grazie à i so autori è editori, è per u sicilianu à Arba Sicula, Gaetano Cipolla è Arthur Dieli."
+ "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "I dati venenu da i testi listati, cù fonte è licenza, in u codice di a pipeline (sources.py): grazie à i so autori è editori, è per u sicilianu à Arba Sicula, Gaetano Cipolla è Arthur Dieli.",
+ "presente": "presente",
+ "passato remoto": "passatu remotu",
+ "condizionale": "cundiziunale",
+ "congiuntivo presente": "cunghjuntivu presente",
+ "congiuntivo imperfetto": "cunghjuntivu imperfettu",
+ "congiuntivo I": "cunghjuntivu I",
+ "congiuntivo II": "cunghjuntivu II",
+ "imperativo": "imperativu",
+ "participio presente": "participiu presente",
+ "ausiliare": "ausiliariu"
 }

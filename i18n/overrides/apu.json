@@ -92,6 +92,20 @@
  "Il servizio non risponde.": "'U servizie non ge responne.",
  "Salentino": "Salentine",
  "svuota": "sdevache",
- "modello del": "modelle d'u",
- "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "Le date avènene da le teste elencate, cu 'a sorgende e 'a licenze, jndr'à 'u codece d'a pipeline (sources.py): grazie a l'autore e a l'editore lore, e pe 'u siciliane a Arba Sicula, Gaetano Cipolla e Arthur Dieli."
+ "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "Le date avènene da le teste elencate, cu 'a sorgende e 'a licenze, jndr'à 'u codece d'a pipeline (sources.py): grazie a l'autore e a l'editore lore, e pe 'u siciliane a Arba Sicula, Gaetano Cipolla e Arthur Dieli.",
+ "non è nei nostri dizionari": "non stè jndr'à le dizionarie nuèstre",
+ "coniugazione di": "coniugazione de",
+ "presente": "presende",
+ "passato remoto": "passate remote",
+ "passato prossimo": "passate prossime",
+ "futuro": "future",
+ "condizionale": "condizionale",
+ "congiuntivo presente": "congiundive presende",
+ "congiuntivo imperfetto": "congiundive imperfette",
+ "congiuntivo I": "congiundive I",
+ "congiuntivo II": "congiundive II",
+ "gerundio": "gerundie",
+ "participio passato": "particìpie passate",
+ "participio presente": "particìpie presende",
+ "ausiliare": "ausiliare"
 }

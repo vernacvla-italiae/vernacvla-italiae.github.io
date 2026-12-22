@@ -3,8 +3,9 @@ the page can be read in each of them and follows the model as it changes.
 
     python3 scripts/i18n.py scn [--new]
 
-The text of every element marked data-l="it" (and every Italian string of the map cards,
-written as L('en', 'it') in the script) is sent to the translator, and i18n/<lang>.json maps it
+The text of every element marked data-l="it" (and every Italian string of the script: the map
+cards, written as L('en', 'it'), the strings passed to T(), and the names of the tenses of the
+conjugator) is sent to the translator, and i18n/<lang>.json maps it
 to its translation. A reader's correction goes in i18n/overrides/<lang>.json, which the page
 applies over the automatic one; this script never touches it.
 """
@@ -58,6 +59,10 @@ def texts(page):
     p.feed(body)
     for it in re.findall(r"L\('(?:[^'\\]|\\.)*',\s*'((?:[^'\\]|\\.)*)'\)", script):
         p.out.append(norm(html.unescape(re.sub(r"<[^>]+>", " ", it.replace("\\'", "'")))))
+    # the strings the script translates with T(), and the names of the tenses of the conjugator
+    p.out += re.findall(r"\bT\('([^']+)'\)", script)
+    tense, nonfin = (re.search(rf"var {v} = (.*?);", script, re.S).group(1) for v in ("TENSE", "NONFIN"))
+    p.out += re.findall(r": '([^']+)'", tense) + re.findall(r"\['\w+', '([^']+)'", nonfin)
     return list(dict.fromkeys([t for t in p.out + EXTRA if t and t not in KEEP]))
 
 
