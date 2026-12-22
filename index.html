@@ -96,7 +96,6 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
 .translate .tools { display: flex; gap: var(--f8); align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
 .translate .tools button { font-size: var(--s-075); padding: var(--f3) var(--f8); }
 .translate .tools .count { margin-left: auto; }
-.translate .mdate { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); margin-top: var(--f13); }
 #people .thanks { margin-top: var(--f34); }
 .translate .keys { display: flex; gap: var(--f5); flex-wrap: wrap; }
 .translate .keys button { font-family: var(--serif); font-size: var(--s0); line-height: 1; min-width: 2em; padding: var(--f5) var(--f8); }
@@ -209,7 +208,6 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <div class="alts" id="alts" hidden></div>
   <div class="dict" id="dict" hidden></div>
 </form>
-<p class="mdate" id="mdate" hidden><span data-l="en">model of</span><span data-l="it" lang="it">modello del</span> <time></time></p>
     </div>
   </div>
 </section>
@@ -424,15 +422,6 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   txt.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); document.getElementById('tr').requestSubmit(); }
   });
-  // the date of the model: when its weights were last uploaded to Hugging Face
-  fetch('https://huggingface.co/api/models/vernacvla-italiae/nllb-200-3.3B-varieties-of-italy/tree/main?expand=true')
-    .then(function (r) { return r.json(); }).then(function (fs) {
-      var w = fs.filter(function (f) { return f.path === 'adapter_model.safetensors'; })[0], d = w && new Date(w.lastCommit.date);
-      if (!d) return;
-      var box = document.getElementById('mdate'); box.querySelector('time').dateTime = d.toISOString().slice(0, 10);
-      box.querySelector('time').textContent = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
-      box.hidden = false;
-    }).catch(function () {});
   // share: the system's share menu where there is one (phones), else the link is copied
   document.querySelector('.shr').addEventListener('click', function () {
     var b = this, url = location.origin + location.pathname;
