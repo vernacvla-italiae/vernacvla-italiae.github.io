@@ -1,7 +1,17 @@
 [
  {
+  "title": "De Titta, Canzoni abruzzesi (1919), glosses of the footnotes",
+  "url": "https://nap.wikisource.org/wiki/Canzoni_abruzzesi",
+  "license": "public domain"
+ },
+ {
   "title": "Finamore, Dialetto e lingua (1898)",
   "url": "https://archive.org/details/FinamoreDialettoLingua",
+  "license": "public domain"
+ },
+ {
+  "title": "Finamore, Vocabolario dell'uso abruzzese (1893), proofread part on it.wikisource",
+  "url": "https://it.wikisource.org/wiki/Vocabolario_dell%27uso_abruzzese_(1893)",
   "license": "public domain"
  },
  {
@@ -25,8 +35,28 @@
   "license": "CC BY-SA 4.0"
  },
  {
+  "title": "Wiktionary translation tables into Cimbrian",
+  "url": "",
+  "license": "CC BY-SA 4.0"
+ },
+ {
   "title": "Zingerle, Lusernisches Wörterbuch (1869): Lusérn words with their German meaning",
   "url": "https://archive.org/details/bub_gb_XIIRAAAAMAAJ",
+  "license": "public domain"
+ },
+ {
+  "title": "Belli, Sonetti romaneschi (1886-89): the author's glosses",
+  "url": "",
+  "license": "public domain"
+ },
+ {
+  "title": "Giangiacomi, Il vernacolo anconitano (1932): locutions and glosses",
+  "url": "https://archive.org/details/sorieesturielelassediudanconailvernacoloanconitano",
+  "license": "public domain"
+ },
+ {
+  "title": "Romanesco poems on it.wikisource: the authors' glosses",
+  "url": "<https://it.wikisource.org/wiki/Indice:Ferretti_-_Centoventi_sonetti_in_dialetto_romanesco.pdf>",
   "license": "public domain"
  },
  {
@@ -60,14 +90,44 @@
   "license": "CC BY-SA 4.0"
  },
  {
+  "title": "Wiktionary translation tables, Franco-Provençal",
+  "url": "https://kaikki.org/itwiktionary/Italiano/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
   "title": "PanLex, Friulian words with their Italian equivalents (fur-000)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
   "license": "CC BY-NC-SA 4.0"
  },
  {
+  "title": "Scala, Piccolo vocabolario domestico friulano-italiano (1870)",
+  "url": "",
+  "license": "public domain"
+ },
+ {
   "title": "Wiktionary, Friulian headwords with their glosses",
   "url": "https://kaikki.org/dictionary/Friulian/",
   "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Wiktionary translation tables into Friulian",
+  "url": "",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Wiktionary, Italiot Greek headwords, glosses and quotations",
+  "url": "https://en.wiktionary.org/wiki/Category:Italiot_Greek_lemmas",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Alton, Vocabolario ladin-talian (1895): words and phrases of Val Badia Ladin",
+  "url": "https://archive.org/details/striesechint00altouoft",
+  "license": "public domain"
+ },
+ {
+  "title": "Apertium lld-ita, bilingual dictionary Ladin (Val Badia) - Italian",
+  "url": "https://github.com/schtailmuel/apertium-lld-ita",
+  "license": "GPL-3.0"
  },
  {
   "title": "PanLex, Fascian Ladin words with their Italian equivalents (lld-000)",
@@ -85,6 +145,21 @@
   "license": "CC BY-SA 4.0"
  },
  {
+  "title": "Wiktionary translation tables into Ladin",
+  "url": "",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Olivieri, Dizionario genovese-italiano (1851)",
+  "url": "https://archive.org/details/dizionariogenov00olivgoog",
+  "license": "public domain"
+ },
+ {
+  "title": "Paganini, Vocabolario domestico genovese-italiano (1857)",
+  "url": "https://archive.org/details/vocabolariodome00pagagoog",
+  "license": "public domain"
+ },
+ {
   "title": "PanLex, Ligurian glossaries (lij-000, lij-001, lij-002)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
   "license": "CC BY-NC-SA 4.0"
@@ -95,8 +170,18 @@
   "license": "CC BY-SA 4.0"
  },
  {
+  "title": "Wiktionary translation tables, Ligurian",
+  "url": "https://kaikki.org/itwiktionary/Italiano/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
   "title": "Gambini, Vocabolario pavese-italiano (1850)",
   "url": "https://archive.org/details/vocabolario-pavese-italiano-ed-italiano",
+  "license": "public domain"
+ },
+ {
+  "title": "Monti, Vocabolario dei dialetti della città e diocesi di Como (1845)",
+  "url": "https://archive.org/details/vocabolariodeid00montgoog",
   "license": "public domain"
  },
  {
@@ -110,13 +195,48 @@
   "license": "public domain"
  },
  {
+  "title": "Samarani, Vocabolario cremasco-italiano (1852)",
+  "url": "https://archive.org/details/vocabolario-cremasco-italiano",
+  "license": "public domain"
+ },
+ {
   "title": "Wiktionary, Lombard headwords with their glosses",
   "url": "https://kaikki.org/dictionary/Lombard/",
   "license": "CC BY-SA 4.0"
  },
  {
+  "title": "Wiktionary translation tables, Lombard",
+  "url": "https://kaikki.org/itwiktionary/Italiano/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Danzi, Poesie scelte in dialetto potentino (1912), glosses of the footnotes",
+  "url": "https://it.wikisource.org/wiki/Poesie_scelte_in_dialetto_potentino",
+  "license": "public domain"
+ },
+ {
+  "title": "Altobello, Da lu fronte. Lettere de nu campuasciane (1918), glosses of the footnotes",
+  "url": "https://nap.wikisource.org/wiki/Ennece:Da_lu_fronte_-_Lettere_de_nu_Campuasciane.pdf",
+  "license": "public domain"
+ },
+ {
+  "title": "Cremonese, Vocabolario del dialetto agnonese (1893)",
+  "url": "https://archive.org/details/vocabolariodeldi00crem",
+  "license": "public domain"
+ },
+ {
   "title": "Basile, Lo cunto de li cunti, ed. Croce (1891), glosses of the footnotes",
   "url": "https://it.wikisource.org/wiki/Indice:Basile_-_Lu_cunto_de_li_cunti,_Vol.I.djvu",
+  "license": "public domain"
+ },
+ {
+  "title": "Casilli, Nuovo vocabolario domestico in quattro lingue (1861-1863)",
+  "url": "https://archive.org/details/bub_gb_gvlmCrQXm68C",
+  "license": "public domain"
+ },
+ {
+  "title": "Ceraso, Vocabolario napoletano-italiano (1906)",
+  "url": "https://archive.org/details/CerasoVocabolarioNapoletanoItaliano",
   "license": "public domain"
  },
  {
@@ -127,6 +247,11 @@
  {
   "title": "Galiani and the Accademici Filopatridi, Vocabolario delle parole del dialetto napoletano (1789)",
   "url": "https://archive.org/details/bub_gb_NxcJAAAAQAAJ",
+  "license": "public domain"
+ },
+ {
+  "title": "Gusumpaur, Vocabolario botanico napoletano (1887)",
+  "url": "https://archive.org/details/GusumpaurVocabolarioBotanico",
   "license": "public domain"
  },
  {
@@ -160,9 +285,39 @@
   "license": "public domain"
  },
  {
+  "title": "Rocco, Vocabolario del dialetto napolitano (1882), proofread part on it.wikisource",
+  "url": "https://it.wikisource.org/wiki/Vocabolario_del_dialetto_napolitano_(Rocco_1882)",
+  "license": "public domain"
+ },
+ {
+  "title": "Nuovo vocabolario tascabile del dialetto napoletano (Bideri, 1888)",
+  "url": "https://nap.wikisource.org/wiki/Nuovo_vocabolario_tascabile_del_dialetto_napoletano",
+  "license": "public domain"
+ },
+ {
+  "title": "Volpe, Vocabolario napoletano-italiano tascabile (1869)",
+  "url": "https://archive.org/details/VolpeVocabolarioNapoletanoItaliano",
+  "license": "public domain"
+ },
+ {
   "title": "Wiktionary, Neapolitan headwords with their glosses",
   "url": "https://kaikki.org/dictionary/Neapolitan/",
   "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Corso elementare di Piemontese, Glossario minimo and Gramàtica piemontèisa (pms.wikisource)",
+  "url": "https://pms.wikisource.org/wiki/Lenga_piemontèisa/Corso_elementare_di_Piemontese,",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Dissionari Italian-Piemontèis (pms.wikisource)",
+  "url": "https://pms.wikisource.org/wiki/Dissionari_Italian-Piemont%C3%A8is",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Egeria (Müller and Wolff, 1829): Piedmontese poems and proverbs with the book's Italian notes",
+  "url": "https://it.wikisource.org/wiki/Indice:Egeria.djvu",
+  "license": "public domain"
  },
  {
   "title": "PanLex, Piedmontese glossaries (pms-000, pms-002)",
@@ -180,9 +335,29 @@
   "license": "CC BY-SA 4.0"
  },
  {
+  "title": "Wiktionary translation tables, Piedmontese",
+  "url": "https://kaikki.org/itwiktionary/Italiano/",
+  "license": "CC BY-SA 4.0"
+ },
+ {
   "title": "Wiktionary, Tarantino headwords with their glosses",
   "url": "https://kaikki.org/dictionary/Tarantino/",
   "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Pepe, Piccolo vocabolario metodico del dialetto della provincia di Lecce (1896)",
+  "url": "https://archive.org/details/piccolovocabolar00pepe",
+  "license": "public domain"
+ },
+ {
+  "title": "Apertium srd-ita: gold test translations, parallel texts and glossary",
+  "url": "https://github.com/apertium/apertium-srd-ita",
+  "license": "GPL-3.0"
+ },
+ {
+  "title": "Deledda, footnotes to the Sardinian of her novels and stories",
+  "url": "https://it.wikisource.org/wiki/Autore:Grazia_Deledda",
+  "license": "public domain"
  },
  {
   "title": "PanLex, Sardinian glossaries (srd-000, src-000, sro-000)",
@@ -200,9 +375,24 @@
   "license": "public domain"
  },
  {
+  "title": "Martoglio, Centona (1948), the notes to the poems",
+  "url": "https://wikisource.org/wiki/Centona",
+  "license": "public domain"
+ },
+ {
   "title": "PanLex, Sicilian glossaries (scn-000, scn-001)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
   "license": "CC BY-NC-SA 4.0"
+ },
+ {
+  "title": "Pitrè, Canti popolari siciliani (1891), the Italian of the footnotes",
+  "url": "https://it.wikisource.org/wiki/Indice:Pitrè_-_Canti_popolari_siciliani_I,_1891.djvu",
+  "license": "public domain"
+ },
+ {
+  "title": "Rohlfs, Supplemento ai vocabolari siciliani (1977)",
+  "url": "https://publikationen.badw.de/de/003584244",
+  "license": "CC BY"
  },
  {
   "title": "Sicilian Wiktionary, headwords with their Italian and English translations",
@@ -217,6 +407,11 @@
  {
   "title": "Angeli, Piccolo vocabolario veronese e toscano (1821)",
   "url": "https://archive.org/details/bub_gb_jlRVj4h0uEYC",
+  "license": "public domain"
+ },
+ {
+  "title": "Bindoni, Vocabolarietto del dialetto trevigiano (1884)",
+  "url": "https://archive.org/details/BindoniVocabolariettoDelDialettoTrevigiano",
   "license": "public domain"
  },
  {
@@ -235,12 +430,32 @@
   "license": "public domain"
  },
  {
+  "title": "Kosovitz, Dizionario-vocabolario del dialetto triestino (1890), pages not yet proofread",
+  "url": "https://it.wikisource.org/wiki/Indice:Dizionario_triestino_(1890).djvu",
+  "license": "public domain"
+ },
+ {
+  "title": "Ninni, Materiali per un vocabolario della lingua rusticana del contado di Treviso (1891)",
+  "url": "https://archive.org/details/ninni-materiali-per-un-vocabolario-della-lingua-rusticana",
+  "license": "public domain"
+ },
+ {
   "title": "PanLex, Venetian words with their Italian equivalents (vec-000)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
   "license": "CC BY-NC-SA 4.0"
  },
  {
+  "title": "Paoletti, Dizionario tascabile veneziano-italiano (1851, 1874)",
+  "url": "",
+  "license": "public domain"
+ },
+ {
   "title": "Wiktionary, Venetian headwords with their glosses",
+  "url": "",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "title": "Wiktionary translation tables into Venetian",
   "url": "",
   "license": "CC BY-SA 4.0"
  }

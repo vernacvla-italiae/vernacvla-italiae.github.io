@@ -548,8 +548,11 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   }
   out.addEventListener('click', function (e) {
     if (out.contentEditable === 'true' || !said()) return;
-    var w = wordAt(e), l = tgt.value, en = root.getAttribute('data-base') === 'en';
-    if (!w) return;
+    // into a variety the word is looked up in its lexicons; from a variety into Italian or English, the
+    // Italian or English word is looked up in the glosses of the variety it was translated from
+    var w = wordAt(e), back = tgt.value === 'it' || tgt.value === 'en', l = back ? src.value + '.rev' : tgt.value,
+        en = root.getAttribute('data-base') === 'en';
+    if (!w || back && (src.value === 'it' || src.value === 'en')) return;
     if (!DICT[l]) DICT[l] = getJSON('dict/' + l + '.json');
     Promise.all([DICT[l], SOURCES || (SOURCES = getJSON('dict/sources.json'))]).then(function (d) {
       var hits = d[0] && (d[0][bare(w)] || d[0][bare(w.replace(/^[a-z]+['’]/i, ''))]), srcs = d[1] || [];
