@@ -783,7 +783,7 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
     h += '<dt>' + L('main sources', 'fonti principali') + '</dt><dd><ul>' + src.map(function (s) {
       var lic = s[2] === 'research use only, not redistributed' ? L('research use only', 'solo per la ricerca') : s[2] === 'public domain' ? L('public domain', 'pubblico dominio') : s[2];
       return '<li>' + (s[1] ? a(s[1], s[0]) : s[0]) + ' <span class="lic">' + s[3].toLocaleString('en') + (lic ? ' &middot; ' + lic : '') + '</span></li>';
-    }).join('') + '<li>' + a('https://github.com/vernacvla-italiae/vernacvla/blob/main/vernacvla/sources.py', src.length ? L('all the ' + src[0][4] + ' sources, with their licences', 'tutte le ' + src[0][4] + ' fonti, con le licenze') : L('all the sources', 'tutte le fonti')) + '</li></ul></dd>';
+    }).join('') + '<li>' + a('https://github.com/vernacvla-italiae/vernacvla/blob/main/vernacvla/sources.py', L('all the sources, with their licences', 'tutte le fonti, con le licenze') + (src.length ? ' (' + src[0][4] + ')' : '')) + '</li></ul></dd>';
     h += '<dt>' + L('credits', 'crediti') + '</dt><dd>' + d.people + '</dd>';
     if (d.more) h += '<dt>' + L('read', 'leggi') + '</dt><dd>' + d.more + '</dd>';
     if (d.scores) h += '<dt>chrF++</dt><dd><table><tr><th></th><th>' + L('before', 'prima') + '</th><th>' + L('after', 'dopo') + '</th><th>n</th></tr>' +

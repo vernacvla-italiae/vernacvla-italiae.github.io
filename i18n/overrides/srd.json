@@ -37,5 +37,14 @@
  "participio passato": "partitzìpiu passadu",
  "participio presente": "partitzìpiu presente",
  "ausiliare": "ausiliàriu",
- "congiuntivo II": "cungiuntivu II"
+ "congiuntivo II": "cungiuntivu II",
+ "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12.000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.": "Unu modellu ebbia tradùit intre duas cale si siat de sas variedades de sa tabella, s'italianu e s'inglesu: NLLB-200 3.3B adatadu a sos testos paralleles collidos finas a como (a su prus 12.000 crobas pro variedade e diretzione, bogadas dae totu sas fontes suas), comente at fatu Climbing the Ladder pro su sicilianu; su modellu, sos puntègios suos e sos lìmites suos nòdidos sunt subra de Hugging Face. Pro su sicilianu, su tradutore ufitziale, mantesu agiornadu, est Napizia Translate. Su servìtziu s'addormit cando nemos lu impreat, duncas sa prima tradutzione podet rechèdere finas a unu minutu.",
+ "Il servizio tiene fuori dalle traduzioni in siciliano le parole che scrive solo il corso, perché il modello tende a scivolare nel corso; i punteggi qui sotto sono senza quel filtro.": "Su servìtziu tenet a foras de sas tradutziones in sicilianu sas paràulas chi iscriet petzi su corsu, ca su modellu tendet a ruere in su corsu; sos puntègios inoghe in suta sunt sena cussu filtru.",
+ "Quattro varietà, ciascuna col suo token di lingua: Val Badia, Gherdëina, Fassa e le altre, di Agordino, Cadore e Val di Non; i punteggi sono dati per ciascuna.": "Bator variedades, cada una cun su token suo de limba: Val Badia, Gherdëina, Fassa e sas àteras, de Agordino, Cadore e Val di Non; sos puntègios sunt dados pro cada una.",
+ "Due forme, ciascuna col suo token di lingua: l'occidentale, come la conosce NLLB-200, e l'orientale di Bergamo e Brescia (lmo_east), nella grafia LORUNIF di FLORES+.": "Duas formas, cada una cun su token suo de limba: s'otzidentale, comente la connoschet NLLB-200, e s'orientale de Bergamo e Brescia (lmo_east), in sa grafia LORUNIF de FLORES+.",
+ "Luserna, Trentino, e i Sette Comuni, Veneto": "Luserna, Trentinu, e sos Sete Comunes, Vènetu",
+ "link copiato": "ligòngiu copiadu",
+ "scrivi la traduzione giusta, poi inviala": "iscrie sa tradutzione giusta, a pustis imbia·la",
+ "grazie, la rivediamo e la usiamo per addestrare il prossimo modello": "gràtzias, la torramus a bìdere e la impreamus pro addestrare su modellu imbeniente",
+ "tutte le fonti, con le licenze": "totu sas fontes, cun sas lissèntzias"
 }

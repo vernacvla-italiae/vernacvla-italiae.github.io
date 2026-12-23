@@ -112,5 +112,21 @@
  "congiuntivo II": "subjonctiu II",
  "infinito": "infinitiu",
  "gerundio": "gerondiu",
- "ausiliare": "auxiliar"
+ "ausiliare": "auxiliar",
+ "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12.000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.": "Un sol modèl tradutz entre doas varietats qualsques de la taula, l'italian e l'anglés: NLLB-200 3.3B adaptat als tèxtes parallèls recampats fins ara (al mai 12.000 parelhs per varietat e direccion, extraches de totas sas fonts), coma Climbing the Ladder o a fach pel sicilian; lo modèl, sas notas e sos limits coneguts son sus Hugging Face. Pel sicilian, lo traductor oficial, tengut a jorn, es Napizia Translate. Lo servici s'endormís quand degun l'utiliza pas, alara la primièra traduccion pòt demandar fins a una minuta.",
+ "Il servizio tiene fuori dalle traduzioni in siciliano le parole che scrive solo il corso, perché il modello tende a scivolare nel corso; i punteggi qui sotto sono senza quel filtro.": "Lo servici daissa fòra de las traduccions en sicilian los mots que sol lo còrs escriu, perque lo modèl tend a esquilhar cap al còrs; las notas aquí dejós son sens aquel filtre.",
+ "Quattro varietà, ciascuna col suo token di lingua: Val Badia, Gherdëina, Fassa e le altre, di Agordino, Cadore e Val di Non; i punteggi sono dati per ciascuna.": "Quatre varietats, caduna amb son token de lenga: Val Badia, Gherdëina, Fassa e las autras, d'Agordino, Cadore e Val di Non; las notas son donadas per caduna.",
+ "Due forme, ciascuna col suo token di lingua: l'occidentale, come la conosce NLLB-200, e l'orientale di Bergamo e Brescia (lmo_east), nella grafia LORUNIF di FLORES+.": "Doas fòrmas, caduna amb son token de lenga: l'occidentala, coma la coneis NLLB-200, e l'orientala de Bergamo e Brescia (lmo_east), dins la grafia LORUNIF de FLORES+.",
+ "Luserna, Trentino, e i Sette Comuni, Veneto": "Luserna, Trentin, e las Sèt Comunas, Vènet",
+ "fonti principali": "fonts principalas",
+ "solo per la ricerca": "sonque per la recèrca",
+ "tutte le fonti": "totas las fonts",
+ "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test": "NLLB-200 3.3B sus nòstre tèst, sens e amb l'adaptacion a totas las varietats; n es lo nombre de frasas del tèst",
+ "copiato": "copiat",
+ "link copiato": "link copiat",
+ "scrivi la traduzione giusta, poi inviala": "escriu la bona traduccion, puèi manda-la",
+ "grazie, la rivediamo e la usiamo per addestrare il prossimo modello": "mercés, la revesèm e l'utilizam per entraïnar lo modèl seguent",
+ "non inviata": "pas mandada",
+ "letto da una voce italiana, la pronuncia è approssimata": "legit per una votz italiana, la prononciacion es aproximativa",
+ "tutte le fonti, con le licenze": "totas las fonts, amb las licéncias"
 }

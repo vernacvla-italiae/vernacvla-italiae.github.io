@@ -95,5 +95,21 @@
  "gerundio": "gerundie",
  "participio passato": "participie passate",
  "participio presente": "participie presente",
- "ausiliare": "ausiliare"
+ "ausiliare": "ausiliare",
+ "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12.000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.": "Nu sole modelle traduce tra du' qualsiasi de le varietà de la tabbelle, l'italiane e l'inglese: NLLB-200 3.3B adattate a li teste parallele arcujjite fin'a mo (a lu cchiù 12.000 coppie pe varietà e direzione, pijate tra tutte le fonte su'), come ha fatte Climbing the Ladder pe lu siciliane; lu modelle, li punteggi su' e li limite canusciute stanne sopre a Hugging Face. Pe lu siciliane, lu traduttore ufficiale, tenute aggiurnate, è Napizia Translate. Lu servizie s'addorme quanne nisciune l'use, accuscì la prima traduzione po' vulé fin'a nu minute.",
+ "Il servizio tiene fuori dalle traduzioni in siciliano le parole che scrive solo il corso, perché il modello tende a scivolare nel corso; i punteggi qui sotto sono senza quel filtro.": "Lu servizie tè fore da le traduziune in siciliane le parole che scrive sole lu curse, pecché lu modelle tende a scivulà a lu curse; li punteggi qua sotte so' senza ssu filtre.",
+ "Quattro varietà, ciascuna col suo token di lingua: Val Badia, Gherdëina, Fassa e le altre, di Agordino, Cadore e Val di Non; i punteggi sono dati per ciascuna.": "Quattre varietà, ognune nghe lu token su' de lengue: Val Badia, Gherdëina, Fassa e l'atre, de Agordino, Cadore e Val di Non; li punteggi so' date pe ognune.",
+ "Due forme, ciascuna col suo token di lingua: l'occidentale, come la conosce NLLB-200, e l'orientale di Bergamo e Brescia (lmo_east), nella grafia LORUNIF di FLORES+.": "Du' forme, ognune nghe lu token su' de lengue: l'occidentale, come la canosce NLLB-200, e l'orientale de Bergamo e Brescia (lmo_east), a la grafie LORUNIF de FLORES+.",
+ "Luserna, Trentino, e i Sette Comuni, Veneto": "Luserna, Trentino, e li Sette Comuni, Veneto",
+ "fonti principali": "fonte principale",
+ "solo per la ricerca": "sole pe la ricerche",
+ "tutte le fonti": "tutte le fonte",
+ "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test": "NLLB-200 3.3B sopre a lu test nostre, senza e nghe l'adattamente a tutte le varietà; n è lu numere de le frase de lu test",
+ "copiato": "cupiate",
+ "link copiato": "link cupiate",
+ "scrivi la traduzione giusta, poi inviala": "scrive la traduzione giuste, po' mannele",
+ "grazie, la rivediamo e la usiamo per addestrare il prossimo modello": "grazie, la rivedeme e l'useme pe addestrà lu prossime modelle",
+ "non inviata": "nen mannate",
+ "letto da una voce italiana, la pronuncia è approssimata": "lette da na voce taliane, la prununzie è apprussimate",
+ "tutte le fonti, con le licenze": "tutte le fonte, nghe le licenze"
 }
