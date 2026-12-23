@@ -660,8 +660,10 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
   }
   new MutationObserver(function () { if (!said()) dictBox.hidden = true; }).observe(out, { childList: true, characterData: true, subtree: true });
   // listen: the voice of the browser. Italian and English are read by their own voice; a variety has
-  // none yet, so it is read by the Italian one, after its letters are written as Italian reads them and
-  // every accent is removed (some Italian voices read 'varietà' as 'variet A-grave')
+  // none yet, so it is read by the Italian one, after its letters are written as Italian reads them:
+  // a vowel keeps its grave or acute accent, which marks the stress as in Italian (written as one
+  // character), and every other mark (circumflex, diaeresis, the dot under the cacuminal
+  // consonants) is removed, as Eryk Wdowiak suggested
   var synth = window.speechSynthesis, listen = document.getElementById('listen');
   var SPELL = {
     lmo: [[/ö/g, 'e'], [/ü/g, 'iu']], lmo_east: [[/ö/g, 'e'], [/ü/g, 'iu']], pms: [[/ö/g, 'e'], [/ü/g, 'iu']],
@@ -675,7 +677,8 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
   function spoken(t, l) {
     if (l === 'en' || l === 'it') return t;
     (SPELL[l] || []).forEach(function (r) { t = t.replace(r[0], r[1]); });
-    return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');   // some voices spell out an accent
+    return t.normalize('NFD').replace(/([aeiouAEIOU])([\u0300\u0301])|[\u0300-\u036f]/g,
+      function (m, v, acc) { return v ? v + acc : ''; }).normalize('NFC');
   }
   function canListen() { listen.hidden = !(synth && said() && voice(tgt.value)); }
   if (synth) {
