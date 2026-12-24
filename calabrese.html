@@ -242,8 +242,8 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <div class="grid">
     <h2><span data-l="en">Varieties</span><span data-l="it" lang="it">Varietà</span></h2>
     <div class="body">
-<p data-l="en">Vernacvla Italiæ looks for a maintainer for each variety, a speaker or a scholar who takes care of its data: finding its texts, normalising their spelling, collecting its sayings and proverbs, the etymology of its words and its dictionaries. If you would like to do it for yours, write with <i>join</i>, next to it in the table.</p>
-<p data-l="it" lang="it">Vernacvla Italiæ cerca un manutentore per ogni varietà, chi la parla o chi la studia, che ne curi i dati: trovarne i testi, normalizzarne la grafia, raccoglierne i detti e i proverbi, l’etimologia delle parole e i dizionari. Se vuoi farlo per la tua, scrivici con <i>unisciti</i>, accanto alla varietà nella tabella.</p>
+<p data-l="en">Vernacvla Italiæ looks for a maintainer for each variety, a speaker or a scholar who takes care of its data: finding its texts, normalising their spelling, collecting its sayings and proverbs, the etymology of its words and its dictionaries. If you would like to do it for yours, write with <i>join</i>, next to it in the table, or to <a href="mailto:donato.meoli@outlook.com">donato.meoli@outlook.com</a>.</p>
+<p data-l="it" lang="it">Vernacvla Italiæ cerca un manutentore per ogni varietà, chi la parla o chi la studia, che ne curi i dati: trovarne i testi, normalizzarne la grafia, raccoglierne i detti e i proverbi, l’etimologia delle parole e i dizionari. Se vuoi farlo per la tua, scrivici con <i>unisciti</i>, accanto alla varietà nella tabella, o a <a href="mailto:donato.meoli@outlook.com">donato.meoli@outlook.com</a>.</p>
 <div class="varieties">
 <div>
 <table>
@@ -620,10 +620,10 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   // the sayings of a variety (dict/<lang>.idioms.json, written by scripts/idioms.py): one found in the text
   // or in its translation, or whose literal Italian is in the Italian text, is shown under the translation
   // with its literal translation, its meaning and its source, since the model translates them word by word
-  var idiomBox = document.getElementById('idioms'), IDIOMS = {}, ISRC = null, SAYINGS = ['lij', 'nap'];
+  var idiomBox = document.getElementById('idioms'), IDIOMS = {}, ISRC = null;
   function flat(t) { return ' ' + bare(t).replace(/[’`]/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim() + ' '; }
   function sayings(text, tr) {
-    var v = SAYINGS.indexOf(src.value) >= 0 ? src.value : SAYINGS.indexOf(tgt.value) >= 0 ? tgt.value : null;
+    var v = !PIVOTS[src.value] ? src.value : !PIVOTS[tgt.value] ? tgt.value : null;
     idiomBox.hidden = true;
     if (!v) return;
     var mine = flat(v === src.value ? text : tr), it = src.value === 'it' ? flat(text) : tgt.value === 'it' ? flat(tr) : '',
@@ -862,6 +862,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     var h = '<h3>' + native + '</h3><div class="sub">' + d.name + ' &middot; ' + d.area + ' &middot; ' + d.code + '</div>' + (d.note ? '<p class="note">' + d.note + '</p>' : '') + '<dl>';
     h += '<dt>' + L('translator', 'traduttore') + '</dt><dd>' + d.status + '</dd>';
     h += '<dt>' + L('pairs', 'coppie') + '</dt><dd class="num">' + document.querySelector('tr[data-v="' + v + '"] td:nth-child(2)').textContent + '</dd>';
+    h += '<dt>' + L('maintainer', 'manutentore') + '</dt><dd>' + document.querySelector('tr[data-v="' + v + '"] td.who').innerHTML + '</dd>';
     var src = SRC[v] || [];
     h += '<dt>' + L('main sources', 'fonti principali') + '</dt><dd><ul>' + src.map(function (s) {
       var lic = s[2] === 'research use only, not redistributed' ? L('research use only', 'solo per la ricerca') : s[2] === 'public domain' ? L('public domain', 'pubblico dominio') : s[2];
@@ -880,7 +881,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); show(e.dataset.v); window.pickVariety(e.dataset.v); } });
   });
   window.showVariety = function (v) { v = V[v] ? v : v.split('_')[0]; if (V[v]) show(v); };
-  show('scn');
+  show(window.PRESET && V[window.PRESET.split('_')[0]] ? window.PRESET.split('_')[0] : 'scn');
 })();
 </script>
 </body>

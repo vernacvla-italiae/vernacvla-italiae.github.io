@@ -1,5 +1,5 @@
 """The sayings that the page recognises in a text or in its translation, and explains under it: the proverbs
-of the it.wikiquote pages "Proverbi <demonym>" (CC BY-SA 4.0), each with its literal Italian translation and,
+of the it.wikiquote pages "Proverbi <demonym>" (CC BY-SA 4.0), for the variety the pipeline gives each page, each with its literal Italian translation and,
 where the page gives it, its meaning. dict/<lang>.idioms.json is a list of [saying, literal translation,
 meaning, page], and dict/idioms-sources.json maps each page to its address.
 
@@ -11,9 +11,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = Path(sys.argv[1]) / "comuni" / "wikiquote-proverbi" / "raw"
-# variety: the pages of its proverbs
-PAGES = {"lij": ["genovesi", "liguri", "spezzini"], "nap": ["napoletani"]}
+WQ = Path(sys.argv[1]) / "comuni" / "wikiquote-proverbi"
+RAW = WQ / "raw"
 
 
 def clean(s):
@@ -45,11 +44,22 @@ def entries(text):
     return [e for e in out if e[1] and len(e[0].split()) >= 3]
 
 
+def pages():
+    """variety: the pages of its proverbs, as the converter of the pipeline assigned them (pairs.tsv, group = page)"""
+    out = {}
+    with open(WQ / "pairs.tsv", encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            c = line.rstrip("\n").split("\t")
+            out.setdefault(c[0], set()).add(c[6])
+    return {k: sorted(v) for k, v in sorted(out.items())}
+
+
 def main():
     sources = {}
-    for lang, pages in PAGES.items():
+    for lang, pages_ in pages().items():
         rows = []
-        for p in pages:
+        for p in pages_:
             name = f"Proverbi {p}"
             sources[name] = "https://it.wikiquote.org/wiki/" + name.replace(" ", "_")
             rows += [e + [name] for e in entries((RAW / f"{name}.txt").read_text(encoding="utf-8"))]
