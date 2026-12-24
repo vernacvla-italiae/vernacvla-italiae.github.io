@@ -108,6 +108,7 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
 .translate .alts { font-size: var(--s-05); color: var(--ink-faint); display: grid; gap: var(--f3); }
 .translate .alts button { font: inherit; text-align: left; color: var(--ink-soft); background: none; border: 0; padding: 0; cursor: pointer; }
 .translate .alts button:hover { color: var(--accent); }
+.translate .idioms { border-left-color: var(--accent); }
 .translate .dict { font-size: var(--s-05); border-left: 2px solid var(--gold); padding: var(--f3) 0 var(--f3) var(--f13); }
 .translate .dict b { font-weight: 500; color: var(--ink); }
 .translate .dict .src { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
@@ -144,6 +145,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   letter-spacing: .146em; text-transform: uppercase; color: var(--ink-faint); display: grid; gap: var(--f5); }
 .legend i { display: inline-block; width: .8em; height: .8em; margin-right: .6em; vertical-align: -.05em; }
 .varieties tr[data-v] { cursor: pointer; }
+.varieties td.who a { white-space: nowrap; }
 .varieties tr[data-v]:hover td:first-child, .varieties tr.sel td:first-child { color: var(--accent); }
 .map [data-v] { cursor: pointer; }
 .map path.sel, .map circle.sel { stroke: var(--accent); stroke-width: 1.6; }
@@ -223,6 +225,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <output id="out" aria-live="polite"></output>
   <div class="tools"><button type="button" id="clear"><span data-l="en">clear</span><span data-l="it" lang="it">svuota</span></button><button type="button" id="listen" hidden><span data-l="en">listen</span><span data-l="it" lang="it">ascolta</span></button><button type="button" id="copy"><span data-l="en">copy</span><span data-l="it" lang="it">copia</span></button><button type="button" id="share"><span data-l="en">link</span><span data-l="it" lang="it">link</span></button><button type="button" id="fix"><span data-l="en">correct</span><span data-l="it" lang="it">correggi</span></button><button type="button" id="send" hidden><span data-l="en">send the correction</span><span data-l="it" lang="it">invia la correzione</span></button><span class="note" id="note"></span><span class="count" id="count"></span></div>
   <div class="alts" id="alts" hidden></div>
+  <div class="dict idioms" id="idioms" hidden></div>
   <div class="dict" id="dict" hidden></div>
 </form>
     </div>
@@ -232,33 +235,35 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <div class="grid">
     <h2><span data-l="en">Varieties</span><span data-l="it" lang="it">Varietà</span></h2>
     <div class="body">
+<p data-l="en">Vernacvla Italiæ looks for one person for each variety, a speaker or a scholar, to take care of it: finding its texts, normalising their spelling, collecting its sayings and proverbs, the etymology of its words and its dictionaries. If you would like to do it for yours, write with <i>join</i>, next to it in the table.</p>
+<p data-l="it" lang="it">Vernacvla Italiæ cerca una persona per ogni varietà, chi la parla o chi la studia, che se ne prenda cura: trovarne i testi, normalizzarne la grafia, raccoglierne i detti e i proverbi, l’etimologia delle parole e i dizionari. Se vuoi farlo per la tua, scrivici con <i>unisciti</i>, accanto alla varietà nella tabella.</p>
 <div class="varieties">
 <div>
 <table>
-  <tr><th><span data-l="en">variety</span><span data-l="it" lang="it">varietà</span></th><th><span data-l="en">parallel pairs</span><span data-l="it" lang="it">coppie parallele</span></th><th><span data-l="en">translator</span><span data-l="it" lang="it">traduttore</span></th></tr>
-  <tr data-v="srd" tabindex="0"><td>Sardu</td><td>345,680</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>190,200</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="vec" tabindex="0"><td>Vèneto</td><td>167,055</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="lij" tabindex="0"><td>Ligure</td><td>148,948</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="nap" tabindex="0"><td>Napulitano</td><td>139,597</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="fur" tabindex="0"><td>Furlan</td><td>131,644</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="scn" tabindex="0"><td>Sicilianu</td><td>124,809</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="lld" tabindex="0"><td>Ladin</td><td>118,006</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>101,160</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="cos" tabindex="0"><td>Corsu</td><td>65,864</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="eml" tabindex="0"><td>Emiliân-Rumagnòl</td><td>61,182</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="apu" tabindex="0"><td>Pugliese</td><td>37,652</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="cit" tabindex="0"><td><span data-l="en">Central Italian dialects</span><span data-l="it" lang="it">Dialetti mediani</span></td><td>29,139</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="grk" tabindex="0"><td>Griko</td><td>20,805</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="mol" tabindex="0"><td>Molisano</td><td>17,168</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="cim" tabindex="0"><td>Zimbar</td><td>16,826</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="luc" tabindex="0"><td>Lucano</td><td>14,100</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="cal" tabindex="0"><td>Calabrisi</td><td>12,195</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="sal" tabindex="0"><td>Salentinu</td><td>11,003</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="abr" tabindex="0"><td>Abruzzese</td><td>5,869</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="oci" tabindex="0"><td>Occitan</td><td>2,998</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="alt" tabindex="0"><td>Altamuràne</td><td>2,345</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
-  <tr data-v="mhn" tabindex="0"><td>Bersntolerisch</td><td>1,977</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td></tr>
+  <tr><th><span data-l="en">variety</span><span data-l="it" lang="it">varietà</span></th><th><span data-l="en">parallel pairs</span><span data-l="it" lang="it">coppie parallele</span></th><th><span data-l="en">translator</span><span data-l="it" lang="it">traduttore</span></th><th><span data-l="en">people</span><span data-l="it" lang="it">persone</span></th></tr>
+  <tr data-v="srd" tabindex="0"><td>Sardu</td><td>345,680</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Sardu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>190,200</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a href="https://github.com/edoardosignoroni">Edoardo Signoroni</a></td></tr>
+  <tr data-v="vec" tabindex="0"><td>Vèneto</td><td>167,055</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20V%C3%A8neto"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="lij" tabindex="0"><td>Ligure</td><td>148,948</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Ligure"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="nap" tabindex="0"><td>Napulitano</td><td>139,597</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Napulitano"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="fur" tabindex="0"><td>Furlan</td><td>131,644</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Furlan"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="scn" tabindex="0"><td>Sicilianu</td><td>124,809</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a href="https://www.wdowiak.me">Eryk Wdowiak</a></td></tr>
+  <tr data-v="lld" tabindex="0"><td>Ladin</td><td>118,006</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Ladin"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>101,160</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Piemont%C3%A8is"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="cos" tabindex="0"><td>Corsu</td><td>65,864</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Corsu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="eml" tabindex="0"><td>Emiliân-Rumagnòl</td><td>61,182</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Emili%C3%A2n-Rumagn%C3%B2l"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="apu" tabindex="0"><td>Pugliese</td><td>37,652</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a href="https://dmeoli.github.io">Donato Meoli</a></td></tr>
+  <tr data-v="cit" tabindex="0"><td><span data-l="en">Central Italian dialects</span><span data-l="it" lang="it">Dialetti mediani</span></td><td>29,139</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Dialetti%20mediani"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="grk" tabindex="0"><td>Griko</td><td>20,805</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Griko"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="mol" tabindex="0"><td>Molisano</td><td>17,168</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Molisano"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="cim" tabindex="0"><td>Zimbar</td><td>16,826</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Zimbar"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="luc" tabindex="0"><td>Lucano</td><td>14,100</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Lucano"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="cal" tabindex="0"><td>Calabrisi</td><td>12,195</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Calabrisi"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="sal" tabindex="0"><td>Salentinu</td><td>11,003</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Salentinu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="abr" tabindex="0"><td>Abruzzese</td><td>5,869</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Abruzzese"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="oci" tabindex="0"><td>Occitan</td><td>2,998</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Occitan"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="alt" tabindex="0"><td>Altamuràne</td><td>2,345</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a href="https://dmeoli.github.io">Donato Meoli</a></td></tr>
+  <tr data-v="mhn" tabindex="0"><td>Bersntolerisch</td><td>1,977</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Bersntolerisch"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
 </table>
 <div class="vcard" id="vcard" aria-live="polite"></div>
 </div>
@@ -474,7 +479,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
                  body: JSON.stringify({ text: txt.value, src: src.value, tgt: tgt.value }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { out.textContent = j.translation; showAlts(j.alternatives || []); },
+      .then(function (j) { out.textContent = j.translation; showAlts(j.alternatives || []); sayings(txt.value, j.translation); },
             function () { out.textContent = en ? 'The service does not answer.' : T('Il servizio non risponde.'); });
   });
   // Ctrl+Enter (or Cmd+Enter) translates; the counter shows how much of the 5000 characters is used
@@ -603,7 +608,34 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       altsBox.appendChild(b);
     });
   }
-  document.getElementById('tr').addEventListener('submit', function () { showAlts([]); });
+  document.getElementById('tr').addEventListener('submit', function () { showAlts([]); idiomBox.hidden = true; });
+  // the sayings of a variety (dict/<lang>.idioms.json, written by scripts/idioms.py): one found in the text
+  // or in its translation, or whose literal Italian is in the Italian text, is shown under the translation
+  // with its literal translation, its meaning and its source, since the model translates them word by word
+  var idiomBox = document.getElementById('idioms'), IDIOMS = {}, ISRC = null, SAYINGS = ['lij', 'nap'];
+  function flat(t) { return ' ' + bare(t).replace(/[’`]/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim() + ' '; }
+  function sayings(text, tr) {
+    var v = SAYINGS.indexOf(src.value) >= 0 ? src.value : SAYINGS.indexOf(tgt.value) >= 0 ? tgt.value : null;
+    idiomBox.hidden = true;
+    if (!v) return;
+    var mine = flat(v === src.value ? text : tr), it = src.value === 'it' ? flat(text) : tgt.value === 'it' ? flat(tr) : '',
+        en = root.getAttribute('data-base') === 'en';
+    if (!IDIOMS[v]) IDIOMS[v] = getJSON('dict/' + v + '.idioms.json');
+    Promise.all([IDIOMS[v], ISRC || (ISRC = getJSON('dict/idioms-sources.json'))]).then(function (d) {
+      var hits = (d[0] || []).filter(function (r) {
+        var f = flat(r[0]), l = flat(r[1]);
+        return mine.indexOf(f) >= 0 || mine.split(' ').length > 5 && f.indexOf(mine) >= 0 || it && (it.indexOf(l) >= 0 || it.split(' ').length > 5 && l.indexOf(it) >= 0);
+      }).slice(0, 3);
+      if (!hits.length) return;
+      idiomBox.innerHTML = hits.map(function (r) {
+        var u = (d[1] || {})[r[3]];
+        return '<p><b>' + esc(r[0]) + '</b> <span class="src">' + (en ? 'saying' : T('detto')) + '</span></p>' +
+          '<p>' + (en ? 'literally: ' : T('letteralmente') + ': ') + esc(r[1]) + '</p>' + (r[2] ? '<p>' + (en ? 'meaning: ' : T('significato') + ': ') + esc(r[2]) + '</p>' : '') +
+          '<p class="src">' + (u ? '<a href="' + esc(u) + '">Wikiquote, ' + esc(r[3]) + '</a>' : esc(r[3])) + ' · CC BY-SA 4.0</p>';
+      }).join('');
+      idiomBox.hidden = false;
+    });
+  }
   // the dictionary under a word: a click on a word of the translation shows its entries in the open
   // lexicons of the variety (dict/<lang>.json, written by scripts/dictionary.py), with their source
   var dictBox = document.getElementById('dict'), DICT = {}, SOURCES = null;
@@ -836,7 +868,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     if (window.vtr) window.vtr(card);
   }
   document.querySelectorAll('[data-v]').forEach(function (e) {
-    e.addEventListener('click', function () { show(e.dataset.v); window.pickVariety(e.dataset.v); });
+    e.addEventListener('click', function (ev) { if (ev.target.closest('a')) return; show(e.dataset.v); window.pickVariety(e.dataset.v); });
     e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); show(e.dataset.v); window.pickVariety(e.dataset.v); } });
   });
   window.showVariety = function (v) { v = V[v] ? v : v.split('_')[0]; if (V[v]) show(v); };
