@@ -62,6 +62,10 @@ a:hover, a:focus-visible { border-bottom-color: var(--link); }
 .lang .shr .ok, .lang .shr.done svg:first-child { display: none; }
 .lang .shr.done .ok { display: block; color: var(--accent); }
 .lang .shr svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.lang .spn { display: flex; align-items: center; color: var(--ink-faint); padding: var(--f3) var(--f5); border-bottom: 1px solid transparent; }
+.lang .spn svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.lang .spn:hover, .lang .spn:focus-visible { color: var(--accent); border-bottom-color: transparent; }
+.lang .spn:hover svg, .lang .spn:focus-visible svg { fill: currentColor; }
 .lang .theme svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8;
   stroke-linecap: round; stroke-linejoin: round; }
 .lang .theme .sun { display: none; }
@@ -183,6 +187,10 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
     <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
   </button>
+  <span aria-hidden="true">&middot;</span>
+  <a class="spn" href="https://github.com/sponsors/vernacvla-italiae" aria-label="Support the project on GitHub Sponsors" title="Support the project on GitHub Sponsors">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+  </a>
   <span aria-hidden="true">&middot;</span>
   <button type="button" class="theme" aria-label="Light or dark theme" title="Light or dark theme">
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
