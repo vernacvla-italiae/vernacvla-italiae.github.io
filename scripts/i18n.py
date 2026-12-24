@@ -21,7 +21,7 @@ from pathlib import Path
 API = "https://tradutturi-372868569544.europe-west1.run.app/translate"
 ROOT = Path(__file__).resolve().parent.parent
 KEEP = {"Arba Sicula", "Climbing the Ladder", "Napizia Translate"}   # names, left as they are
-EXTRA = ["Dove c’è cuore, c’è speranza.", "Il servizio non risponde."]
+EXTRA = ["Come diceva mia nonna, quando il diavolo ti accarezza vuole l’anima.", "Il servizio non risponde."]
 
 
 def norm(s):
