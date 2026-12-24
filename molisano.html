@@ -134,7 +134,6 @@ td:nth-child(3) { font-family: var(--mono); font-size: var(--s-075); letter-spac
 td.on { color: var(--accent); }
 footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top: var(--f13); font-family: var(--mono);
   font-size: var(--s-075); color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: var(--f8) var(--f21); }
-footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3) var(--f13); }
 .varieties { display: grid; grid-template-columns: minmax(0, 1fr) 12rem; gap: var(--f21); align-items: start; }
 .varmap { margin: 0; }
 .map { display: block; width: 100%; height: auto; }
@@ -214,8 +213,8 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
   <div class="grid">
     <h2><span data-l="en">Molisan translator</span><span data-l="it" lang="it">Traduttore molisano</span></h2>
     <div class="body">
-<p data-l="en">Free machine translation from Molisan into Italian and English, and back. A click on a word of the translation opens the dictionary, with the source of each entry.</p>
-<p data-l="it" lang="it">Traduttore automatico gratuito dal molisano all’italiano e all’inglese, e viceversa. Cliccando una parola della traduzione si apre il dizionario, con la fonte di ogni voce.</p>
+<p class="pintro" data-l="en">Free machine translation from Molisan into Italian and English, and back. A click on a word of the translation opens the dictionary, with the source of each entry.</p>
+<p class="pintro" data-l="it" lang="it">Traduttore automatico gratuito dal molisano all’italiano e all’inglese, e viceversa. Cliccando una parola della traduzione si apre il dizionario, con la fonte di ogni voce.</p>
 <p data-l="en">One model translates between any two of the varieties in the table, Italian and English: NLLB-200 3.3B adapted to the parallel texts collected so far (at most 12,000 pairs per variety and direction, drawn across its sources), as <a href="https://arxiv.org/abs/2610.30374">Climbing the Ladder</a> did for Sicilian; the model, its scores and its known limits are on <a href="https://huggingface.co/vernacvla-italiae/nllb-200-3.3B-varieties-of-italy">Hugging Face</a>. For Sicilian, the official translator, kept up to date, is <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl">Napizia Translate</a>. The service sleeps when nobody uses it, so the first translation can take up to a minute.</p>
 <p data-l="it" lang="it">Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12.000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come <a href="https://arxiv.org/abs/2610.30374">Climbing the Ladder</a> ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su <a href="https://huggingface.co/vernacvla-italiae/nllb-200-3.3B-varieties-of-italy">Hugging Face</a>. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl">Napizia Translate</a>. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.</p>
 <form id="tr">
@@ -310,7 +309,6 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
   <a href="https://github.com/vernacvla-italiae/vernacvla">code</a>
   <a href="https://github.com/sponsors/vernacvla-italiae">sponsor</a>
   <a href="mailto:donato.meoli@outlook.com">donato.meoli@outlook.com</a>
-  <nav class="pages" aria-label="Varietà"><!-- pages: written by scripts/pages.py --><a href="siciliano">siciliano</a><a href="napoletano">napoletano</a><a href="veneto">veneto</a><a href="sardo">sardo</a><a href="lombardo">lombardo</a><a href="ligure">ligure</a><a href="piemontese">piemontese</a><a href="friulano">friulano</a><a href="emiliano-romagnolo">emiliano-romagnolo</a><a href="ladino">ladino</a><a href="pugliese">pugliese</a><a href="salentino">salentino</a><a href="calabrese">calabrese</a><a href="lucano">lucano</a><a href="abruzzese">abruzzese</a><a href="molisano">molisano</a><a href="romanesco">romanesco</a><a href="corso">corso</a><a href="grico">grico</a><a href="occitano">occitano</a><a href="cimbro">cimbro</a><a href="mocheno">mòcheno</a><a href="altamurano">altamurano</a></nav>
 </footer>
 </div>
 <script>
@@ -334,7 +332,7 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
    'cim', 'luc', 'abr', 'oci', 'alt', 'mhn'].sort(function (a, b) { return SELF[a].localeCompare(SELF[b]); })
     .forEach(function (c) { SITE[c] = SELF[c]; });
   var src = document.getElementById('src'), tgt = document.getElementById('tgt'),
-      txt = document.getElementById('in'), out = document.getElementById('out'), touched = false;
+      txt = document.getElementById('in'), out = document.getElementById('out'), touched = false, typed = false;
   function opts(sel, names, keep) {
     sel.innerHTML = '';
     Object.keys(names).forEach(function (c) { sel.add(new Option(names[c], c)); });
@@ -364,7 +362,31 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
     if (!touched) return;
     clearTimeout(rememberT);
     rememberT = setTimeout(function () { history.replaceState(null, '', stateURL(txt.value.trim())); }, 400);
+    page();
   }
+  // the variety on screen (the one of the two languages that is not Italian or English) gives the page:
+  // its address (siciliano, napoletano, ... made by scripts/pages.py), title and heading, and its card
+  // in the table, so that the link shared is the page of that variety
+  var PAGES = {"scn": ["siciliano", "siciliano", "Sicilian"], "nap": ["napoletano", "napoletano", "Neapolitan"], "vec": ["veneto", "veneto", "Venetian"], "srd": ["sardo", "sardo", "Sardinian"], "lmo": ["lombardo", "lombardo", "Lombard"], "lij": ["ligure", "ligure", "Ligurian"], "pms": ["piemontese", "piemontese", "Piedmontese"], "fur": ["friulano", "friulano", "Friulian"], "eml": ["emiliano-romagnolo", "emiliano-romagnolo", "Emilian-Romagnol"], "lld": ["ladino", "ladino", "Ladin"], "apu": ["pugliese", "pugliese", "Apulian"], "sal": ["salentino", "salentino", "Salentino"], "cal": ["calabrese", "calabrese", "Calabrian"], "luc": ["lucano", "lucano", "Lucanian"], "abr": ["abruzzese", "abruzzese", "Abruzzese"], "mol": ["molisano", "molisano", "Molisan"], "cit": ["romanesco", "romanesco", "Romanesco"], "cos": ["corso", "corso", "Corsican"], "grk": ["grico", "grico", "Griko"], "oci": ["occitano", "occitano", "Occitan"], "cim": ["cimbro", "cimbro", "Cimbrian"], "mhn": ["mocheno", "mòcheno", "Mòcheno"], "alt": ["altamurano", "altamurano", "Altamurano"]};   // pages: written by scripts/pages.py
+  var home = location.pathname.replace(/[^/]*$/, ''), heading = document.querySelector('#translate h2');
+  function page() {
+    var v = PIVOTS[tgt.value] ? src.value : tgt.value, p = PIVOTS[v] ? null : PAGES[v.split('_')[0]];
+    var path = home + (p ? p[0] : '');
+    if (location.pathname !== path) history.replaceState(null, '', path + location.hash);
+    document.title = p ? 'Traduttore ' + p[1] + '–italiano online e gratuito · Vernacvla Italiæ'
+                       : 'Vernacvla Italiæ · traduttore dei dialetti e delle lingue regionali italiane';
+    heading.innerHTML = p ? '<span data-l="en">' + p[2] + ' translator</span><span data-l="it" lang="it">Traduttore ' + p[1] + '</span>'
+                          : '<span data-l="en">Translate</span><span data-l="it" lang="it">Traduci</span>';
+    if (window.vtr) window.vtr(heading);
+    document.querySelectorAll('.pintro').forEach(function (e) { e.style.display = window.PRESET && p && p[0] === PAGES[window.PRESET.split('_')[0]][0] ? '' : 'none'; });
+    if (!PIVOTS[v] && window.showVariety) window.showVariety(v);
+  }
+  // a variety chosen on the map, in the table or in the menu of the languages of the site: from Italian
+  // into it, and the example sentence in Italian unless a text was written
+  window.pickVariety = function (v) {
+    touched = true; pick('it', v);
+    if (!typed && txt.value !== samples.it) { txt.value = samples.it; out.textContent = ''; counted(); }
+  };
   // A variety shows the Italian text replaced by its translation, made by our translator
   // (scripts/i18n.py, i18n/<lang>.json) and corrected by a reader (i18n/overrides/<lang>.json).
   var I18N = {}, orig = new WeakMap();
@@ -421,10 +443,17 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
       if (!touched) { pick(l, variety ? 'it' : window.PRESET || 'scn'); txt.value = variety ? T(samples.it) : samples[l]; out.textContent = ''; }
     });
   }
-  document.querySelectorAll('.lang button[data-set]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
-  src.addEventListener('change', function () { touched = true; targets(tgt.value); remember(); });
-  tgt.addEventListener('change', function () { touched = true; remember(); });
-  txt.addEventListener('input', function () { touched = true; remember(); });
+  document.querySelectorAll('.lang button[data-set]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.set); if (SITE[b.dataset.set]) window.pickVariety(b.dataset.set); });
+  });
+  src.addEventListener('change', function () {
+    touched = true; targets(PIVOTS[src.value] || PIVOTS[tgt.value] ? tgt.value : 'it'); remember();
+  });
+  tgt.addEventListener('change', function () {
+    touched = true;
+    if (PIVOTS[tgt.value] || PIVOTS[src.value]) remember(); else pick('it', tgt.value);
+  });
+  txt.addEventListener('input', function () { touched = true; typed = true; remember(); });
   document.getElementById('swap').addEventListener('click', function () {
     touched = true;
     var s = src.value, t = tgt.value, o = out.textContent;
@@ -495,7 +524,7 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
   function opened() {
     var m = /^#tr\/([a-z_]+)\/([a-z_]+)\/(.*)$/.exec(location.hash);
     if (!m) return;
-    touched = true; txt.value = decodeURIComponent(m[3]).slice(0, MAX); out.textContent = ''; counted();
+    touched = true; typed = !!m[3]; txt.value = decodeURIComponent(m[3]).slice(0, MAX); out.textContent = ''; counted();
     var go = function () { if (all[m[1]] && all[m[2]]) { pick(m[1], m[2]); if (txt.value.trim()) document.getElementById('tr').requestSubmit(); return true; } };
     if (!go()) setTimeout(function () { if (!go()) setTimeout(go, 4000); }, 1500);
     document.getElementById('translate').scrollIntoView();
@@ -815,9 +844,10 @@ footer .pages { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--f3)
     if (window.vtr) window.vtr(card);
   }
   document.querySelectorAll('[data-v]').forEach(function (e) {
-    e.addEventListener('click', function () { show(e.dataset.v); });
-    e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); show(e.dataset.v); } });
+    e.addEventListener('click', function () { show(e.dataset.v); window.pickVariety(e.dataset.v); });
+    e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); show(e.dataset.v); window.pickVariety(e.dataset.v); } });
   });
+  window.showVariety = function (v) { v = V[v] ? v : v.split('_')[0]; if (V[v]) show(v); };
   show('scn');
 })();
 </script>

@@ -69,8 +69,8 @@ def page(index, slug, code, name, dal, en, other):
             f'<meta property="og:url" content="{url}">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', p)
     p = sub(r'<h2><span data-l="en">Translate</span><span data-l="it" lang="it">Traduci</span></h2>',
             f'<h2><span data-l="en">{en} translator</span><span data-l="it" lang="it">Traduttore {name}</span></h2>', p)
-    intro = (f'<p data-l="en">Free machine translation from {en} into Italian and English, and back.{words_en}</p>\n'
-             f'<p data-l="it" lang="it">Traduttore automatico gratuito {dal}{also} all’italiano e all’inglese, '
+    intro = (f'<p class="pintro" data-l="en">Free machine translation from {en} into Italian and English, and back.{words_en}</p>\n'
+             f'<p class="pintro" data-l="it" lang="it">Traduttore automatico gratuito {dal}{also} all’italiano e all’inglese, '
              f'e viceversa.{words}</p>\n').replace("dall'", "dall’")
     p = sub(r'<section id="translate" class="translate">.*?<div class="body">\n', lambda m: m.group(0) + intro, p)
     p = sub(r"<script>\n", f"<script>\n  var PRESET = '{code}';   // made by scripts/pages.py: the translator starts from Italian into this variety\n", p)
@@ -79,10 +79,10 @@ def page(index, slug, code, name, dal, en, other):
 
 def main():
     index = (ROOT / "index.html").read_text(encoding="utf-8")
-    # the links to the pages, at the foot of every page
-    nav = "".join(f'<a href="{slug}">{name}</a>' for slug, code, name, *_ in PAGES)
-    index = sub(r'<nav class="pages" aria-label="Varietà">.*?</nav>',
-                '<nav class="pages" aria-label="Varietà"><!-- pages: written by scripts/pages.py -->' + nav + "</nav>", index)
+    # the pages for the script of index.html, which moves the address to the page of the variety on screen
+    pages = {code.split("_")[0]: [slug, name, en] for slug, code, name, dal, en, other in PAGES}
+    index = sub(r"  var PAGES = \{.*?\};   // pages: written by scripts/pages.py",
+                "  var PAGES = " + json.dumps(pages, ensure_ascii=False) + ";   // pages: written by scripts/pages.py", index)
     (ROOT / "index.html").write_text(index, encoding="utf-8")
     for slug, *rest in PAGES:
         (ROOT / f"{slug}.html").write_text(page(index, slug, *rest), encoding="utf-8")
