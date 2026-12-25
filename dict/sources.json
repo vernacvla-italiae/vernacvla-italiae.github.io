@@ -276,6 +276,12 @@
   "dir": "lombardo/gambini-pavese"
  },
  {
+  "title": "Manfredi, Dizionario pavese-italiano coll'aggiunta delle frasi più comuni (1874)",
+  "url": "https://archive.org/details/dizionariopaves01manfgoog",
+  "license": "public domain",
+  "dir": "lombardo/manfredi-pavese"
+ },
+ {
   "title": "Monti, Vocabolario dei dialetti della città e diocesi di Como (1845)",
   "url": "https://archive.org/details/vocabolariodeid00montgoog",
   "license": "public domain",
@@ -292,6 +298,12 @@
   "url": "https://archive.org/details/bub_gb_p9DcJMpqIE4C",
   "license": "public domain",
   "dir": "lombardo/peri"
+ },
+ {
+  "title": "Rosa, Dialetti, costumi e tradizioni delle provincie di Bergamo e di Brescia (1870): glossary",
+  "url": "https://archive.org/details/dialetticostumi00rosagoog",
+  "license": "public domain",
+  "dir": "lombardo/rosa-vocaboli"
  },
  {
   "title": "Samarani, Vocabolario cremasco-italiano (1852)",
@@ -462,6 +474,12 @@
   "dir": "napoletano/wiktionary-traduzioni"
  },
  {
+  "title": "D'Azeglio, Studi di un ignorante sul dialetto piemontese (1886)",
+  "url": "https://archive.org/details/AzeglioStudiIgnoranteDialettoPiemontese",
+  "license": "public domain",
+  "dir": "piemontese/azeglio-ignorante"
+ },
+ {
   "title": "Corso elementare di Piemontese, Glossario minimo and Gramàtica piemontèisa (pms.wikisource)",
   "url": "https://pms.wikisource.org/wiki/Lenga_piemontèisa/Corso_elementare_di_Piemontese",
   "license": "CC BY-SA 4.0",
@@ -480,10 +498,22 @@
   "dir": "piemontese/egeria"
  },
  {
+  "title": "Ferraro, Glossario monferrino (2nd edition, 1889)",
+  "url": "https://archive.org/details/FerraroGlossarioMonferrino",
+  "license": "public domain",
+  "dir": "piemontese/ferraro-monferrino"
+ },
+ {
   "title": "PanLex, Piedmontese glossaries (pms-000, pms-002)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
   "license": "CC BY-NC-SA 4.0",
   "dir": "piemontese/panlex"
+ },
+ {
+  "title": "Pasquali, Nuovo dizionario piemontese-italiano (1869-70)",
+  "url": "https://archive.org/details/nuovodizionario02pasqgoog",
+  "license": "public domain",
+  "dir": "piemontese/pasquali-dizionario"
  },
  {
   "title": "Ponza, Vocabolario piemontese-italiano (1860 edition)",

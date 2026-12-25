@@ -33,18 +33,19 @@ PER_WORD = 6
 # vernacvla/sources.py (the pipeline next to the data), or it serves the dictionaries only and is listed here;
 # a folder that the search for sources has just written stays out until its check accepts it
 DICT_ONLY = {
-    "abruzzese/finamore-dialetto-lingua", "abruzzese/romani-abruzzesismi", "calabrese/scerbo-calabro",
-    "cimbro/schmeller-cimbrisch", "cimbro/wiktionary-glosse", "cimbro/zingerle-lusern", "comuni/belli-sonetti",
-    "comuni/giangiacomi-anconitano", "comuni/romanesco-glosse", "corso/co-wiktionary",
+    "abruzzese/finamore-dialetto-lingua", "abruzzese/pescarapost-dizionario", "abruzzese/romani-abruzzesismi",
+    "calabrese/scerbo-calabro", "cimbro/schmeller-cimbrisch", "cimbro/wiktionary-glosse", "cimbro/zingerle-lusern",
+    "comuni/belli-sonetti", "comuni/giangiacomi-anconitano", "comuni/romanesco-glosse", "corso/co-wiktionary",
     "francoprovenzale/wiktionary-glosse", "friulano/panlex", "friulano/wiktionary-glosse",
     "ladino/alton-vocabolario", "ladino/apertium-lld-ita", "ladino/panlex", "ladino/wiktionary-glosse",
-    "ligure/panlex", "ligure/wiktionary-glosse", "lombardo/gambini-pavese", "lombardo/panlex",
-    "lombardo/samarani-cremasco", "lombardo/wiktionary-glosse", "lucano/danzi-potentino",
-    "napoletano/basile-croce-note", "napoletano/digiacomo-glossario", "napoletano/galiani-vocabolario",
-    "napoletano/imbriani-avellinesi", "napoletano/puoti-domestico", "piemontese/panlex",
-    "piemontese/wiktionary-glosse", "sardo/panlex", "sardo/wiktionary-glosse", "siciliano/biundi",
-    "siciliano/panlex", "siciliano/scn-wiktionary", "siciliano/wiktionary-glosse", "veneto/goldoni-note",
-    "veneto/panlex", "veneto/wiktionary-glosse"
+    "ligure/panlex", "ligure/wiktionary-glosse", "lombardo/gambini-pavese", "lombardo/manfredi-pavese",
+    "lombardo/panlex", "lombardo/rosa-vocaboli", "lombardo/samarani-cremasco", "lombardo/wiktionary-glosse",
+    "lucano/danzi-potentino", "napoletano/basile-croce-note", "napoletano/digiacomo-glossario",
+    "napoletano/galiani-vocabolario", "napoletano/imbriani-avellinesi", "napoletano/puoti-domestico",
+    "piemontese/ferraro-monferrino", "piemontese/panlex", "piemontese/pasquali-dizionario",
+    "piemontese/wiktionary-glosse", "sardo/farina-bocabolariu", "sardo/panlex", "sardo/wiktionary-glosse",
+    "siciliano/biundi", "siciliano/panlex", "siciliano/scn-wiktionary", "siciliano/wiktionary-glosse",
+    "veneto/goldoni-note", "veneto/panlex", "veneto/wiktionary-glosse"
 }
 NOISY = {"malara", "frisoni", "melchiori", "mattioli", "patriarchi", "ricci-trentino", "azzolini", "cesarini-sforza",
          "nazari-bellunese", "nazari-veneziano", "nazari-vicentino", "vecwikisource-glosse", "pirona",
