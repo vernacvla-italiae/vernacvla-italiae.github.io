@@ -242,7 +242,7 @@ def auto_words(d, procs=None):
     """The automatic words: key -> {"key", "it", "slug", "forms": {code: [{"form", "src", "where"?, "fam"}]},
     "fams": [{"n", "rep"}], "nvar"}, without the headwords of the hand-made words; and what was left out."""
     words, dropped = autowords.load()
-    hand = {autowords.norm(w["it"]) for w in d.words} | {w["id"] for w in d.words}
+    hand = {autowords.norm(x) for w in d.words for x in [w["it"]] + w.get("same", [])} | {w["id"] for w in d.words}
     for k in list(words):
         if autowords.norm(k) in hand:
             del words[k]
@@ -328,7 +328,7 @@ def shards(d, words):
     for w in d.words:
         url = w["id"]
         n_var = sum(1 for c in VARIETIES if d.forms(w, c))
-        for x in [w["it"]] + w.get("also", []):
+        for x in [w["it"]] + w.get("same", []) + w.get("also", []):
             if pre(x):
                 out[pre(x)]["w"].append([x, url, n_var, None, w["it"] if x != w["it"] else None])
         fam = {f["id"]: f.get("etymon") or "" for f in w["families"]}

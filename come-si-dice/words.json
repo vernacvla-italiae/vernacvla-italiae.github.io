@@ -3113,6 +3113,13 @@
       "url": "https://it.wikisource.org/wiki/Sonetti_romaneschi_(1998)/Le_confidenze_de_le_regazze_II"
      },
      {
+      "form": "cazzo",
+      "family": "cazzo",
+      "src": "treccani",
+      "where": "Toscana",
+      "url": "https://www.treccani.it/vocabolario/cazzo/"
+     },
+     {
       "form": "bischero",
       "family": "bischero",
       "src": "treccani",
@@ -4103,7 +4110,6 @@
    "also": [
     "vulva",
     "vagina",
-    "fica",
     "conno",
     "sticchio",
     "pacchio",
@@ -4112,6 +4118,9 @@
     "fregna",
     "pussy",
     "cunt"
+   ],
+   "same": [
+    "fica"
    ]
   }
  ]
