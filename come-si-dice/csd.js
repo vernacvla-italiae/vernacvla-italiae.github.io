@@ -124,8 +124,10 @@
   }
 
   // the map: every shape takes the colour of the family of its first form, striped when it has two
+  var FORMS = {};
   function paint(fig, svg, forms, x, it) {
-    fig.innerHTML = svg;
+    FORMS = forms;
+    fig.innerHTML = svg + '<p class="hint">' + bi('tocca una regione per vederne le forme', 'tap a region to see its forms') + '</p>';
     var s = fig.querySelector('svg'), defs = s.querySelector('defs'), places = {};
     s.setAttribute('aria-label', (en() ? 'Map: ' : 'Carta: ') + it);
     Object.keys(forms).forEach(function (c) {
@@ -170,7 +172,8 @@
       g.appendChild(tx); s.appendChild(g);
     });
     s.querySelectorAll('[data-v]').forEach(function (e) { e.addEventListener('click', function () { mark(e.dataset.v); }); });
-    // on a phone the labels are hidden and the map is cut to Italy, so that it is not drawn small
+    // on a phone the labels are hidden and the map is cut to Italy, so that it is not drawn small: a tap on a region
+    // shows its forms above it
     var narrow = matchMedia('(max-width: 40rem)');
     var fit = function () { s.setAttribute('viewBox', narrow.matches ? '-3 -3 306 360' : s.dataset.view); };
     s.dataset.view = s.getAttribute('viewBox'); fit();
@@ -182,8 +185,17 @@
     out.querySelectorAll('.map [data-v="' + v + '"], .forms tr[data-v="' + v + '"]').forEach(function (e) { e.classList.add('sel'); });
     out.querySelectorAll('.map .lab.on').forEach(function (e) { e.classList.remove('on'); });
     out.querySelectorAll('.map .lab[data-v="' + v + '"]').forEach(function (e) { e.classList.add('on'); });
-    var row = out.querySelector('.forms tr[data-v="' + v + '"]');
-    if (row && matchMedia('(max-width: 40rem)').matches) row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    var fig = out.querySelector('.wmap'), tip = fig && fig.querySelector('.tip'), reg = fig && fig.querySelector('.map [data-v="' + v + '"]');
+    if (!fig || !reg || !matchMedia('(max-width: 40rem)').matches) return;
+    if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; fig.appendChild(tip); }
+    var f = FORMS[v] || [], name = VAR[v] ? bi(esc(VAR[v][0]), esc(VAR[v][1])) : v;
+    tip.innerHTML = '<b>' + name + '</b> ' + (f.length ? f.map(function (x) { return '<i>' + esc(x[0]) + '</i>'; }).join(' · ')
+      : '<span class="no">' + bi('nessuna forma nelle fonti', 'no form in the sources') + '</span>');
+    var a = fig.getBoundingClientRect(), r = reg.getBoundingClientRect();
+    tip.style.left = '0px'; tip.style.top = '0px'; tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight, cx = r.left - a.left + r.width / 2;
+    tip.style.left = Math.max(0, Math.min(a.width - w, cx - w / 2)) + 'px';
+    tip.style.top = Math.max(0, r.top - a.top - h - 6) + 'px';
   }
 
   function show(slug) {
