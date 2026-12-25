@@ -3,15 +3,17 @@ dictionaries (dict/<code>.rev.json), with its forms in each variety, their sourc
 grouped into families by the shape of their consonants. Used by scripts/words.py.
 
 Only the Italian side of the dictionaries is read (the English, German and French keys are left
-out). A headword must be one word of Italian letters; one that only PanLex gives must be in the
-list of Italian words of autowords-lexicon.json, and the keys of the dictionaries, which have lost
-their accents, are split again where the accent makes another word (però, pero). A form loses the
-notes in brackets, the exclamation marks and the article in front of it; two forms joined by a
-comma become two; a form is left out when it has digits, another script or other traces of OCR, when
-it ends in a preposition, when it is an error of a dictionary listed in BAD, or when it is an
-Italian word unlike the headword that a single source prone to OCR errors gives and no other
-variety confirms (common_words(), off for now). A family made here is a grouping by similar forms, not an
-etymology: it has no etymon and says so.
+out). A headword must be one word of Italian letters; one that only PanLex gives must be in the list
+of Italian words of autowords-lexicon.json, and the keys of the dictionaries, which have lost their
+accents, are split again where the accent makes another word (però, pero). A form loses the notes in
+brackets, the exclamation marks and the article in front of it; two forms joined by a comma become
+two; a form is left out when it has digits, another script or other traces of OCR, when it ends in a
+preposition, when it is an error of a dictionary listed in BAD, or when it is an Italian word unlike
+the headword that a single source prone to OCR errors gives and no other variety confirms
+(common_words(), off for now). The forms that a source gives and its dictionary leaves out (a form
+spelled as its gloss, a form of two letters, a gloss in English only) come from the list add of
+autowords-lexicon.json, each with where the source gives it. A family made here is a grouping by
+similar forms, not an etymology: it has no etymon and says so.
 """
 import json
 import re
@@ -46,6 +48,9 @@ NOT_ITALIAN = set(LEX["not_italian"])
 RENAME = LEX["rename"]                                       # nobilita -> nobilta
 # entries whose gloss has no accent but whose form means the accented homograph: (key, variety, form) -> headword
 ROUTE = {tuple(k.split("|")): v for k, v in LEX["route"].items()}
+# forms that a source of dict/sources.json gives for a headword and that its dictionary leaves out (a form
+# spelled as its Italian gloss, a form of two letters, a gloss in English only): [headword, variety, form, source, where]
+ADD = LEX["add"]
 
 # errors of the dictionaries found by reading the pages: (headword, variety, form)
 BAD = {("arme", "scn", "giacca"), ("andare", "lmo", "dio"), ("uno", "lmo", "giu"), ("pane", "vec", "urto"),
@@ -57,16 +62,37 @@ BAD = {("arme", "scn", "giacca"), ("andare", "lmo", "dio"), ("uno", "lmo", "giu"
        ("cencioso", "vec", "ososo"), ("sargo", "vec", "saraca"), ("susurro", "vec", "cagnara"), ("borsellino", "lmo", "rorsei"),
        ("sninfa", "lmo", "tintimilia"), ("dispersione", "srd", "distributzione"), ("fischiare", "nap", "esca"),
        ("buongiorno", "mol", "bonniii"), ("attristare", "cal", "funestare"), ("avviso", "lld", "creer"),
-       ("domani", "cit", "marianna"), ("domani", "cit", "nanna"),
-       # Ceraso misread: the headword Casa read as Caso (cacio), out of the alphabetical order
-       ("casa", "nap", "caso"),
        # a form that is another word, given for a sense of the headword it does not have: Peri's
        # pòrta for "casa" (i stà in délla stéssa pòrta), PanLex's famigghia for "household", scurmu
        # (the mackerel) for "home", Martoglio's gloss "uscire o anche" cut after anche, a Piedmontese
        # adverb for "a casa", and the explanation of Calamaio in "Calamaro, pesce"
        ("casa", "lmo", "porta"), ("casa", "scn", "famigghia"), ("casa", "scn", "scurmu"),
        ("abitazione", "scn", "scurmu"), ("duomo", "scn", "scurmu"), ("anche", "scn", "nesciri"),
-       ("casa", "pms", "antecca"), ("calamaio", "nap", "pesce")}
+       ("casa", "pms", "antecca"), ("calamaio", "nap", "pesce"),
+       # another sense of the Italian gloss, given by the source itself: Apertium's apartamënt is the flat
+       # (appartamento) and daciasa the homeland (patria, madrepatria, Heimat in the parallel texts of the
+       # same data); PanLex's Lombard metaa is metà ("la dolce metà" for moglie), as PanLex gives it too
+       ("casa", "lld", "apartament"), ("casa", "lld", "daciasa"), ("moglie", "lmo", "metaa"), ("moglie", "lmo", "meta"),
+       # a line shifted in the source: PanLex's Lombard öcc is the eye (oeucc for occhio in the same
+       # glossary; otto is vòtt), its Sicilian abbitu the fir (fir tree; Abies on scn.wiktionary, pino is
+       # pignu) and vinti twenty, Goldoni's qua for padre (pare in Boerio), Belli's mazzato for mondo
+       # (ammazzato in his own glosses), Ponza's fricassà (fricassea) in the Corso for fegato, and Biundi's
+       # carnìgnu "a. colore carnicino" read as colore; the Dissionari Italian-Piemontèis gives socotrin
+       # under Aloe ("anche: socotrin"), not under Anche
+       ("otto", "lmo", "occ"), ("pino", "scn", "abbitu"), ("verde", "scn", "vinti"), ("padre", "vec", "qua"),
+       ("mondo", "cit", "mazzato"), ("fegato", "pms", "fricassa"), ("colore", "scn", "carnignu"),
+       ("anche", "pms", "socotrin"),
+       # OCR and other broken forms: Schmeller's abbreviation adj., Paganini's Dormî read Dormf, Biundi's
+       # Signu split, two forms of PanLex joined (lettera lettia), PanLex's bustap, Gambini's s jegn,
+       # Scerbo's meri re and sigillile, Casilli's Pai ice, Monti's tornà read tomà (he has tornà too)
+       ("duro", "cim", "adj"), ("dormire", "lij", "dormf"), ("segno", "scn", "si gnu"), ("lettera", "lij", "lettera lettia"),
+       ("lettera", "lmo", "bustap"), ("segno", "lmo", "s jegn"), ("convenire", "cal", "meri re"), ("segno", "cal", "sigillile"),
+       ("pulce", "nap", "pai ice"), ("tornare", "lmo", "toma"),
+       # another sense or another part of speech in PanLex itself: Sicilian minna is the breast (mammella,
+       # tetta, seno; Minna, mammella in Biundi), ovili the sheepfold, Lombard mesürassiú and mesürazziun
+       # the measure (misurazione)
+       ("mamma", "scn", "minna"), ("pecora", "scn", "ovili"), ("misurare", "lmo", "mesurassiu"),
+       ("misurare", "lmo", "mesurazziun")}
 # the glosses of Belli's Lo sscilinguato (Sonetti romaneschi I, p. 177), the speech of a lisper and
 # not Romanesco: cafa for casa, potta for porta, vacca for vasca
 BAD |= {(k, "cit", f) for k, f in [
@@ -281,6 +307,9 @@ def load():
                     if src not in PANLEX:
                         attested.add(k)
                         only_biundi[k] = only_biundi.get(k, True) and src == 74
+    for k, code, f, src, _ in ADD:
+        raw[k][code].setdefault(f, set()).add(src)
+        attested.add(k)
     keys = set(raw)
     for k in list(raw):
         if k in NOT_ITALIAN:

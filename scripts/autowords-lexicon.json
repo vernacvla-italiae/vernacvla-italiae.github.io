@@ -1,5 +1,5 @@
 {
-"_note": "Read by scripts/autowords.py; checked once by hand and with wordfreq (25/12/2026). panlex_it: headwords that only PanLex attests and that are Italian words. homographs: Italian words with an accent on the last vowel that are another word than the same letters without it (però, pero): their glosses get a headword of their own. not_homographs: the same pairs where the accented spelling is only a way of writing the plain word, or a misprint (perché, quì). words.py --check lists the pairs of the dictionaries that are in neither list. not_italian: headwords that are not Italian (English, French, Latin, truncations) although a source gives them. rename: keys of the dictionaries that are a misprint of another headword. route: entries (key|variety|form) whose gloss lost the accent of the homograph they mean.",
+"_note": "Read by scripts/autowords.py; checked once by hand and with wordfreq (25/12/2026). panlex_it: headwords that only PanLex attests and that are Italian words. homographs: Italian words with an accent on the last vowel that are another word than the same letters without it (però, pero): their glosses get a headword of their own. not_homographs: the same pairs where the accented spelling is only a way of writing the plain word, or a misprint (perché, quì). words.py --check lists the pairs of the dictionaries that are in neither list. not_italian: headwords that are not Italian (English, French, Latin, truncations) although a source gives them. rename: keys of the dictionaries that are a misprint of another headword. route: entries (key|variety|form) whose gloss lost the accent of the homograph they mean. add: forms that a source of dict/sources.json gives for a headword and that its dictionary leaves out (a form spelled as its gloss or of two letters, which the converters drop, or one glossed in English only), each [headword, variety, form, source, where the source gives it], checked on the source and online.",
 "homographs": [
 "adattò",
 "afferrò",
@@ -5086,5 +5086,15 @@
 "papa|nap|babba": "papà",
 "si|lmo|ve": "sì",
 "meta|scn|destinazioni": "meta"
-}
+},
+"add": [
+["casa", "nap", "casa", 47, "Ceraso p. 57: Casa - Casa (the OCR reads Caso)"],
+["casa", "scn", "casa", 76, "PanLex scn: casa = house, home, household; en.wiktionary casa (Sicilian): house"],
+["casa", "pms", "ca", 62, "Dissionari Italian-Piemontèis, C: Casa (sf): ca, meison; en.wiktionary ca (Piedmontese): house"],
+["casa", "cos", "casa", 13, "co.wiktionary casa: house, maison; en.wiktionary casa (Corsican): house, home"],
+["casa", "lij", "câza", 32, "PanLex lij: câza = house, home; en.wiktionary câza (Ligurian): house"],
+["casa", "eml", "chèśa", 16, "Wiktionary chèśa (Emilian): house"],
+["casa", "apu", "cáse", 68, "Wiktionary cáse (Tarantino): house"],
+["casa", "cim", "haus", 6, "Wiktionary haus (Cimbrian): house, flat, home"]
+]
 }
