@@ -183,6 +183,7 @@
   function mark(v) {
     out.querySelectorAll('.sel').forEach(function (e) { e.classList.remove('sel'); });
     out.querySelectorAll('.map [data-v="' + v + '"], .forms tr[data-v="' + v + '"]').forEach(function (e) { e.classList.add('sel'); });
+    if (window.liftRegion) window.liftRegion(out.querySelector('.map path[data-v="' + v + '"]'));
     out.querySelectorAll('.map .lab.on').forEach(function (e) { e.classList.remove('on'); });
     out.querySelectorAll('.map .lab[data-v="' + v + '"]').forEach(function (e) { e.classList.add('on'); });
     var fig = out.querySelector('.wmap'), tip = fig && fig.querySelector('.tip'), reg = fig && fig.querySelector('.map [data-v="' + v + '"]');
