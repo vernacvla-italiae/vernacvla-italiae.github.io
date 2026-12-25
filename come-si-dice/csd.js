@@ -315,6 +315,11 @@
       g.addEventListener('click', function () { mark(it.v); });
     });
   }
+  // a tap outside the map closes the tooltip of the phone; a tap inside it leaves it open, to select its words
+  document.addEventListener('click', function (e) {
+    var t = out && out.querySelector('.wmap .tip');
+    if (t && !t.hidden && !e.target.closest('.wmap')) t.hidden = true;
+  });
   // a click on a variety of the map marks its row in the forms
   function mark(v) {
     out.querySelectorAll('.sel').forEach(function (e) { e.classList.remove('sel'); });

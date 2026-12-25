@@ -199,7 +199,7 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
   #words .map .lab { display: none; }
   #words .wmap { position: relative; }
   #words .wmap .hint { display: block; }
-  #words .wmap .tip { position: absolute; z-index: 2; max-width: 100%; padding: var(--f5) var(--f8); background: var(--ground); border: 1px solid var(--rule); border-radius: var(--f5); box-shadow: 0 var(--f5) var(--f13) rgba(0,0,0,.25); font-size: var(--s-05); line-height: 1.4; pointer-events: none; }
+  #words .wmap .tip { position: absolute; z-index: 2; max-width: 100%; padding: var(--f5) var(--f8); background: var(--ground); border: 1px solid var(--rule); border-radius: var(--f5); box-shadow: 0 var(--f5) var(--f13) rgba(0,0,0,.25); font-size: var(--s-05); line-height: 1.4; pointer-events: auto; }
   #words .wmap .tip b { font-family: var(--mono); font-size: var(--s-075); font-weight: 400; color: var(--ink-faint); margin-right: var(--f5); }
   #words .wmap .tip .no { color: var(--ink-faint); }
   #words .forms, #words .forms tbody, #words .forms tr { display: block; }
@@ -1242,10 +1242,10 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     var d = V[v]; if (!d) return;
     document.querySelectorAll('#varieties [data-v]').forEach(function (e) { e.classList.toggle('sel', e.dataset.v === v); });
     window.liftRegion && window.liftRegion(document.querySelector('#varieties .map [data-v="' + v + '"]'));
-    var native = document.querySelector('tr[data-v="' + v + '"] td').innerHTML;
+    var native = document.querySelector('#varieties tr[data-v="' + v + '"] td').innerHTML;
     var h = '<h3>' + native + '</h3><div class="sub">' + d.name + ' &middot; ' + d.area + ' &middot; ' + d.code + '</div>' + (d.note ? '<p class="note">' + d.note + '</p>' : '') + '<dl>';
-    h += '<dt>' + L('pairs', 'coppie') + '</dt><dd class="num">' + document.querySelector('tr[data-v="' + v + '"] td:nth-child(2)').textContent + '</dd>';
-    h += '<dt>' + L('maintainer', 'manutentore') + '</dt><dd>' + document.querySelector('tr[data-v="' + v + '"] td.who').innerHTML + '</dd>';
+    h += '<dt>' + L('pairs', 'coppie') + '</dt><dd class="num">' + document.querySelector('#varieties tr[data-v="' + v + '"] td:nth-child(2)').textContent + '</dd>';
+    h += '<dt>' + L('maintainer', 'manutentore') + '</dt><dd>' + document.querySelector('#varieties tr[data-v="' + v + '"] td.who').innerHTML + '</dd>';
     var src = SRC[v] || [];
     h += '<dt>' + L('main sources', 'fonti principali') + '</dt><dd><ul>' + src.map(function (s) {
       var lic = s[2] === 'research use only, not redistributed' ? L('research use only', 'solo per la ricerca') : s[2] === 'public domain' ? L('public domain', 'pubblico dominio') : s[2];
