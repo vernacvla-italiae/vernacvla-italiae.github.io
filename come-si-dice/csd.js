@@ -35,7 +35,9 @@
     }).join(', ');
   }
 
+  var now = null;   // the word on screen, for the buttons copy and correct of the section
   function draw(slug, w) {
+    now = w;
     var it = w[0], nv = w[1], fams = w[2], forms = w[3], x = w[4] || { src: {} }, hand = !!w[4], h = '', key = '', rows = '', gaps = [];
     var ten = x.en || it;
     var cnt = function (n) { return bi(n + ' varietà', n + (n === 1 ? ' variety' : ' varieties')); };
@@ -232,5 +234,20 @@
   });
   // the titles of the sources and the label of the map are written in the language of the page: drawn again when it changes
   new MutationObserver(function () { if (last && shown === last[0]) draw(last[0], last[1]); }).observe(root, { attributes: true, attributeFilter: ['data-base'] });
-  window.CSD = { show: show };
+  // the word on screen as plain text: the Italian word, then the forms of each variety that has them
+  function text(en) {
+    if (!now) return '';
+    var t = now[0] + (now[4] && now[4].en ? ' (' + now[4].en + ')' : '') + '\n';
+    Object.keys(VAR).forEach(function (c) {
+      var f = now[3][c]; if (!f || !f.length) return;
+      t += VAR[c][en ? 1 : 0] + ': ' + f.map(function (x) { return x[0] + (x[2] ? ' (' + x[2] + ')' : ''); }).join(', ') + '\n';
+    });
+    return t;
+  }
+  function fix(en) {
+    if (!now) return '';
+    return 'mailto:' + MAIL + '?subject=' + encodeURIComponent((en ? 'How to say it: ' : 'Come si dice: ') + now[0]) + '&body=' +
+      encodeURIComponent(en ? 'Variety:\nWrong form:\nRight form:\nSource, if there is one:\n' : 'Varietà:\nForma sbagliata:\nForma giusta:\nFonte, se c’è:\n');
+  }
+  window.CSD = { show: show, text: text, fix: fix };
 })();
