@@ -190,6 +190,21 @@
    "title": "Treccani, Vocabolario on line",
    "url": "https://www.treccani.it/vocabolario/",
    "license": "all rights reserved (research use only)"
+  },
+  "pirona": {
+   "title": "Pirona, Vocabolario friulano (1871)",
+   "url": "https://archive.org/details/vocabolariofriu00pirogoog",
+   "license": "public domain"
+  },
+  "wp-fica": {
+   "title": "Wikipedia, Fica (Etimologia e Lessico)",
+   "url": "https://it.wikipedia.org/wiki/Fica",
+   "license": "CC BY-SA 4.0"
+  },
+  "wk-en": {
+   "title": "Wiktionary (en), voci e tabelle di traduzione",
+   "url": "https://en.wiktionary.org/",
+   "license": "CC BY-SA 4.0"
   }
  },
  "words": [
@@ -3312,6 +3327,791 @@
     "membro virile",
     "penis",
     "dick"
+   ]
+  },
+  {
+   "id": "figa",
+   "it": "figa",
+   "en": "vulva (vulgar)",
+   "intro": {
+    "it": "Il nome volgare della vulva cambia quasi da una varietà all’altra: <i>fica</i>, dal latino <i>fica</i>, «fico», in Toscana e, nella forma <i>figa</i>, al Nord; <i>sticchiu</i> in Sicilia e nel Salento, <i>pacchiu</i> in Sicilia, <i>pucchiacca</i> e <i>fessa</i> a Napoli, <i>fregna</i> a Roma, in Molise e nel Salento, <i>mona</i> nel Veneto, <i>pota</i> a Como e a Bergamo, <i>móssa</i> in Liguria, <i>ciòrgna</i> in Piemonte. Il latino <i>cunnus</i> vive in <i>cunnu</i>, <i>ciunna</i> e nell’occitano <i>con</i>. Come <i>cazzo</i>, molte di queste parole vogliono dire anche «sciocco», e <i>figo</i> è passato all’italiano come «bello».",
+    "en": "The vulgar name of the vulva changes almost from one variety to the next: <i>fica</i>, from Latin <i>fica</i>, “fig”, in Tuscany and, as <i>figa</i>, in the North; <i>sticchiu</i> in Sicily and Salento, <i>pacchiu</i> in Sicily, <i>pucchiacca</i> and <i>fessa</i> in Naples, <i>fregna</i> in Rome, Molise and Salento, <i>mona</i> in Veneto, <i>pota</i> in Como and Bergamo, <i>móssa</i> in Liguria, <i>ciòrgna</i> in Piedmont. Latin <i>cunnus</i> lives on in <i>cunnu</i>, <i>ciunna</i> and Occitan <i>con</i>. As with <i>cazzo</i>, many of these words also mean “fool”, and <i>figo</i> has passed into Italian as “cool”."
+   },
+   "families": [
+    {
+     "id": "fica",
+     "label": {
+      "it": "fica, figa",
+      "en": "fica, figa"
+     },
+     "etymon": "lat. tardo fīca",
+     "note": {
+      "it": "Dal latino tardo <i>fīca</i>, «fico», per Treccani; il senso osceno c’era già nel greco <i>sŷkon</i>, «fico». <i>Figa</i> è la forma del Nord, oggi frequente in tutta Italia; il maschile <i>figo</i>, «bello», e <i>sfiga</i>, «sfortuna», ne derivano.",
+      "en": "From Late Latin <i>fīca</i>, “fig”, according to Treccani; the obscene sense was already in Greek <i>sŷkon</i>, “fig”. <i>Figa</i> is the northern form, now common all over Italy; the masculine <i>figo</i>, “cool”, and <i>sfiga</i>, “bad luck”, come from it."
+     },
+     "sources": [
+      {
+       "title": "Treccani, fica",
+       "url": "https://www.treccani.it/vocabolario/fica/"
+      },
+      {
+       "title": "Wiktionary, fica",
+       "url": "https://en.wiktionary.org/wiki/fica#Italian"
+      },
+      {
+       "title": "Wikipedia, Fica (Etimologia)",
+       "url": "https://it.wikipedia.org/wiki/Fica"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "catalano",
+       "lang_en": "Catalan",
+       "form": "figa",
+       "url": "https://en.wiktionary.org/wiki/figa#Catalan",
+       "gloss": "fico; volgare, vulva / fig; vulgar, vulva"
+      }
+     ]
+    },
+    {
+     "id": "sticchio",
+     "label": {
+      "it": "sticchiu",
+      "en": "sticchiu"
+     },
+     "etymon": "lat. volg. *osticulum",
+     "note": {
+      "it": "La parola della Sicilia e, per Rohlfs, anche del Salento: per Wiktionary viene dal latino volgare <i>*osticulum</i>, «piccolo ingresso», da <i>ostium</i>, «porta», con la caduta della prima sillaba. Al maschile, come <i>pacchiu</i>, mentre <i>minchia</i> è femminile.",
+      "en": "The word of Sicily and, according to Rohlfs, of Salento too: according to Wiktionary it comes from Vulgar Latin <i>*osticulum</i>, “small entrance”, from <i>ostium</i>, “door”, with the first syllable dropped. It is masculine, like <i>pacchiu</i>, while <i>minchia</i> is feminine."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, sticchiu",
+       "url": "https://en.wiktionary.org/wiki/sticchiu#Sicilian"
+      },
+      {
+       "title": "Rohlfs, VDS III, s.v. pudende",
+       "url": "https://publikationen.badw.de/de/000916000"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "cunnus",
+     "label": {
+      "it": "cunnu, ciunna, con",
+      "en": "cunnu, ciunna, con"
+     },
+     "etymon": "lat. cunnus",
+     "note": {
+      "it": "Dal latino <i>cunnus</i>, che in italiano è solo il letterario <i>conno</i> (Treccani): vive nel siciliano e nel sardo campidanese <i>cunnu</i>, nel calabrese di Catanzaro <i>cunnu</i> (anche «sciocco»), nell’agnonese <i>ciunna</i> e nell’occitano <i>con</i>, che come il francese vuol dire anche «stupido». Belli mette <i>cunna</i> fra le parole della «gente dotta».",
+      "en": "From Latin <i>cunnus</i>, which in Italian is only the literary <i>conno</i> (Treccani): it lives on in Sicilian and Campidanese Sardinian <i>cunnu</i>, in the Calabrian of Catanzaro <i>cunnu</i> (also “fool”), in <i>ciunna</i> of Agnone and in Occitan <i>con</i>, which like French also means “idiot”. Belli puts <i>cunna</i> among the words of “learned people”."
+     },
+     "sources": [
+      {
+       "title": "Treccani, conno",
+       "url": "https://www.treccani.it/vocabolario/conno/"
+      },
+      {
+       "title": "Wiktionary, cunnus",
+       "url": "https://en.wiktionary.org/wiki/cunnus#Latin"
+      },
+      {
+       "title": "fr.wiktionary, con (occitano)",
+       "url": "https://fr.wiktionary.org/wiki/con#oc"
+      },
+      {
+       "title": "Wikipedia, Fica (Etimologia)",
+       "url": "https://it.wikipedia.org/wiki/Fica"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "francese",
+       "lang_en": "French",
+       "form": "con",
+       "url": "https://en.wiktionary.org/wiki/con#French"
+      },
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "coño",
+       "url": "https://en.wiktionary.org/wiki/co%C3%B1o#Spanish"
+      },
+      {
+       "lang_it": "inglese",
+       "lang_en": "English",
+       "form": "cunt",
+       "url": "https://en.wiktionary.org/wiki/cunt#English",
+       "gloss": "di origine germanica, non latina / Germanic, not Latin"
+      }
+     ]
+    },
+    {
+     "id": "fissa",
+     "label": {
+      "it": "fessa, fissa",
+      "en": "fessa, fissa"
+     },
+     "etymon": "lat. fissa",
+     "note": {
+      "it": "Dal latino <i>fissa</i>, «spaccata», participio di <i>findere</i>: in italiano <i>fessa</i> è «fessura», e per Treccani è voce popolare dell’Italia meridionale per i genitali femminili. È lo stesso tema di <i>fesso</i>, «sciocco».",
+      "en": "From Latin <i>fissa</i>, “split”, participle of <i>findere</i>: in Italian <i>fessa</i> is “crack”, and according to Treccani it is a popular word of southern Italy for the female genitals. It is the same stem as <i>fesso</i>, “fool”."
+     },
+     "sources": [
+      {
+       "title": "Treccani, fessa",
+       "url": "https://www.treccani.it/vocabolario/fessa/"
+      },
+      {
+       "title": "Wiktionary, fessa",
+       "url": "https://en.wiktionary.org/wiki/fessa#Neapolitan"
+      },
+      {
+       "title": "Wiktionary, fissa",
+       "url": "https://en.wiktionary.org/wiki/fissa#Sicilian"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "pucchiacca",
+     "label": {
+      "it": "pucchiacca",
+      "en": "pucchiacca"
+     },
+     "etymon": "lat. portulaca",
+     "note": {
+      "it": "Il napoletano <i>pucchiacca</i> o <i>purchiacca</i> è lo stesso nome della portulaca, dal latino <i>portulaca</i>: Wiktionary lo spiega con l’uso della pianta per lenire i dolori del parto, e respinge l’etimo greco «buco di fuoco» che si legge spesso. A Pignola (Potenza) <i>préchiàcculé</i> vuol dire tutte e due le cose (Rizza).",
+      "en": "Neapolitan <i>pucchiacca</i> or <i>purchiacca</i> is the same word as purslane, from Latin <i>portulaca</i>: Wiktionary explains it by the use of the plant to ease the pain of childbirth, and rejects the Greek etymology “hole of fire” that one often reads. In Pignola (Potenza) <i>préchiàcculé</i> means both things (Rizza)."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, purchiacca",
+       "url": "https://en.wiktionary.org/wiki/purchiacca#Neapolitan"
+      },
+      {
+       "title": "it.wiktionary, pucchiacca",
+       "url": "https://it.wiktionary.org/wiki/pucchiacca"
+      },
+      {
+       "title": "Rizza, Vocabolario del dialetto di Pignola (2007), s.v. préchiàcculé",
+       "url": "https://archive.org/details/s.rizza-voc.dial.pign"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "fregna",
+     "label": {
+      "it": "fregna",
+      "en": "fregna"
+     },
+     "etymon": "etimo incerto",
+     "note": {
+      "it": "Voce romanesca per Treccani, di etimo incerto; vuol dire anche «sciocchezza», e ne vengono <i>fregnaccia</i> e <i>fregnone</i>. Cremonese la registra ad Agnone, in Molise, e Rohlfs nel Salento.",
+      "en": "A Roman word according to Treccani, of uncertain origin; it also means “nonsense”, and <i>fregnaccia</i> and <i>fregnone</i> come from it. Cremonese records it in Agnone, in Molise, and Rohlfs in Salento."
+     },
+     "sources": [
+      {
+       "title": "Treccani, fregna",
+       "url": "https://www.treccani.it/vocabolario/fregna/"
+      },
+      {
+       "title": "Wiktionary, fregna",
+       "url": "https://en.wiktionary.org/wiki/fregna#Italian"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "potta",
+     "label": {
+      "it": "potta, pota",
+      "en": "potta, pota"
+     },
+     "etymon": "etimo incerto",
+     "note": {
+      "it": "Di etimo incerto. Boerio dà il veneziano <i>pota</i> come «potta, la parte pudenda della femmina», Monti il comasco <i>pota</i>; a Bergamo, Brescia e Crema <i>pòta</i> è soprattutto un’esclamazione («beh!», «pazienza!»). In toscano <i>potta</i> è anche una persona vanitosa e spaccona.",
+      "en": "Of uncertain origin. Boerio gives Venetian <i>pota</i> as “potta, the private part of the female”, Monti the Como <i>pota</i>; in Bergamo, Brescia and Crema <i>pòta</i> is above all an interjection (“well!”, “oh well!”). In Tuscan <i>potta</i> is also a vain, boastful person."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, potta",
+       "url": "https://en.wiktionary.org/wiki/potta#Italian"
+      },
+      {
+       "title": "it.wiktionary, pota (lombardo)",
+       "url": "https://it.wiktionary.org/wiki/pota"
+      },
+      {
+       "title": "Boerio, Dizionario del dialetto veneziano (1867), s.v. pota",
+       "url": "https://archive.org/details/dizionariodeldi00boergoog"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "altri",
+     "label": {
+      "it": "altri nomi",
+      "en": "other names"
+     },
+     "etymon": "",
+     "note": {
+      "it": "Nomi di una sola varietà, spesso metafore o eufemismi (la natura, la patata, il cicciolo, la tacca) o insulti: il veneto <i>mona</i>, per Wiktionary di etimo incerto, vuol dire anche «sciocco», come il ligure <i>goèrsa</i> anche «guercia» e il siciliano <i>pacchiu</i>, dal latino <i>patulus</i>, «aperto», anche «bella donna».",
+      "en": "Names of a single variety, often metaphors or euphemisms (nature, the potato, the crackling, the notch) or insults: Venetian <i>mona</i>, of uncertain origin for Wiktionary, also means “fool”, as Ligurian <i>goèrsa</i> also means “cross-eyed woman” and Sicilian <i>pacchiu</i>, from Latin <i>patulus</i>, “open”, also “attractive woman”."
+     },
+     "sources": [],
+     "cognates": []
+    }
+   ],
+   "forms": {
+    "scn": [
+     {
+      "form": "sticchiu",
+      "family": "sticchio",
+      "src": [
+       76,
+       80
+      ],
+      "url": "https://en.wiktionary.org/wiki/sticchiu#Sicilian"
+     },
+     {
+      "form": "pacchiu",
+      "family": "altri",
+      "src": [
+       76,
+       79,
+       80
+      ],
+      "url": "https://en.wiktionary.org/wiki/pacchiu#Sicilian"
+     },
+     {
+      "form": "cunnu",
+      "family": "cunnus",
+      "src": [
+       74,
+       76,
+       79
+      ]
+     },
+     {
+      "form": "fissa",
+      "family": "fissa",
+      "src": 80,
+      "url": "https://en.wiktionary.org/wiki/fissa#Sicilian"
+     },
+     {
+      "form": "nnacchiu",
+      "family": "altri",
+      "src": [
+       74,
+       79
+      ]
+     },
+     {
+      "form": "babbu",
+      "family": "altri",
+      "src": 80,
+      "url": "https://en.wiktionary.org/wiki/babbu#Sicilian",
+      "note": {
+       "it": "anche «sciocco»",
+       "en": "also “fool”"
+      }
+     },
+     {
+      "form": "baccalaru",
+      "family": "altri",
+      "src": 80,
+      "url": "https://en.wiktionary.org/wiki/baccalaru#Sicilian"
+     },
+     {
+      "form": "panaru",
+      "family": "altri",
+      "src": 80,
+      "url": "https://en.wiktionary.org/wiki/panaru#Sicilian",
+      "note": {
+       "it": "anche «paniere»",
+       "en": "also “basket”"
+      }
+     }
+    ],
+    "cal": [
+     {
+      "form": "cunnu",
+      "family": "cunnus",
+      "src": "wp-fica",
+      "where": "Catanzaro",
+      "url": "https://it.wikipedia.org/wiki/Fica",
+      "note": {
+       "it": "anche «sciocco»",
+       "en": "also “fool”"
+      }
+     },
+     {
+      "form": "cùrciu",
+      "family": "altri",
+      "src": "rohlfs-cal-2"
+     },
+     {
+      "form": "nàcchiu",
+      "family": "altri",
+      "src": "rohlfs-cal-2"
+     },
+     {
+      "form": "nicchiu",
+      "family": "altri",
+      "src": "rohlfs-cal-2"
+     },
+     {
+      "form": "patana",
+      "family": "altri",
+      "src": "rohlfs-cal-2",
+      "note": {
+       "it": "anche «patata»",
+       "en": "also “potato”"
+      }
+     }
+    ],
+    "sal": [
+     {
+      "form": "sticchiu",
+      "family": "sticchio",
+      "src": "rohlfs-vds-3"
+     },
+     {
+      "form": "fèssa",
+      "family": "fissa",
+      "src": "rohlfs-vds-3"
+     },
+     {
+      "form": "frégna",
+      "family": "fregna",
+      "src": "rohlfs-vds-3"
+     },
+     {
+      "form": "cùrciu",
+      "family": "altri",
+      "src": "rohlfs-vds-3"
+     },
+     {
+      "form": "picu",
+      "family": "altri",
+      "src": "rohlfs-vds-3"
+     },
+     {
+      "form": "piccioni",
+      "family": "altri",
+      "src": "rohlfs-vds-3",
+      "note": {
+       "it": "«piccione»",
+       "en": "“pigeon”"
+      }
+     }
+    ],
+    "grk": [
+     {
+      "form": "munno",
+      "family": "altri",
+      "src": "rohlfs-cal-2",
+      "note": {
+       "it": "greco di Calabria; cfr. il greco <i>mouní</i>",
+       "en": "Greek of Calabria; compare Greek <i>mouní</i>"
+      }
+     }
+    ],
+    "nap": [
+     {
+      "form": "pucchiacca",
+      "family": "pucchiacca",
+      "src": [
+       12,
+       "wk-en"
+      ],
+      "url": "https://it.wiktionary.org/wiki/pucchiacca"
+     },
+     {
+      "form": "purchiacca",
+      "family": "pucchiacca",
+      "src": 60,
+      "url": "https://en.wiktionary.org/wiki/purchiacca#Neapolitan"
+     },
+     {
+      "form": "fessa",
+      "family": "fissa",
+      "src": [
+       12,
+       60
+      ],
+      "url": "https://en.wiktionary.org/wiki/fessa#Neapolitan"
+     },
+     {
+      "form": "’ntacca",
+      "family": "altri",
+      "src": [
+       "andreoli",
+       "wk-en"
+      ],
+      "note": {
+       "it": "«tacca», scherzoso per Andreoli",
+       "en": "“notch”, jocular for Andreoli"
+      }
+     },
+     {
+      "form": "sciuscià",
+      "family": "altri",
+      "src": "andreoli",
+      "note": {
+       "it": "«la parte vergognosa della donna» per Andreoli",
+       "en": "“the shameful part of the woman” for Andreoli"
+      }
+     }
+    ],
+    "luc": [
+     {
+      "form": "préchiàcculé",
+      "family": "pucchiacca",
+      "src": "rizza",
+      "where": "Pignola",
+      "note": {
+       "it": "anche «portulaca»",
+       "en": "also “purslane”"
+      }
+     },
+     {
+      "form": "fessé",
+      "family": "fissa",
+      "src": "rizza",
+      "where": "Pignola"
+     },
+     {
+      "form": "péciacché",
+      "family": "altri",
+      "src": "rizza",
+      "where": "Pignola"
+     }
+    ],
+    "mol": [
+     {
+      "form": "ciunna",
+      "family": "cunnus",
+      "src": 44,
+      "where": "Agnone",
+      "url": "https://archive.org/details/vocabolariodeldi00crem"
+     },
+     {
+      "form": "fregna",
+      "family": "fregna",
+      "src": 44,
+      "where": "Agnone",
+      "url": "https://archive.org/details/vocabolariodeldi00crem"
+     }
+    ],
+    "abr": [
+     {
+      "form": "nature",
+      "family": "altri",
+      "src": "finamore",
+      "url": "https://archive.org/details/vocabolariodell03finagoog",
+      "note": {
+       "it": "«le parti pudende»: per Finamore il volgo non le dà altro senso",
+       "en": "“the private parts”: for Finamore the common people give it no other sense"
+      }
+     },
+     {
+      "form": "patane",
+      "family": "altri",
+      "src": "finamore",
+      "url": "https://archive.org/details/vocabolariodell03finagoog",
+      "note": {
+       "it": "anche «patata»",
+       "en": "also “potato”"
+      }
+     }
+    ],
+    "cit": [
+     {
+      "form": "fregna",
+      "family": "fregna",
+      "src": [
+       "treccani",
+       9
+      ],
+      "where": "Lazio",
+      "url": "https://www.treccani.it/vocabolario/fregna/"
+     },
+     {
+      "form": "fica",
+      "family": "fica",
+      "src": "treccani",
+      "where": "Toscana",
+      "url": "https://www.treccani.it/vocabolario/fica/"
+     },
+     {
+      "form": "sorca",
+      "family": "altri",
+      "src": [
+       9,
+       "treccani"
+      ],
+      "where": "Lazio",
+      "url": "https://www.treccani.it/vocabolario/sorca/"
+     },
+     {
+      "form": "fessa",
+      "family": "fissa",
+      "src": 9,
+      "where": "Lazio",
+      "url": "https://it.wikisource.org/wiki/La_madre_de_le_sante"
+     },
+     {
+      "form": "potta",
+      "family": "potta",
+      "src": 9,
+      "where": "Lazio",
+      "url": "https://it.wikisource.org/wiki/La_madre_de_le_sante"
+     },
+     {
+      "form": "cunna",
+      "family": "cunnus",
+      "src": 9,
+      "where": "Lazio",
+      "url": "https://it.wikisource.org/wiki/La_madre_de_le_sante"
+     },
+     {
+      "form": "patacca",
+      "family": "altri",
+      "src": 9,
+      "where": "Lazio",
+      "url": "https://it.wikisource.org/wiki/La_madre_de_le_sante"
+     }
+    ],
+    "cos": [
+     {
+      "form": "muzza",
+      "family": "altri",
+      "src": [
+       "infcor",
+       "wk-en"
+      ],
+      "url": "https://en.wiktionary.org/wiki/muzza#Corsican"
+     },
+     {
+      "form": "chjichja",
+      "family": "altri",
+      "src": [
+       14,
+       "infcor"
+      ],
+      "url": "https://en.wiktionary.org/wiki/chjichja#Corsican"
+     }
+    ],
+    "srd": [
+     {
+      "form": "cunnu",
+      "family": "cunnus",
+      "src": "wp-fica",
+      "where": "campidanese",
+      "url": "https://it.wikipedia.org/wiki/Fica"
+     },
+     {
+      "form": "ùdda",
+      "family": "altri",
+      "src": [
+       72,
+       "wp-fica"
+      ],
+      "where": "campidanese, sassarese",
+      "url": "https://it.wikipedia.org/wiki/Fica"
+     }
+    ],
+    "vec": [
+     {
+      "form": "figa",
+      "family": "fica",
+      "src": 83,
+      "url": "https://it.wiktionary.org/wiki/figa"
+     },
+     {
+      "form": "móna",
+      "family": "altri",
+      "src": [
+       83,
+       90
+      ],
+      "url": "https://en.wiktionary.org/wiki/m%C3%B3na#Venetan",
+      "note": {
+       "it": "anche «sciocco»",
+       "en": "also “fool”"
+      }
+     },
+     {
+      "form": "pota",
+      "family": "potta",
+      "src": 83,
+      "url": "https://archive.org/details/dizionariodeldi00boergoog"
+     }
+    ],
+    "lmo": [
+     {
+      "form": "figa",
+      "family": "fica",
+      "src": 36,
+      "where": "Como",
+      "url": "https://archive.org/details/vocabolariodeid00montgoog"
+     },
+     {
+      "form": "pota",
+      "family": "potta",
+      "src": [
+       36,
+       "wp-fica"
+      ],
+      "where": "Como",
+      "url": "https://archive.org/details/vocabolariodeid00montgoog",
+      "note": {
+       "it": "a Bergamo, Brescia e Crema <i>pòta</i> è soprattutto un’esclamazione",
+       "en": "in Bergamo, Brescia and Crema <i>pòta</i> is above all an interjection"
+      }
+     },
+     {
+      "form": "crena",
+      "family": "altri",
+      "src": 40,
+      "url": "https://it.wiktionary.org/wiki/crena",
+      "note": {
+       "it": "anche «fessura»",
+       "en": "also “crack”"
+      }
+     },
+     {
+      "form": "zanforgna",
+      "family": "altri",
+      "src": 40,
+      "url": "https://it.wiktionary.org/wiki/zanforgna",
+      "note": {
+       "it": "gergale; anche «scacciapensieri»",
+       "en": "slang; also “jaw harp”"
+      }
+     }
+    ],
+    "pms": [
+     {
+      "form": "fìga",
+      "family": "fica",
+      "src": 64
+     },
+     {
+      "form": "ciòrgna",
+      "family": "altri",
+      "src": [
+       61,
+       64
+      ]
+     }
+    ],
+    "lij": [
+     {
+      "form": "móssa",
+      "family": "altri",
+      "src": [
+       32,
+       33
+      ],
+      "url": "https://en.wiktionary.org/wiki/m%C3%B3ssa#Ligurian",
+      "note": {
+       "it": "anche «bugia»",
+       "en": "also “lie”"
+      }
+     },
+     {
+      "form": "goèrsa",
+      "family": "altri",
+      "src": 33,
+      "url": "https://en.wiktionary.org/wiki/go%C3%A8rsa#Ligurian",
+      "note": {
+       "it": "anche «guercia»",
+       "en": "also “cross-eyed woman”"
+      }
+     }
+    ],
+    "lld": [
+     {
+      "form": "figa",
+      "family": "fica",
+      "src": 25
+     },
+     {
+      "form": "natöra",
+      "family": "altri",
+      "src": 25,
+      "note": {
+       "it": "«natura»",
+       "en": "“nature”"
+      }
+     }
+    ],
+    "fur": [
+     {
+      "form": "frice",
+      "family": "altri",
+      "src": "pirona",
+      "url": "https://archive.org/details/vocabolariofriu00pirogoog",
+      "note": {
+       "it": "gergo; propriamente «cicciolo»",
+       "en": "slang; properly “pork crackling”"
+      }
+     }
+    ],
+    "oci": [
+     {
+      "form": "con",
+      "family": "cunnus",
+      "src": "frwk-oc",
+      "where": "occitano standard",
+      "url": "https://fr.wiktionary.org/wiki/con#oc",
+      "note": {
+       "it": "anche «stupido»",
+       "en": "also “idiot”"
+      }
+     }
+    ]
+   },
+   "gaps": {
+    "eml": {
+     "it": "cercato in Coronedi Berti, Ferrari, Morri, Foresti, Pariset, Meschieri, Guastalla e nel Wiktionary emiliano: nessuna voce con questo senso. Wikipedia elenca il bolognese <i>patafiocca</i> e il romagnolo <i>pisaia</i>, senza fonte.",
+     "en": "searched in Coronedi Berti, Ferrari, Morri, Foresti, Pariset, Meschieri, Guastalla and the Emilian Wiktionary: no word with this sense. Wikipedia lists Bolognese <i>patafiocca</i> and Romagnol <i>pisaia</i>, with no source."
+    },
+    "apu": {
+     "it": "cercato in De Vincentiis, Nitti di Vito e nel Wiktionary tarantino: nessuna voce. Wikipedia elenca <i>piccione</i> e <i>pisciacchio</i> per la Puglia, senza fonte.",
+     "en": "searched in De Vincentiis, Nitti di Vito and the Tarantino Wiktionary: no word. Wikipedia lists <i>piccione</i> and <i>pisciacchio</i> for Apulia, with no source."
+    },
+    "alt": {
+     "it": "cercato in tutte le lettere del vocabolario di Petronella e Fiorenzo (copia della Wayback Machine): nessuna voce con questo senso.",
+     "en": "searched in every letter of the Petronella and Fiorenzo dictionary (Wayback Machine copy): no word with this sense."
+    },
+    "cim": {
+     "it": "cercato nel vocabolario di Luserna di Bacher e nel Wiktionary cimbro: c’è solo <i>schant</i>, «vergogna», per le parti pudende in generale.",
+     "en": "searched in Bacher’s Lusérn dictionary and the Cimbrian Wiktionary: there is only <i>schant</i>, “shame”, for the private parts in general."
+    },
+    "mhn": {
+     "it": "cercato nel Wiktionary mòcheno: nessuna voce; non abbiamo altri dizionari mòcheni.",
+     "en": "searched in the Mòcheno Wiktionary: no word; we have no other Mòcheno dictionaries."
+    }
+   },
+   "also": [
+    "vulva",
+    "vagina",
+    "fica",
+    "conno",
+    "sticchio",
+    "pacchio",
+    "potta",
+    "sorca",
+    "fregna",
+    "pussy",
+    "cunt"
    ]
   }
  ]
