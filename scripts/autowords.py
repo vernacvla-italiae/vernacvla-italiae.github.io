@@ -57,7 +57,25 @@ BAD = {("arme", "scn", "giacca"), ("andare", "lmo", "dio"), ("uno", "lmo", "giu"
        ("cencioso", "vec", "ososo"), ("sargo", "vec", "saraca"), ("susurro", "vec", "cagnara"), ("borsellino", "lmo", "rorsei"),
        ("sninfa", "lmo", "tintimilia"), ("dispersione", "srd", "distributzione"), ("fischiare", "nap", "esca"),
        ("buongiorno", "mol", "bonniii"), ("attristare", "cal", "funestare"), ("avviso", "lld", "creer"),
-       ("domani", "cit", "marianna"), ("domani", "cit", "nanna")}
+       ("domani", "cit", "marianna"), ("domani", "cit", "nanna"),
+       # Ceraso misread: the headword Casa read as Caso (cacio), out of the alphabetical order
+       ("casa", "nap", "caso"),
+       # a form that is another word, given for a sense of the headword it does not have: Peri's
+       # pòrta for "casa" (i stà in délla stéssa pòrta), PanLex's famigghia for "household", scurmu
+       # (the mackerel) for "home", Martoglio's gloss "uscire o anche" cut after anche, a Piedmontese
+       # adverb for "a casa", and the explanation of Calamaio in "Calamaro, pesce"
+       ("casa", "lmo", "porta"), ("casa", "scn", "famigghia"), ("casa", "scn", "scurmu"),
+       ("abitazione", "scn", "scurmu"), ("duomo", "scn", "scurmu"), ("anche", "scn", "nesciri"),
+       ("casa", "pms", "antecca"), ("calamaio", "nap", "pesce")}
+# the glosses of Belli's Lo sscilinguato (Sonetti romaneschi I, p. 177), the speech of a lisper and
+# not Romanesco: cafa for casa, potta for porta, vacca for vasca
+BAD |= {(k, "cit", f) for k, f in [
+    ("disgrazia", "ddiggazzia"), ("cristo", "chitto"), ("burrasca", "bbullacca"), ("ieri", "jeli"), ("caro", "calo"),
+    ("costa", "cotta"), ("portone", "ppottone"), ("vasca", "vacca"), ("padron", "padon"), ("casa", "cafa"),
+    ("scosta", "ccotta"), ("dentro", "ddento"), ("porta", "potta"), ("reggo", "leggo"), ("carlotta", "callotta"),
+    ("fritto", "ffitto"), ("merluzzi", "melluzzi"), ("lasca", "llacca"), ("passo", "ppazzo"), ("pericolo", "ppelicolo"),
+    ("importava", "mm impottava"), ("giuro", "ggiulo"), ("era", "ela"), ("fretta", "fetta"), ("salvare", "favva"),
+    ("ragazzo", "lagazzo"), ("sa", "fa")]}
 # articles dropped in front of a form of more words, prepositions that a form cannot end with, and the
 # auxiliaries that some dictionaries give alone for a phrase (esser for insonne, "essere senza sonno")
 ARTICLES = {"il", "lo", "la", "le", "li", "lu", "el", "er", "u", "'u", "’u", "o", "'o", "’o", "a", "'a", "’a", "i", "gli",
@@ -299,10 +317,53 @@ def load():
                     out.append({"form": m["form"], "src": srcs})
             forms[code] = sorted(out, key=lambda x: (-len(x["src"]), x["form"].lower()))
         words[key] = {"key": key, "it": display(key, glosses[key]), "forms": forms}
+    long_s(words, stats)
     ocr_letters(words, stats)
     common_words(words, stats)
     assert all(0 <= s < len(sources) for w in words.values() for fs in w["forms"].values() for f in fs for s in f["src"])
     return words, stats
+
+
+# sources printed with the long s, which the OCR reads as f (Pertufo for pertuso, the hole)
+LONG_S = {49}
+
+
+def long_s(words, stats, changed=None):
+    """Reads back as s the f of a form that only a source of LONG_S gives: an f before a consonant other
+    than r and l always (Sifcare, sofpecare), any other f when the reading with s is a form of the same
+    word that another source gives, the headword itself or much nearer to it (Vafo, vaso for bacio;
+    Pefare for pesare), or a form of the variety that another source gives while the reading with f
+    is not (Pertufo, pertuso for buco)."""
+    known = defaultdict(set)                       # the forms of each variety that another source gives
+    for w in words.values():
+        for code, fs in w["forms"].items():
+            known[code].update(norm(f["form"]) for f in fs if not set(f["src"]) <= LONG_S)
+    for key, w in words.items():
+        for code, fs in w["forms"].items():
+            others = {norm(f["form"]) for f in fs if not set(f["src"]) <= LONG_S}
+            out = {}
+            for f in fs:
+                g = f["form"]
+                if set(f["src"]) <= LONG_S and "f" in g:
+                    g = re.sub(r"f(?=[bcdghkmnpqstvz])", "s", g)
+                    pos = [i for i, c in enumerate(g) if c == "f"]
+                    best = None
+                    for m in range(1, 1 << len(pos)):
+                        h = "".join("s" if i in [p for b, p in enumerate(pos) if m >> b & 1] else c for i, c in enumerate(g))
+                        if (norm(h) in others or norm(h) == key or (norm(h) in known[code] and norm(g) not in known[code])
+                                or (distance(h, key) <= .2 and distance(g, key) > distance(h, key) + .25)):
+                            best = h
+                            break
+                    g = best or g
+                    if g != f["form"]:
+                        stats["long s read as f, mended"] += 1
+                        if changed is not None:
+                            changed.append((key, code, f["form"], g))
+                if g.lower() in out:
+                    out[g.lower()]["src"] = sorted(set(out[g.lower()]["src"]) | set(f["src"]))
+                else:
+                    out[g.lower()] = dict(f, form=g)
+            w["forms"][code] = sorted(out.values(), key=lambda x: (-len(x["src"]), x["form"].lower()))
 
 
 NGRAM_SOURCES = {74}   # Biundi: about one form in ten broken by the OCR (maislràli, bagilliràtn)

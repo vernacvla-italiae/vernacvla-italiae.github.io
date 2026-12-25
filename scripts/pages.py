@@ -5,8 +5,10 @@ heading, the translator set from Italian to the variety, and the sitemap that li
     python3 scripts/pages.py
 
 The pages are copies of index.html with a few lines changed; they are made again whenever index.html
-changes (the i18n Action runs this script), and never edited by hand.
+or come-si-dice/csd.js changes (the i18n Action runs this script), and never edited by hand. The address
+of csd.js in index.html carries the start of its hash, written here too.
 """
+import hashlib
 import html
 import json
 import re
@@ -83,6 +85,9 @@ def main():
     pages = {code.split("_")[0]: [slug, name, en] for slug, code, name, dal, en, other in PAGES}
     index = sub(r"  var PAGES = \{.*?\};   // pages: written by scripts/pages.py",
                 "  var PAGES = " + json.dumps(pages, ensure_ascii=False) + ";   // pages: written by scripts/pages.py", index)
+    # the address of the code of How to say it carries the start of its hash, so that a new version is a new address
+    v = hashlib.sha1((ROOT / "come-si-dice" / "csd.js").read_bytes()).hexdigest()[:10]
+    index = sub(r"B \+ 'csd\.js\?v=\w+'", f"B + 'csd.js?v={v}'", index)
     (ROOT / "index.html").write_text(index, encoding="utf-8")
     for slug, *rest in PAGES:
         (ROOT / f"{slug}.html").write_text(page(index, slug, *rest), encoding="utf-8")

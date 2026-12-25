@@ -7,7 +7,7 @@ routed to their language tokens, as build.py does), and a pair is counted once i
 and reference are equal to those of another, as build.py dedupes them. Two things are written into
 index.html: the count of pairs of each row of the table of the varieties, and SRC, the largest
 sources of each card (title and address from the README of the source in the data folder, licence,
-pairs, joined when two folders have the same title), which the card lists before the link to the whole list in sources.py; the rows go from
+pairs, joined when two folders have the same title, and the title and the licence in Italian from IT and LIC), which the card lists before the link to the whole list in sources.py; the rows go from
 the most pairs to the fewest.
 """
 import argparse
@@ -36,6 +36,133 @@ NAMED = {"oldi-seed": ("OLDI Seed", "https://huggingface.co/datasets/openlanguag
          "weblate": ("Weblate and Pontoon interface strings", "https://huggingface.co/ayymen"),
          "altamura-ieri": ("Proverbs of Altamura Ieri", "https://www.altamuraieri.it/proverbi/a"),
          "vito-barone": ("Proverbs of Altamura, Vito Barone", "https://www.vitobarone.it/altamura/proverbi.htm")}
+
+# the titles of the sources that describe them in English, and the licences in words, in Italian too
+IT = {
+    "A Bìbbia, Corsican translation of Christian Dubois":
+        "A Bìbbia, traduzione corsa di Christian Dubois",
+    "ADECEC, French-Corsican lexicons":
+        "ADECEC, lessici francese-corso",
+    "ARLeF press releases and news in Friulian and Italian":
+        "ARLeF, comunicati e notizie in friulano e in italiano",
+    "AThEME Verona-Trento Corpus, transcriptions of the syntactic questionnaire":
+        "AThEME Verona-Trento Corpus, trascrizioni del questionario sintattico",
+    "Bersntoler Kulturinstitut / Istituto Culturale Mòcheno, site pages":
+        "Bersntoler Kulturinstitut / Istituto Culturale Mòcheno, pagine del sito",
+    "Bonaffini, trilingual books":
+        "Bonaffini, libri trilingui",
+    "Bóartpuuch dar zimbrischen zungen von Siban Komäun, examples and locutions":
+        "Bóartpuuch dar zimbrischen zungen von Siban Komäun, esempi e locuzioni",
+    "Canzoni contro la guerra / Antiwar Songs, Sicilian and Sardinian songs with their translations":
+        "Canzoni contro la guerra, canzoni siciliane e sarde con le loro traduzioni",
+    "Canzoni contro la guerra / Antiwar Songs, songs of Apulia, the Salento and Calabria and in Griko with their translations":
+        "Canzoni contro la guerra, canzoni della Puglia, del Salento e della Calabria e in griko con le loro traduzioni",
+    "Canzoni contro la guerra / Antiwar Songs, songs of Campania, Abruzzo, Molise and Basilicata with their translations":
+        "Canzoni contro la guerra, canzoni di Campania, Abruzzo, Molise e Basilicata con le loro traduzioni",
+    "Canzoni contro la guerra / Antiwar Songs, songs of Emilia-Romagna, Lazio, Tuscany, the Marche, Umbria and Corsica with their translations":
+        "Canzoni contro la guerra, canzoni di Emilia-Romagna, Lazio, Toscana, Marche, Umbria e Corsica con le loro traduzioni",
+    "CoDET, the ASIt sentences of the University of Padova":
+        "CoDET, le frasi dell’ASIt dell’Università di Padova",
+    "Comun general de Fascia, site contents in Fascian Ladin and Italian":
+        "Comun general de Fascia, contenuti del sito in ladino fassano e in italiano",
+    "Comunità Montana del Pinerolese, bilingual booklets":
+        "Comunità Montana del Pinerolese, opuscoli bilingui",
+    "Dialettando.com, poems and tales of Apulia and Calabria":
+        "Dialettando.com, poesie e racconti di Puglia e Calabria",
+    "Dialettando.com, poems and tales of Campania, Abruzzo, Molise and Basilicata":
+        "Dialettando.com, poesie e racconti di Campania, Abruzzo, Molise e Basilicata",
+    "Dialettando.com, poems and tales of the Centre and of Corsica":
+        "Dialettando.com, poesie e racconti del Centro e della Corsica",
+    "Dialettando.com, regional proverbs":
+        "Dialettando.com, proverbi regionali",
+    "Dieli, Sicilian vocabulary and proverbs":
+        "Dieli, vocabolario e proverbi siciliani",
+    "Espaci Occitan, bilingual site":
+        "Espaci Occitan, sito bilingue",
+    "FineTranslations, Apulian, Salentine and Calabrian pages of the nap_Latn and scn_Latn subsets, with the synthetic English":
+        "FineTranslations, pagine pugliesi, salentine e calabresi delle parti nap_Latn e scn_Latn, con l’inglese sintetico",
+    "FineTranslations, Neapolitan subset":
+        "FineTranslations, parte napoletana",
+    "FineTranslations, Sardinian subset":
+        "FineTranslations, parte sarda",
+    "FineTranslations, Sicilian subset":
+        "FineTranslations, parte siciliana",
+    "Fondazione Terra d'Otranto, Salentine proverbs and phrases with their Italian":
+        "Fondazione Terra d’Otranto, proverbi e modi di dire salentini con il loro italiano",
+    "Franco Artese, Calabrian proverbs and songs of Crucoli with the Italian":
+        "Franco Artese, proverbi e canti calabresi di Crucoli con l’italiano",
+    "Friulian Bible 1997":
+        "Bibbia friulana 1997",
+    "Griko-Italian narrative corpus":
+        "Corpus narrativo griko-italiano",
+    "La Bibia piemontèisa, aligned by verse with the Riveduta":
+        "La Bibia piemontèisa, allineata per versetti con la Riveduta",
+    "MediaWiki and translatewiki messages in Tarantino":
+        "Messaggi di MediaWiki e translatewiki in tarantino",
+    "MediaWiki interface messages":
+        "Messaggi dell’interfaccia di MediaWiki",
+    "Micurá de Rü dictionaries, Gherdëina":
+        "Dizionari del Micurá de Rü, Gherdëina",
+    "Micurá de Rü dictionaries, Val Badia":
+        "Dizionari del Micurá de Rü, Val Badia",
+    "Minecraft translations":
+        "Traduzioni di Minecraft",
+    "Motorola Mobility Ladin localization":
+        "Localizzazione ladina di Motorola Mobility",
+    "Mozilla Pontoon translation memory":
+        "Memoria di traduzione di Mozilla Pontoon",
+    "Mozilla Pontoon translation memory, Friulian":
+        "Memoria di traduzione di Mozilla Pontoon, friulano",
+    "Napule de canzone, Neapolitan songs with English and Italian translations":
+        "Napule de canzone, canzoni napoletane con le traduzioni in inglese e in italiano",
+    "PacìMT, Kimi translations":
+        "PacìMT, traduzioni di Kimi",
+    "Poeti del Parco e-books":
+        "Poeti del Parco, e-book",
+    "Poeti del Parco, dialect poems of Campania, Abruzzo and Basilicata with the poet's Italian":
+        "Poeti del Parco, poesie dialettali di Campania, Abruzzo e Basilicata con l’italiano del poeta",
+    "Proverbs of Altamura Ieri":
+        "Proverbi di Altamura Ieri",
+    "Proverbs of Altamura, Vito Barone":
+        "Proverbi di Altamura, Vito Barone",
+    "Provincia di Trento press releases in Cimbrian":
+        "Comunicati della Provincia di Trento in cimbro",
+    "Provincia di Trento press releases in Mòcheno":
+        "Comunicati della Provincia di Trento in mòcheno",
+    "Verses of traditional Neapolitan songs with the Italian translation of napoligrafia.it, from efederici/mt_nap_it":
+        "Versi di canzoni napoletane tradizionali con la traduzione italiana di napoligrafia.it, da efederici/mt_nap_it",
+    "Weblate and Pontoon interface strings":
+        "Testi delle interfacce di Weblate e Pontoon",
+    "Wikibooks, courses of Neapolitan and of the dialect of Pizzone":
+        "Wikibooks, corsi di napoletano e del dialetto di Pizzone",
+    "Wikiquote, regional proverbs":
+        "Wikiquote, proverbi regionali",
+    "Wikiquote, sayings of Apulia and Calabria":
+        "Wikiquote, detti di Puglia e Calabria",
+    "Wiktionary usage examples, Cimbrian":
+        "Wiktionary, esempi d’uso in cimbro",
+    "Wiktionary, Emilian and Romagnol headwords with their glosses":
+        "Wiktionary, lemmi emiliani e romagnoli con le loro glosse",
+    "Zimbarbort, Cimbrian":
+        "Zimbarbort, cimbro",
+    "it.wikipedia, examples and quotations in Venetian, Friulian, Ladin, Cimbrian and Mòcheno":
+        "it.wikipedia, esempi e citazioni in veneto, friulano, ladino, cimbro e mòcheno",
+    "pms-wiki-mined, from Wikipedia":
+        "pms-wiki-mined, da Wikipedia",
+}
+LIC = {
+    "research use only, not redistributed": ("research use only", "solo per la ricerca"),
+    "public domain": ("public domain", "pubblico dominio"),
+    "free software licenses": ("free software licenses", "licenze libere"),
+    "permission of the author": ("permission of the author", "permesso dell’autore"),
+    "permission of the authors": ("permission of the authors", "permesso degli autori"),
+}
+
+
+def both(title, url, lic, n, total):
+    """A row of SRC: [title, address, licence, pairs, sources of the variety, Italian title, Italian licence]."""
+    en, it = LIC.get(lic, (lic, lic))
+    return [title, url, en, n, total, IT.get(title, title), it]
 
 
 def readme(path):
@@ -102,7 +229,7 @@ def main():
                     k = (title or p.source, url, short(p.license))
                     by[k] += 1
         pairs[v] = len(seen)
-        src[v] = [[title, url, lic, n, len(by)] for (title, url, lic), n in by.most_common(TOP)]
+        src[v] = [both(title, url, lic, n, len(by)) for (title, url, lic), n in by.most_common(TOP)]
         print(f"{v}: {pairs[v]} pairs, {len(by)} sources", flush=True)
 
     for v, n in pairs.items():

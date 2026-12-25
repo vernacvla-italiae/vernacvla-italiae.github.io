@@ -102,6 +102,14 @@ SPEAKERS = [
 # Carlog3 filed as Neapolitan, a Sicilian speaker who is not native; and Lombard papa only for the pope
 AUDIO_SKIP = {("fur", "lui"), ("vec", "stiora"), ("lld", "sëlva")}
 AUDIO_ONLY = {("lmo", "papa"): {"pontefice"}}
+# a recording whose word starts with a capital where the form does not (or the other way round) is of a
+# proper noun spelled as the form, Aiti (Haiti) for bietole, Troia for scrofa, Lima for the file, and is
+# left out, unless its word is listed in AUDIO_ONLY or is one of these proper nouns; the case is read from
+# the file name only after a prefix, since Commons writes the first letter of a name as a capital
+PROPER = {"adamo", "afi", "america", "aspromonte", "avvento", "bernardo", "brasile", "calabria", "cristo", "deo", "dio",
+          "durlindana", "erasmo", "europa", "figi", "francesco", "francia", "genova", "giappone", "islanda", "kolkata",
+          "lecco", "liotro", "lucifero", "maometto", "martino", "michele", "natale", "ortisei", "pleiadi", "quaresima",
+          "saturno", "thailandia", "wikizionario"}
 
 
 def nfc(s):
@@ -109,7 +117,8 @@ def nfc(s):
 
 
 def recordings():
-    """(variety, form) -> [md5 prefix, rest of the file name, speaker] from PRON, or {} without it."""
+    """(variety, form) -> [md5 prefix, rest of the file name, speaker, whether its word starts with a
+    capital (None when the name has no prefix)] from PRON, or {} without it."""
     import csv
     import hashlib
     if not PRON.exists():
@@ -122,21 +131,23 @@ def recordings():
             if r["match"] != "exact" or r["speaker"] not in spk or k in AUDIO_SKIP:
                 continue
             i = spk[r["speaker"]]
-            if k in out and out[k][2] <= i:      # the first speaker of the list wins
-                continue
             name = r["file"][:1].upper() + r["file"][1:]      # as Commons writes it
             pre = SPEAKERS[i][6]
             if not name.startswith(pre):
                 continue
+            cap = name[len(pre):][:1].isupper() if pre else None
+            # a word in small letters first (terra, not Terra), then the first speaker of the list
+            if k in out and (out[k][3] is True, out[k][2]) <= (cap is True, i):
+                continue
             h = hashlib.md5(name.replace(" ", "_").encode()).hexdigest()[:2]
-            out[k] = [h, name[len(pre):], i]
+            out[k] = [h, name[len(pre):], i, cap]
     return out
 
 
 def add_audio(data, audio):
     """The recordings of the forms of each word, as the sixth element of its entry (the fifth is null for
-    the automatic words)."""
-    n = 0
+    the automatic words); returns how many there are and how many PROPER left out."""
+    n = out = 0
     for words in data.values():
         for slug, e in words.items():
             rec = {}
@@ -144,7 +155,10 @@ def add_audio(data, audio):
                 for row in rows:
                     k = (c, nfc(row[0]))
                     if k in audio and (k not in AUDIO_ONLY or slug in AUDIO_ONLY[k]):
-                        h, rest, spk = audio[k]
+                        h, rest, spk, cap = audio[k]
+                        if cap is not None and cap != row[0][:1].isupper() and k not in AUDIO_ONLY and slug not in PROPER:
+                            out += 1
+                            continue
                         r = [h, None if rest == row[0] + SPEAKERS[spk][7] else rest, spk]
                         while len(r) > 1 and r[-1] in (None, 0):    # the form itself, the first speaker
                             r.pop()
@@ -154,7 +168,7 @@ def add_audio(data, audio):
                     e.append(None)
                 e.append(rec)
                 n += sum(len(x) for x in rec.values())
-    return n
+    return n, out
 
 
 def norm(s):
@@ -580,7 +594,7 @@ def main():
         written.add(path)
     write(OUT / "map.svg", base_map())
     entries = data_shards(d, words)
-    n_audio = add_audio(entries, recordings())
+    n_audio, n_proper = add_audio(entries, recordings())
     for pre, data in entries.items():
         write(OUT / "d" / f"{pre}.json", data)
     for pre, data in shards(d, words).items():
@@ -602,7 +616,7 @@ def main():
     for path in OUT.rglob("*"):
         if path.is_file() and path not in written and path not in keep:
             path.unlink()
-    print(n_audio, "forms with a recording;", len(d.words), "hand-made words,", len(words), "automatic headwords;",
+    print(n_audio, "forms with a recording,", n_proper, "recordings of a proper noun left out;", len(d.words), "hand-made words,", len(words), "automatic headwords;",
           {t: sum(1 for w in words.values() if w["nvar"] >= t) for t in (1, 2, 5, 10)})
     for k, v in dropped.most_common():
         print(f"   {v:6d}  {k}")

@@ -16,9 +16,11 @@
   function fc(i) { return i >= 0 && i < COLOURS ? String(i + 1) : 'q'; }
   function src(r, x) { return typeof r === 'number' ? SRC[r] : x.src[r]; }
   function star(refs, x) { return refs.every(function (r) { var s = src(r, x); return s && s[6]; }); }
+  // a shard that is not there has no words; one that cannot be fetched (offline) is an error, asked again next time
   function shard(slug) {
     var p = slug.slice(0, 2);
-    if (!cache[p]) cache[p] = fetch(B + 'd/' + p + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    if (!cache[p]) cache[p] = fetch(B + 'd/' + p + '.json').then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function (e) { delete cache[p]; throw e; });
     return cache[p];
   }
   // the page of the variety, open on the same word
@@ -248,7 +250,7 @@
       e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button');
       e.setAttribute('aria-label', (VAR[v] ? VAR[v][en() ? 1 : 0] : v) + (t && v === 'cit' ? ' (' + place(t.textContent) + ')' : '') + ': ' +
         (fs.length ? fs.map(function (f) { return f[0]; }).join(', ') : en() ? 'no form in the sources' : 'nessuna forma nelle fonti'));
-      e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); mark(v); } });
+      e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); mark(v, true); } });
       if (e.tagName === 'circle') {
         var r = document.createElementNS(NS, 'rect'), cx = +e.getAttribute('cx'), cy = +e.getAttribute('cy');
         r.setAttribute('x', cx - 10); r.setAttribute('y', cy - 10); r.setAttribute('width', 20); r.setAttribute('height', 20); r.setAttribute('rx', 10);
@@ -405,12 +407,16 @@
     var t = out && out.querySelector('.wmap .tip');
     if (t && !t.hidden && !e.target.closest('.wmap')) { t.hidden = true; unhide(out); }
   });
+  // Escape from inside the tooltip gives the focus back to its region
   document.addEventListener('keydown', function (e) {
     var t = out && out.querySelector('.wmap .tip');
-    if (e.key === 'Escape' && t && !t.hidden) { t.hidden = true; unhide(out); }
+    if (e.key !== 'Escape' || !t || t.hidden) return;
+    var back = t.contains(document.activeElement) && out.querySelector('.wmap .map [data-v="' + t.dataset.v + '"][tabindex]');
+    t.hidden = true; unhide(out);
+    if (back) back.focus();
   });
   // a click on a variety of the map marks its row in the forms
-  function mark(v) {
+  function mark(v, kb) {
     out.querySelectorAll('.sel').forEach(function (e) { e.classList.remove('sel'); });
     out.querySelectorAll('.map [data-v="' + v + '"], .forms tr[data-v="' + v + '"]').forEach(function (e) { e.classList.add('sel'); });
     if (window.liftRegion) window.liftRegion(out.querySelector('.map path[data-v="' + v + '"]'));
@@ -418,7 +424,8 @@
     out.querySelectorAll('.map .lab[data-v="' + v + '"]').forEach(function (e) { e.classList.add('on'); });
     var fig = out.querySelector('.wmap'), tip = fig && fig.querySelector('.tip'), reg = fig && fig.querySelector('.map [data-v="' + v + '"]');
     if (!fig || !reg) return;
-    if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; fig.appendChild(tip); }
+    if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('role', 'group'); tip.setAttribute('tabindex', '-1'); fig.appendChild(tip); }
+    tip.dataset.v = v;
     var f = FORMS[v] || [], name = VAR[v] ? bi(esc(VAR[v][0]), esc(VAR[v][1])) : v;
     tip.innerHTML = '<b>' + name + '</b> ' + (f.length ? f.map(function (x) { var p = play(v, x[0]); return p ? '<span class="nw"><i>' + esc(x[0]) + '</i>' + p + '</span>' : '<i>' + esc(x[0]) + '</i>'; }).join(' · ')
       : '<span class="no">' + bi('nessuna forma nelle fonti', 'no form in the sources') + '</span>');
@@ -437,6 +444,9 @@
     var best = cands.map(function (p, i) { return [under(p).length + i * .01, p]; }).sort(function (m, n) { return m[0] - n[0]; })[0][1];
     tip.style.left = best[0] + 'px'; tip.style.top = best[1] + 'px';
     unhide(fig); under(best).forEach(function (l) { l[0].classList.add('under'); });
+    // opened from the keyboard, the focus goes into it, on its first recording when it has one
+    tip.setAttribute('aria-label', VAR[v] ? VAR[v][en() ? 1 : 0] : v);
+    if (kb) (tip.querySelector('.play') || tip).focus({ preventScroll: true });
   }
   function unhide(fig) { fig.querySelectorAll('.under').forEach(function (g) { g.classList.remove('under'); }); }
 
@@ -457,18 +467,24 @@
           ' <a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Come si dice ' + slug) + '">' + bi('Conosci la parola? Scrivici.', 'Do you know the word? Write to us.') + '</a></p>';
       }
       return d[slug] ? d[slug][0] || slug : false;   // the Italian word, for the search bar
+    }, function () {
+      if (me !== asked) return;
+      shown = null; last = null; drawn = null;
+      out.innerHTML = '<h3 class="wt">' + bi('Sei offline', 'You are offline') + '</h3><p>' +
+        bi('Questa parola non è ancora salvata sul dispositivo: si salva quando la si apre in linea.', 'This word is not saved on this device yet: it is saved when it is opened online.') + '</p>';
+      return null;
     });
   }
 
   // all the words, letter by letter, and the dictionaries they come from
   var abc = document.getElementById('wabc'), list = document.getElementById('wlist'), srcs = document.getElementById('wsrcs');
   META.then(function (m) {
-    var n = m.count, f = function (x, l) { return x.toLocaleString(l).replace(/[.,]/g, '\u202f'); }, k = m.hand.length;
-    document.getElementById('wcount').innerHTML = bi('Oltre alle ' + k + ' parole scelte, scritte a mano con l’etimologia di ogni famiglia, ci sono ' + f(n[2], 'it') +
-      ' parole italiane con forme in almeno 2 varietà, ' + f(n[5], 'it') + ' in almeno 5 e ' + f(n[10], 'it') + ' in almeno 10 (in grassetto nelle liste); per queste le forme sono raggruppate per somiglianza della grafia, senza etimologia, e le parole che compaiono in una sola varietà si trovano solo con la ricerca.',
-      'Besides the ' + k + ' featured words, written by hand with the etymology of each family, there are ' + f(n[2], 'en') + ' Italian words with forms in at least 2 varieties, ' +
-      f(n[5], 'en') + ' in at least 5 and ' + f(n[10], 'en') + ' in at least 10 (in bold in the lists); for these the forms are grouped by likeness of spelling, with no etymology, and the words found in a single variety are reached only through the search.');
-    LETTERS = m.letters; VAR_ = m.var;
+    var n = m.count, f = function (x) { return window.num(x); }, k = m.hand.length;
+    document.getElementById('wcount').innerHTML = bi('Oltre alle ' + k + ' parole scelte, scritte a mano con l’etimologia di ogni famiglia, ci sono ' + f(n[2]) +
+      ' parole italiane con forme in almeno 2 varietà, ' + f(n[5]) + ' in almeno 5 e ' + f(n[10]) + ' in almeno 10 (in grassetto nelle liste); per queste le forme sono raggruppate per somiglianza della grafia, senza etimologia, e le parole che compaiono in una sola varietà si trovano solo con la ricerca.',
+      'Besides the ' + k + ' featured words, written by hand with the etymology of each family, there are ' + f(n[2]) + ' Italian words with forms in at least 2 varieties, ' +
+      f(n[5]) + ' in at least 5 and ' + f(n[10]) + ' in at least 10 (in bold in the lists); for these the forms are grouped by likeness of spelling, with no etymology, and the words found in a single variety are reached only through the search.');
+    VAR_ = m.var;
     // the page of a variety shows the words of its variety first
     var c = window.PRESET && window.PRESET.split('_')[0];
     if (c && m.var[c]) VF = c;
@@ -479,7 +495,7 @@
   var filt = document.getElementById('wfilt'), abc2 = document.getElementById('wabc2'), back = document.getElementById('wback');
   var MIN = 5, MANY = 150, words = null, pre = null, LIST = {};
   // the lists may show the words of one variety only (VF): v/<code>.json gives their places in the lists by initial
-  var wonly = document.getElementById('wonly'), VF = null, VIDX = {}, LETTERS = [];
+  var wonly = document.getElementById('wonly'), VF = null, VIDX = {};
   function json(u, none) { return fetch(B + u).then(function (r) { return r.ok ? r.json() : none; }).catch(function () { return none; }); }
   function vidx(c) { return VIDX[c] || (VIDX[c] = json('v/' + c + '.json', {})); }
   function wordsOf(l) {
@@ -488,11 +504,15 @@
       return c ? (r[1][l] || []).map(function (i) { return r[0][i]; }).filter(Boolean) : r[0];
     });
   }
+  // the initials of the lists, only those of the variety chosen
+  function initials() {
+    var c = VF;
+    return META.then(function (m) { return c ? vidx(c).then(function (ix) { return m.letters.filter(function (l) { return ix[l]; }); }) : m.letters; });
+  }
   // the letters, only those of the variety chosen; the one pressed stays pressed when it is still there
   function letters() {
     var on = abc.querySelector('[aria-pressed="true"]'), l0 = on && on.textContent;
-    return (VF ? vidx(VF) : Promise.resolve(null)).then(function (ix) {
-      var ls = ix ? LETTERS.filter(function (l) { return ix[l]; }) : LETTERS;
+    return initials().then(function (ls) {
       abc.innerHTML = ls.map(function (l) { return '<button type="button" aria-pressed="' + (l === l0) + '">' + l + '</button>'; }).join('');
       return ls;
     });
@@ -585,5 +605,6 @@
     return 'mailto:' + MAIL + '?subject=' + encodeURIComponent((en ? 'How to say it: ' : 'Come si dice: ') + now[0]) + '&body=' +
       encodeURIComponent(en ? 'Variety:\nWrong form:\nRight form:\nSource, if there is one:\n' : 'Varietà:\nForma sbagliata:\nForma giusta:\nFonte, se c’è:\n');
   }
-  window.CSD = { show: show, text: text, fix: fix, only: only, n: function () { return now ? now[1] : 0; } };
+  // the lists, for the word before and after: the initials and the words of each, of the variety chosen when there is one
+  window.CSD = { show: show, text: text, fix: fix, only: only, n: function () { return now ? now[1] : 0; }, letters: initials, words: wordsOf };
 })();
