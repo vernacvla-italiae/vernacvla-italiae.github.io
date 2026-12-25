@@ -7,7 +7,11 @@ The text of every element marked data-l="it" (and every Italian string of the sc
 cards, written as L('en', 'it'), the strings passed to T(), the messages of flash(), written as
 ['en', 'it'], and the names of the tenses of the conjugator) is sent to the translator, and i18n/<lang>.json maps it
 to its translation. A reader's correction goes in i18n/overrides/<lang>.json, which the page
-applies over the automatic one; this script never touches it.
+applies over the automatic one; this script never touches it. A translation that loops (the same words
+three times in a row, more repeated groups of three words than the Italian has, or a text much longer
+than the Italian) is left out, and the page keeps the Italian there. For the varieties in REVIEWED, whose
+automatic translation of the interface is not reliable yet, the page shows only the corrected strings and
+the Italian elsewhere: this script writes no automatic translation for them.
 """
 import html
 import json
@@ -15,12 +19,14 @@ import re
 import sys
 import time
 import urllib.request
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
 API = "https://tradutturi-372868569544.europe-west1.run.app/translate"
 ROOT = Path(__file__).resolve().parent.parent
 KEEP = {"Arba Sicula", "Climbing the Ladder", "Napizia Translate"}   # names, left as they are
+REVIEWED = {"cim", "mhn", "grk"}
 EXTRA = ["Come diceva mia nonna, quando il diavolo ti accarezza vuole l’anima.", "Il servizio non risponde."]
 
 
@@ -82,6 +88,28 @@ def translate(text, tgt):
     raise RuntimeError(f"no answer for {text!r}")
 
 
+def words(t):
+    return re.findall(r"\w+", t.lower())
+
+
+def repeats(w):
+    """How many groups of three words come again later in w."""
+    c = Counter(tuple(w[i:i + 3]) for i in range(len(w) - 2))
+    return sum(k - 1 for k in c.values() if k > 1)
+
+
+def loops(src, tgt):
+    """A translation caught in a loop: much longer than the Italian, the same 1 to 5 words three times in a
+    row, or at least three more repeated groups of three words than the Italian has."""
+    s, w = words(src), words(tgt)
+    if len(tgt) > 1.6 * len(src) + 20:
+        return True
+    for n in range(1, 6):
+        if any(w[i:i + n] == w[i + n:i + 2 * n] == w[i + 2 * n:i + 3 * n] for i in range(len(w) - 3 * n + 1)):
+            return True
+    return repeats(w) > repeats(s) + 2
+
+
 def keep_form(src, tgt):
     """Give back what the model drops: the punctuation around a piece of sentence, the capital
     of the first word, and the codes of a pair such as scn–en."""
@@ -104,8 +132,12 @@ def main():
     # not have; without it (the weekly run) every string is translated again by the model served.
     # A reader's correction is in i18n/overrides/ and holds in both cases
     keep = old if "--new" in sys.argv else {}
-    strings = {t: keep[t] if t in keep else keep_form(t, translate(t, lang))
-               for t in texts((ROOT / "index.html").read_text(encoding="utf-8"))}
+    strings = {}
+    if lang not in REVIEWED:
+        for t in texts((ROOT / "index.html").read_text(encoding="utf-8")):
+            y = keep[t] if t in keep else keep_form(t, translate(t, lang))
+            if not loops(t, y):
+                strings[t] = y
     if strings != old:
         out.write_text(json.dumps(strings, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{lang}: {len(strings)} strings, {'changed' if strings != old else 'unchanged'}")

@@ -2,16 +2,17 @@
    to say it and the files that must agree with it (meta.json, the lists abc/ and v/, which give places in each
    other, rand.json) always come from the network first, past the cache of the browser, so that a new version is
    seen whole as soon as it is published; the copy kept is used only offline. The words (d/), the search (q/)
-   and the dictionaries (dict/) are kept as they are opened, shown from the cache and refreshed in the
-   background, also past the cache of the browser. A page of a variety never opened, offline, gets a short page
+   and the dictionaries (dict/, one file per initial) are kept as they are opened (those of padella, the
+   word the page opens on, at once, so that a first visit opens offline too), shown from the cache and refreshed
+   in the background, also past the cache of the browser. A page of a variety never opened, offline, gets a short page
    that says so. The translator (run.app) and every other site are left alone, except the fonts of Google, kept
    only when their answer can be read (the stylesheet and the font files the page asks for); the recordings of
    the forms, on Wikimedia Commons, are not kept, so that the cache does not grow with every one listened to.
    Bump V when the code of How to say it or the shape of its data change: the caches of the old version are
    then deleted. */
-var V = '3', SHELL = 'shell-' + V, RUN = 'run-' + V;
+var V = '4', SHELL = 'shell-' + V, RUN = 'run-' + V;
 var PRE = ['./', 'come-si-dice/csd.js', 'come-si-dice/meta.json', 'come-si-dice/map.svg', 'come-si-dice/rand.json',
-           'logo/mark.svg', 'logo/icon-192.png', 'manifest.webmanifest'];
+           'come-si-dice/d/pa.json', 'come-si-dice/q/pa.json', 'logo/mark.svg', 'logo/icon-192.png', 'manifest.webmanifest'];
 // the files that go together with the page and the code: from the network first
 var FIRST = /\/come-si-dice\/(csd\.js|meta\.json|rand\.json|abc\/|v\/)/;
 

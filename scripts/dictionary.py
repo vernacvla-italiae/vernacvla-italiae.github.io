@@ -1,5 +1,6 @@
-"""Write the dictionary that the page shows under a word of a translation: dict/<lang>.json maps a word,
-lowercase and without accents, to its entries [headword, gloss, pivot language, source],
+"""Write the dictionary that the page shows under a word of a translation: dict/<lang>/<letter>.json maps a
+word, lowercase and without accents, to its entries [headword, gloss, pivot language, source], one file for
+the words of each initial (_ for the others),
 dict/<lang>.rev.json maps an Italian or English word to the entries whose gloss it is (for a translation
 from the variety), and dict/sources.json lists the sources (title, url, license). Only the lexicons whose
 license lets them be published are read (public domain, CC0, GPL, and CC BY in all its forms, the
@@ -79,6 +80,25 @@ def lexicon(d):
     return [], []
 
 
+def initial(k):
+    """The shard of a key: its first letter, or _ for a key that starts with anything else."""
+    return k[:1] if "a" <= k[:1] <= "z" else "_"
+
+
+def shard(out, lang, w):
+    """dict/<lang>/<letter>.json, the entries of the words that start with that letter, so that the page
+    downloads only the part of the dictionary it needs."""
+    d = out / lang
+    d.mkdir(exist_ok=True)
+    for f in d.glob("*.json"):
+        f.unlink()
+    parts = collections.defaultdict(dict)
+    for k, e in w.items():
+        parts[initial(k)][k] = e
+    for c, part in parts.items():
+        (d / f"{c}.json").write_text(json.dumps(part, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main():
     sources, words = [], collections.defaultdict(lambda: collections.defaultdict(list))
     extra, glosses = [], collections.defaultdict(set)   # (pivot, sense) -> sources that give it as a gloss
@@ -120,7 +140,7 @@ def main():
     out.mkdir(exist_ok=True)
     (out / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for lang, w in sorted(words.items()):
-        (out / f"{lang}.json").write_text(json.dumps(w, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        shard(out, lang, w)
         rev = collections.defaultdict(list)   # every sense of the gloss, without its article, to the entry
         for e in w.values():
             for x in e:

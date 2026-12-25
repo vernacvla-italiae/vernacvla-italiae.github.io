@@ -183,19 +183,24 @@
     }
     // a new word cross-fades into the old one where the browser can do it and the reader allows motion
     var swap = function () {
-      out.innerHTML = h;
-      return SVG.then(function (svg) { if (shown === slug) paint(out.querySelector('.wmap'), svg, forms, x, it); });
+      out.innerHTML = h; out.removeAttribute('aria-busy');
+      return SVG.then(function (svg) { if (shown === slug) paint(out.querySelector('.wmap'), svg, forms, x, it, slug); });
     };
     var fade = document.startViewTransition && drawn && drawn !== slug && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     drawn = slug;
-    if (fade) document.startViewTransition(swap).ready.catch(function () {});   // skipped when the next word comes first
-    else swap();
+    // only the entry takes part in the cross-fade (root.wvt in the style), so that the rest of the page is not redrawn
+    if (fade) {
+      root.classList.add('wvt');
+      var vt = document.startViewTransition(swap);
+      vt.ready.catch(function () {});   // skipped when the next word comes first
+      vt.finished.then(function () { if (drawn === slug) root.classList.remove('wvt'); }, function () { root.classList.remove('wvt'); });
+    } else swap();
   }
   var drawn = null;
 
   // the map: every shape takes the colour of the family of its first form, striped when it has two
   var FORMS = {};
-  function paint(fig, svg, forms, x, it) {
+  function paint(fig, svg, forms, x, it, slug) {
     FORMS = forms;
     fig.innerHTML = svg + '<p class="hint">' + bi('tocca una regione per vederne le forme', 'tap a region to see its forms') + '</p>';
     var s = fig.querySelector('svg'), defs = s.querySelector('defs'), places = {};
@@ -229,7 +234,7 @@
       var p = pos[0], l = pos[1], seen = [], txt = [];
       places[k].forEach(function (f) { if (seen.indexOf(f[0]) < 0 && txt.length < 2) { seen.push(f[0]); txt.push(f[1] + (f[2] ? '*' : '')); } });
       var g = document.createElementNS(NS, 'g'), a = l[2];
-      g.setAttribute('class', 'lab'); g.dataset.v = v;
+      g.setAttribute('class', 'lab'); g.dataset.v = v; if (w) g.dataset.w = w;
       if (Math.abs(l[0] - p[0]) + Math.abs(l[1] - p[1]) > 10) {
         var ln = document.createElementNS(NS, 'line');
         ln.setAttribute('x1', p[0]); ln.setAttribute('y1', p[1]);
@@ -244,13 +249,15 @@
     // each region is a button, named with its variety and its forms, that Enter and Space press too; a small
     // dot has a wider invisible circle around it, which is easier to tap (a rect, so that phone() below does not see it)
     s.querySelectorAll('[data-v]').forEach(function (e) {
-      var v = e.dataset.v, fs = forms[v] || [], t = e.querySelector('title');
-      e.addEventListener('click', function () { mark(v); });
+      var v = e.dataset.v, t = e.querySelector('title'), w = v === 'cit' ? (t ? t.textContent : e.dataset.w || null) : null, fs = here(forms[v], w);
+      e.addEventListener('click', function () { mark(v, false, w); });
       if (e.tagName === 'g') return;   // a label: a click marks its variety, the keyboard goes by the regions
       e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button');
       e.setAttribute('aria-label', (VAR[v] ? VAR[v][en() ? 1 : 0] : v) + (t && v === 'cit' ? ' (' + place(t.textContent) + ')' : '') + ': ' +
         (fs.length ? fs.map(function (f) { return f[0]; }).join(', ') : en() ? 'no form in the sources' : 'nessuna forma nelle fonti'));
-      e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); mark(v, true); } });
+      e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); mark(v, true, w); } });
+      // a focused region comes on top of the others, so that its outline is seen whole
+      e.addEventListener('focus', function () { if (window.liftRegion) window.liftRegion(e); });
       if (e.tagName === 'circle') {
         var r = document.createElementNS(NS, 'rect'), cx = +e.getAttribute('cx'), cy = +e.getAttribute('cy');
         r.setAttribute('x', cx - 10); r.setAttribute('y', cy - 10); r.setAttribute('width', 20); r.setAttribute('height', 20); r.setAttribute('rx', 10);
@@ -259,27 +266,31 @@
         e.parentNode.insertBefore(r, e);
       }
     });
-    // on a phone the labels above are hidden and the map is cut to Italy, so that it is not drawn small: the labels of
-    // the phone are laid out again for its width (phone below), and a tap on a region shows all its forms above it
-    var narrow = matchMedia('(max-width: 40rem)'), wide = 0;
+    if (window.rove) window.rove(s);
+    // when the map is narrower than its full width (a phone, a tablet), the labels above would be too small to read:
+    // they are hidden and the map is cut to Italy, the labels of the phone are laid out again for its width (phone
+    // below), and a tap on a region shows all its forms above it
+    var wide = 0;
     var fit = function () {
-      s.setAttribute('viewBox', narrow.matches ? PHONE.join(' ') : s.dataset.view);
-      phone(s, narrow.matches ? places : null);
+      var w = s.getBoundingClientRect().width, small = w > 0 && w < FULL;
+      fig.classList.toggle('ph', small);
+      s.setAttribute('viewBox', small ? PHONE.join(' ') : s.dataset.view);
+      phone(s, small ? places : null, slug);
     };
     s.dataset.view = s.getAttribute('viewBox'); fit(); wide = s.getBoundingClientRect().width;
-    if (narrow.addEventListener) narrow.addEventListener('change', function () { if (s.isConnected) fit(); });
     if (window.ResizeObserver) new ResizeObserver(function () {
       var w = s.getBoundingClientRect().width;
-      if (narrow.matches && Math.abs(w - wide) > 1) { wide = w; fit(); }
+      if (s.isConnected && Math.abs(w - wide) > 1) { wide = w; fit(); }
     }).observe(s);
   }
 
   // the labels of the phone: the first form of each variety ("…" when it has more), at a size readable on the screen,
   // each in the first free place around its region (the sea first) with a line from the region; a label that finds
   // no place without covering another label, a line or the land of another variety is left out, and the tap shows it
-  var PHONE = [-8, -26, 316, 402], GRID = null, RES = 2;
+  var PHONE = [-8, -26, 316, 402], GRID = null, RES = 2, FULL = 735, LAID = {}, MINE = null, ADD = {};
   function grid(s) {
-    // the map drawn once on a canvas, RES cells a unit: in each cell the index of the shape that covers it, or -1
+    // the map drawn once on a canvas, RES cells a unit: in each cell the index of the shape that covers it, or -1;
+    // and the count of the cells with land in each rectangle from the top left corner (a summed-area table)
     if (GRID) return GRID;
     var W = PHONE[2] * RES, H = PHONE[3] * RES, own = new Int16Array(W * H).fill(-1);
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -295,12 +306,59 @@
       var d = cx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
       for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++) if (d[((y - y0) * (x1 - x0) + x - x0) * 4 + 3] > 96) own[y * W + x] = i;
     });
-    return (GRID = { own: own, W: W, H: H });
+    var land = new Uint8Array(s.querySelectorAll('path, circle').length + 1).fill(1); land[0] = 0;
+    return (GRID = { own: own, W: W, H: H, land: table(own, W, H, land, null) });
   }
-  function phone(s, places) {
+  // a summed-area table of the cells whose shape i has on[i + 1] (the sea is -1): t[(j + 1) * (W + 1) + i + 1] counts
+  // those in rows 0..j, columns 0..i
+  function table(own, W, H, on, t) {
+    var W1 = W + 1, j, i, row, k = 0;
+    t = t || new Int32Array(W1 * (H + 1));
+    for (j = 0; j < H; j++) {
+      row = 0;
+      for (i = 0; i < W; i++, k++) { row += on[own[k] + 1]; t[(j + 1) * W1 + i + 1] = t[j * W1 + i + 1] + row; }
+    }
+    return t;
+  }
+  function sum(t, W, i0, i1, j0, j1) {
+    var W1 = W + 1;
+    return t[(j1 + 1) * W1 + i1 + 1] - t[j0 * W1 + i1 + 1] - t[(j1 + 1) * W1 + i0] + t[j0 * W1 + i0];
+  }
+  // c + 3 + 3 + ... (n times), added one by one as the cells were counted before, so that the costs are the same to the last bit
+  function add3(c, n) { var t = ADD[c] || (ADD[c] = [c]); while (t.length <= n) t.push(t[t.length - 1] + 3); return t[n]; }
+  // the labels are laid out after the map is drawn, when the browser is idle, and kept for the word and the width,
+  // so that a change of language draws them again at once
+  function later(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 300 }); else setTimeout(f, 0); }
+  function phone(s, places, slug) {
     s.querySelectorAll('.plab').forEach(function (e) { e.remove(); });
-    var px = s.getBoundingClientRect().width / PHONE[2];
-    if (!places || !px) return;
+    s.removeAttribute('data-laid');
+    var job = s._job = {}, w = s.getBoundingClientRect().width, px = w / PHONE[2];
+    if (!places || !px) { s.dataset.laid = 1; return; }
+    var key = slug + '|' + Math.round(w);
+    if (LAID[key]) { put(s, LAID[key], false); return; }
+    later(function () {
+      if (s._job !== job || !s.isConnected) return;
+      put(s, LAID[key] = layout(s, places, px), true);
+    });
+  }
+  function put(s, lay, fresh) {
+    lay.labs.forEach(function (l) {
+      var g = document.createElementNS(NS, 'g'), tx = document.createElementNS(NS, 'text');
+      g.setAttribute('class', 'plab' + (fresh ? ' new' : '')); g.dataset.v = l.v; g.style.fontSize = lay.fs + 'px'; g.style.strokeWidth = (lay.fs * .3) + 'px';
+      // the line over a thin edge of the colour of the page, so that it shows on every colour of the land
+      [['h', 2.6], ['', 1]].forEach(function (k) {
+        var ln = document.createElementNS(NS, 'line');
+        ln.setAttribute('x1', l.L[0]); ln.setAttribute('y1', l.L[1]); ln.setAttribute('x2', l.L[2]); ln.setAttribute('y2', l.L[3]);
+        if (k[0]) ln.setAttribute('class', k[0]);
+        ln.style.strokeWidth = (k[1] / lay.px) + 'px'; g.appendChild(ln);
+      });
+      tx.setAttribute('x', l.x); tx.setAttribute('y', l.y); tx.textContent = l.txt;
+      g.appendChild(tx); s.appendChild(g);
+      g.addEventListener('click', function () { mark(l.v, false, l.w); });
+    });
+    s.dataset.laid = 1;
+  }
+  function layout(s, places, px) {
     var G = grid(s), shapes = s.querySelectorAll('path, circle'), fs = 9.6 / px, gap = 1.2, items = [];
     var at = function (x, y) {
       var i = Math.floor((x - PHONE[0]) * RES), j = Math.floor((y - PHONE[1]) * RES);
@@ -323,29 +381,43 @@
       fs0.forEach(function (f) { if (seen.indexOf(f[1]) < 0) seen.push(f[1]); });
       var txt = fs0[0][1] + (fs0[0][2] ? '*' : '') + (seen.length > 1 ? '…' : '');
       probe.textContent = txt;
-      items.push({ v: v, p: p, mine: mine, txt: txt, w: probe.getComputedTextLength() || txt.length * fs * .6 });
+      items.push({ v: v, w: w, p: p, mine: mine, txt: txt, w: probe.getComputedTextLength() || txt.length * fs * .6 });
     });
     // the box of a line of text, from its top to its bottom, and the distance from its top to the baseline
     probe.textContent = 'Àg'; var tb = probe.getBBox(), th = tb.height || fs * 1.2, top = tb.height ? -tb.y : fs * .9;
     box.remove();
     // the free places of each label against the map: the label on the sea (or on its own land, which costs more), the
-    // line from the region, which costs little on its own land, more on the sea and most where it crosses another variety
+    // line from the region, which costs little on its own land, more on the sea and most where it crosses another variety;
+    // the cells of land under a label are counted from the summed-area tables of all the land and of its own land
+    var mineT = MINE = MINE || new Int32Array((G.W + 1) * (G.H + 1)), on = new Uint8Array(shapes.length + 1);
     items.forEach(function (it) {
       var c = [], a, r;
+      on.fill(0); Object.keys(it.mine).forEach(function (i) { on[+i + 1] = 1; });
+      table(G.own, G.W, G.H, on, mineT);
       for (a = 0; a < 360; a += 15) for (r = 5; r <= 90; r += r < 20 ? 3 : 6) {
         var ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180), ex = it.p[0] + r * ca, ey = it.p[1] + r * sa;
         var x = ca > .35 ? ex + gap : ca < -.35 ? ex - gap - it.w : ex - it.w / 2;
         var y = sa > .35 ? ey + gap : sa < -.35 ? ey - gap - th : ey - th / 2;
         var R = [x - 1.2, y - .4, it.w + 2.4, th + .8];
         if (R[0] < PHONE[0] + 1 || R[1] < PHONE[1] + 1 || R[0] + R[2] > PHONE[0] + PHONE[2] - 1 || R[1] + R[3] > PHONE[1] + PHONE[3] - 1) continue;
-        var cost = 4 * Math.abs(sa), ok = true, u, q, o;
-        for (u = R[0]; u <= R[0] + R[2] && ok; u += 1 / RES) for (q = R[1]; q <= R[1] + R[3]; q += 1 / RES) {
-          o = at(u, q);
-          if (o === -1) continue;
-          if (!it.mine[o]) { ok = false; break; }
-          cost += 3;
+        var cost = 4 * Math.abs(sa), ok = true, u, q, o, ci = [], cj = [];
+        // the cells the label covers: the columns and rows met in steps of a cell from its corner
+        for (u = R[0]; u <= R[0] + R[2]; u += 1 / RES) ci.push(Math.floor((u - PHONE[0]) * RES));
+        for (q = R[1]; q <= R[1] + R[3]; q += 1 / RES) cj.push(Math.floor((q - PHONE[1]) * RES));
+        var i0 = ci[0], i1 = ci[ci.length - 1], j0 = cj[0], j1 = cj[cj.length - 1];
+        if (i1 - i0 === ci.length - 1 && j1 - j0 === cj.length - 1 && i0 >= 0 && j0 >= 0 && i1 < G.W && j1 < G.H) {
+          var land = sum(G.land, G.W, i0, i1, j0, j1), own = sum(mineT, G.W, i0, i1, j0, j1);
+          if (land !== own) continue;
+          cost = add3(cost, own);
+        } else {
+          for (u = R[0]; u <= R[0] + R[2] && ok; u += 1 / RES) for (q = R[1]; q <= R[1] + R[3]; q += 1 / RES) {
+            o = at(u, q);
+            if (o === -1) continue;
+            if (!it.mine[o]) { ok = false; break; }
+            cost += 3;
+          }
+          if (!ok) continue;
         }
-        if (!ok) continue;
         for (u = 0; u <= r; u += .5) { o = at(it.p[0] + u * ca, it.p[1] + u * sa); cost += it.mine[o] ? .15 : o === -1 ? .5 : 2; }
         // the line ends at the letters, not at the empty top or bottom of the box of the text
         var ly = sa > .35 ? y + top - fs * .72 - .6 : sa < -.35 ? y + top + .6 : y + top - fs * .33;
@@ -386,21 +458,7 @@
         });
       });
     }
-    items.forEach(function (it) {
-      if (!it.at) return;
-      var g = document.createElementNS(NS, 'g'), tx = document.createElementNS(NS, 'text');
-      g.setAttribute('class', 'plab'); g.dataset.v = it.v; g.style.fontSize = fs + 'px'; g.style.strokeWidth = (fs * .3) + 'px';
-      // the line over a thin edge of the colour of the page, so that it shows on every colour of the land
-      [['h', 2.6], ['', 1]].forEach(function (k) {
-        var ln = document.createElementNS(NS, 'line');
-        ln.setAttribute('x1', it.at.L[0]); ln.setAttribute('y1', it.at.L[1]); ln.setAttribute('x2', it.at.L[2]); ln.setAttribute('y2', it.at.L[3]);
-        if (k[0]) ln.setAttribute('class', k[0]);
-        ln.style.strokeWidth = (k[1] / px) + 'px'; g.appendChild(ln);
-      });
-      tx.setAttribute('x', it.at.x); tx.setAttribute('y', it.at.y); tx.textContent = it.txt;
-      g.appendChild(tx); s.appendChild(g);
-      g.addEventListener('click', function () { mark(it.v); });
-    });
+    return { px: px, fs: fs, labs: items.filter(function (it) { return it.at; }).map(function (it) { return { v: it.v, w: it.w, txt: it.txt, x: it.at.x, y: it.at.y, L: it.at.L }; }) };
   }
   // a tap outside the map, or Escape, closes the tooltip; a tap inside it leaves it open, to select its words
   document.addEventListener('click', function (e) {
@@ -411,22 +469,25 @@
   document.addEventListener('keydown', function (e) {
     var t = out && out.querySelector('.wmap .tip');
     if (e.key !== 'Escape' || !t || t.hidden) return;
-    var back = t.contains(document.activeElement) && out.querySelector('.wmap .map [data-v="' + t.dataset.v + '"][tabindex]');
+    var back = t.contains(document.activeElement) && (t._reg || out.querySelector('.wmap .map [data-v="' + t.dataset.v + '"][tabindex]'));
     t.hidden = true; unhide(out);
     if (back) back.focus();
   });
   // a click on a variety of the map marks its row in the forms
-  function mark(v, kb) {
+  // the forms of a variety; for a region of the dialetti mediani (w), those of its place only, as the map paints them
+  function here(fs, w) { return (fs || []).filter(function (f) { return !w || f[2] === w; }); }
+  function mark(v, kb, w) {
     out.querySelectorAll('.sel').forEach(function (e) { e.classList.remove('sel'); });
     out.querySelectorAll('.map [data-v="' + v + '"], .forms tr[data-v="' + v + '"]').forEach(function (e) { e.classList.add('sel'); });
-    if (window.liftRegion) window.liftRegion(out.querySelector('.map path[data-v="' + v + '"]'));
     out.querySelectorAll('.map .lab.on').forEach(function (e) { e.classList.remove('on'); });
     out.querySelectorAll('.map .lab[data-v="' + v + '"]').forEach(function (e) { e.classList.add('on'); });
     var fig = out.querySelector('.wmap'), tip = fig && fig.querySelector('.tip'), reg = fig && fig.querySelector('.map [data-v="' + v + '"]');
+    if (w && fig) [].some.call(fig.querySelectorAll('.map [data-v="cit"]'), function (e) { var t = e.querySelector('title'); if (t && t.textContent === w) { reg = e; return true; } });
     if (!fig || !reg) return;
+    if (window.liftRegion) window.liftRegion(reg);
     if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('role', 'group'); tip.setAttribute('tabindex', '-1'); fig.appendChild(tip); }
-    tip.dataset.v = v;
-    var f = FORMS[v] || [], name = VAR[v] ? bi(esc(VAR[v][0]), esc(VAR[v][1])) : v;
+    tip.dataset.v = v; tip._reg = reg;
+    var f = here(FORMS[v], w), name = (VAR[v] ? bi(esc(VAR[v][0]), esc(VAR[v][1])) : v) + (w ? ' (' + esc(place(w)) + ')' : '');
     tip.innerHTML = '<b>' + name + '</b> ' + (f.length ? f.map(function (x) { var p = play(v, x[0]); return p ? '<span class="nw"><i>' + esc(x[0]) + '</i>' + p + '</span>' : '<i>' + esc(x[0]) + '</i>'; }).join(' · ')
       : '<span class="no">' + bi('nessuna forma nelle fonti', 'no form in the sources') + '</span>');
     var a = fig.getBoundingClientRect(), r = reg.getBoundingClientRect();
@@ -496,11 +557,14 @@
   var MIN = 5, MANY = 150, words = null, pre = null, LIST = {};
   // the lists may show the words of one variety only (VF): v/<code>.json gives their places in the lists by initial
   var wonly = document.getElementById('wonly'), VF = null, VIDX = {};
-  function json(u, none) { return fetch(B + u).then(function (r) { return r.ok ? r.json() : none; }).catch(function () { return none; }); }
-  function vidx(c) { return VIDX[c] || (VIDX[c] = json('v/' + c + '.json', {})); }
+  // a list that is not there is none; one that cannot be fetched (offline) is null, and asked again next time
+  function json(u, none) { return fetch(B + u).then(function (r) { return r.ok ? r.json() : none; }).catch(function () { return null; }); }
+  function vidx(c) { return VIDX[c] || (VIDX[c] = json('v/' + c + '.json', {}).then(function (x) { if (!x) delete VIDX[c]; return x || {}; })); }
+  // the words of letter l; null offline when the list is not saved on the device
   function wordsOf(l) {
     var c = VF;
     return Promise.all([LIST[l] = LIST[l] || json('abc/' + l + '.json', []), c ? vidx(c) : null]).then(function (r) {
+      if (!r[0]) { delete LIST[l]; return null; }
       return c ? (r[1][l] || []).map(function (i) { return r[0][i]; }).filter(Boolean) : r[0];
     });
   }
@@ -521,7 +585,11 @@
     var b = [].filter.call(abc.querySelectorAll('button'), function (x) { return x.textContent === l; })[0], c = VF;
     press(abc, b || null); pre = null;
     if (!b) { words = null; words2(); return Promise.resolve(); }
-    return wordsOf(l).then(function (ws) { if (b.isConnected && b.getAttribute('aria-pressed') === 'true' && c === VF) { words = ws; words2(); } });
+    return wordsOf(l).then(function (ws) {
+      if (!b.isConnected || b.getAttribute('aria-pressed') !== 'true' || c !== VF) return;
+      words = ws; words2();
+      if (!ws) list.innerHTML = '<span class="off">' + bi('Sei offline: le parole di questa lettera non sono ancora salvate sul dispositivo.', 'You are offline: the words of this letter are not saved on this device yet.') + '</span>';
+    });
   }
   function chip() {
     if (!wonly) return;
@@ -606,5 +674,5 @@
       encodeURIComponent(en ? 'Variety:\nWrong form:\nRight form:\nSource, if there is one:\n' : 'Varietà:\nForma sbagliata:\nForma giusta:\nFonte, se c’è:\n');
   }
   // the lists, for the word before and after: the initials and the words of each, of the variety chosen when there is one
-  window.CSD = { show: show, text: text, fix: fix, only: only, n: function () { return now ? now[1] : 0; }, letters: initials, words: wordsOf };
+  window.CSD = { lazy: true, show: show, text: text, fix: fix, only: only, n: function () { return now ? now[1] : 0; }, letters: initials, words: wordsOf };
 })();

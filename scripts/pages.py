@@ -1,6 +1,7 @@
 """One page per variety (siciliano.html, napoletano.html, ...), made from index.html, so that a search
-such as "traduttore siciliano" finds a page about that variety: its own title, description and
-heading, the translator set from Italian to the variety, and the sitemap that lists them.
+such as "traduttore siciliano" finds a page about that variety: its own title, description, heading
+and card for the social networks, the name of the variety over the name of the site, the translator set
+from the variety into Italian (or English), and the sitemap that lists them.
 
     python3 scripts/pages.py
 
@@ -52,7 +53,7 @@ def page(index, slug, code, name, dal, en, other):
     url = SITE + slug
     also = f" ({other})" if other else ""
     title = f"Traduttore {name}–italiano online e gratuito · Vernacvla Italiæ"
-    has_dict = (ROOT / "dict" / f"{code}.json").exists()
+    has_dict = (ROOT / "dict" / code).is_dir()
     conj = f"'{code}'" in re.search(r"var CONJ = \{\}, CONJS = \[(.*?)\]", index).group(1)
     desc = (f"Traduttore automatico gratuito {dal}{also} all’italiano e all’inglese, e viceversa"
             + (", con il dizionario delle parole e le loro fonti." if has_dict else ".")).replace("'", "’")
@@ -66,16 +67,21 @@ def page(index, slug, code, name, dal, en, other):
     p = sub(r'<html lang="en" data-lang="en" data-base="en">', '<html lang="it" data-lang="it" data-base="it">', index)
     p = sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", p)
     p = sub(r'<meta name="description" content="[^"]*">',
-            f'<meta name="description" content="{html.escape(desc)}">\n<link rel="canonical" href="{url}">\n'
-            f'<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">\n'
-            f'<meta property="og:url" content="{url}">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', p)
+            f'<meta name="description" content="{html.escape(desc)}">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', p)
+    # the address and the card of the page when it is shared (Open Graph, read by the other social networks too)
+    p = sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', p)
+    p = sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{html.escape(title)}">', p)
+    p = sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{html.escape(desc)}">', p)
+    p = sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', p)
+    # the name of the variety over the name of the site
+    p = sub(r'<p class="eyebrow">.*?</p>', f'<p class="eyebrow"><span data-l="en">{en}</span><span data-l="it" lang="it">{name.replace("dei ", "")}</span></p>', p)
     p = sub(r'<h2><span data-l="en">Translate</span><span data-l="it" lang="it">Traduci</span></h2>',
             f'<h2><span data-l="en">{en} translator</span><span data-l="it" lang="it">Traduttore {name}</span></h2>', p)
     intro = (f'<p class="pintro" data-l="en">Free machine translation from {en} into Italian and English, and back.{words_en}</p>\n'
              f'<p class="pintro" data-l="it" lang="it">Traduttore automatico gratuito {dal}{also} all’italiano e all’inglese, '
              f'e viceversa.{words}</p>\n').replace("dall'", "dall’")
     p = sub(r'<section id="translate" class="translate">.*?<div class="body">\n', lambda m: m.group(0) + intro, p)
-    p = sub(r"<script>\n", f"<script>\n  var PRESET = '{code}';   // made by scripts/pages.py: the translator starts from Italian into this variety\n", p)
+    p = sub(r"<script>\n", f"<script>\n  var PRESET = '{code}';   // made by scripts/pages.py: the translator starts from this variety\n", p)
     return p
 
 

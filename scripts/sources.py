@@ -75,10 +75,16 @@ IT = {
         "Dialettando.com, poesie e racconti del Centro e della Corsica",
     "Dialettando.com, regional proverbs":
         "Dialettando.com, proverbi regionali",
+    "Dizionario Giaglionese, phrases and proverbs":
+        "Dizionario Giaglionese, frasi e proverbi",
     "Dieli, Sicilian vocabulary and proverbs":
         "Dieli, vocabolario e proverbi siciliani",
     "Espaci Occitan, bilingual site":
         "Espaci Occitan, sito bilingue",
+    "Barba Zachi, vocabulary \"A moda at Punt\"":
+        "Barba Zachi, vocabolario \"A moda at Punt\"",
+    "FineTranslations, Francoprovençal":
+        "FineTranslations, parte francoprovenzale",
     "FineTranslations, Apulian, Salentine and Calabrian pages of the nap_Latn and scn_Latn subsets, with the synthetic English":
         "FineTranslations, pagine pugliesi, salentine e calabresi delle parti nap_Latn e scn_Latn, con l’inglese sintetico",
     "FineTranslations, Neapolitan subset":
@@ -113,10 +119,16 @@ IT = {
         "Memoria di traduzione di Mozilla Pontoon",
     "Mozilla Pontoon translation memory, Friulian":
         "Memoria di traduzione di Mozilla Pontoon, friulano",
+    "MediaWiki messages in Francoprovençal":
+        "Messaggi di MediaWiki in francoprovenzale",
     "Napule de canzone, Neapolitan songs with English and Italian translations":
         "Napule de canzone, canzoni napoletane con le traduzioni in inglese e in italiano",
+    "Nostou patouà, proverbs and sayings of the upper Val Sangone":
+        "Nostou patouà, proverbi e detti dell’alta Val Sangone",
     "PacìMT, Kimi translations":
         "PacìMT, traduzioni di Kimi",
+    "PatoisVdA, Francoprovençal":
+        "PatoisVdA, francoprovenzale",
     "Poeti del Parco e-books":
         "Poeti del Parco, e-book",
     "Poeti del Parco, dialect poems of Campania, Abruzzo and Basilicata with the poet's Italian":
@@ -182,7 +194,7 @@ def short(s):
 def order(html):
     """The rows of the table of the varieties, from the most pairs to the fewest."""
     rows = re.findall(r'^  <tr data-v=.*\n', html, re.M)
-    n = lambda r: int(re.search(r"</td><td>([\d,]+)</td>", r).group(1).replace(",", ""))
+    n = lambda r: int(re.sub(r"\D", "", re.search(r"</td><td>([\d,\u202f]+)</td>", r).group(1)))
     block = "".join(rows)
     assert block in html
     return html.replace(block, "".join(sorted(rows, key=n, reverse=True)))
@@ -233,7 +245,7 @@ def main():
         print(f"{v}: {pairs[v]} pairs, {len(by)} sources", flush=True)
 
     for v, n in pairs.items():
-        html, k = re.subn(rf'(<tr data-v="{v}"[^>]*><td>.*?</td><td>)[\d,]+(</td>)', rf"\g<1>{n:,}\2", html, count=1)
+        html, k = re.subn(rf'(<tr data-v="{v}"[^>]*><td>.*?</td><td>)[\d,\u202f]+(</td>)', lambda m: m.group(1) + f"{n:,}".replace(",", "\u202f") + m.group(2), html, count=1)
         assert k == 1, v
     html = order(html)
     line = "  var SRC = " + json.dumps(src, ensure_ascii=False) + ";"
