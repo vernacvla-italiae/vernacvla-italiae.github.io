@@ -1,0 +1,262 @@
+[
+ [
+  "traduttore",
+  "übarsetzar",
+  "nearest: 0.69 salta al traduttore"
+ ],
+ [
+  "Persone",
+  "Laüt",
+  "nearest: 0.67 presente"
+ ],
+ [
+  "licenze aperte",
+  "offe lizentz",
+  "nearest: 0.49 valli occitane del Piemonte"
+ ],
+ [
+  "testi di interfaccia e traduzioni di Wikipedia",
+  "tèkste vo interfàcia un übarsetzungen vo Wikipedia",
+  "nearest: 0.45 altre traduzioni"
+ ],
+ [
+  "atlante ASIt dell'Università di Padova, le stesse frasi in ogni comune",
+  "atlànt ASIt vodar Universitét vo Padova, di glaichan setz in ìtla kamou",
+  "nearest: 0.45 Università di Padova"
+ ],
+ [
+  "articoli tradotti dagli editori di Wikipedia",
+  "artikl übarsetzt von redaktór vo Wikipedia",
+  "nearest: 0.42 Cancella le traduzioni recenti: restano solo in questo browser"
+ ],
+ [
+  "testi di interfaccia di Mozilla",
+  "tèkste vo interfàcia vo Mozilla",
+  "nearest: 0.44 Fonti dei dizionari"
+ ],
+ [
+  "licenze libere",
+  "fraie lizentz",
+  "nearest: 0.55 in linea"
+ ],
+ [
+  "testi di interfaccia del software libero",
+  "tèkste vo interfàcia vodar fraien software",
+  "nearest: 0.42 valli occitane del Piemonte"
+ ],
+ [
+  "traduzioni di Minecraft",
+  "übarsetzungen vo Minecraft",
+  "nearest: 0.68 traduzioni recenti"
+ ],
+ [
+  "traduttori volontari di Minecraft",
+  "fraiböllege übarsetzar vo Minecraft",
+  "nearest: 0.45 tutte le fonti, con le licenze"
+ ],
+ [
+  "messaggi di interfaccia di MediaWiki",
+  "nåchrichtn vo interfàcia vo MediaWiki",
+  "nearest: 0.42 Dialetti mediani"
+ ],
+ [
+  "volontari di translatewiki.net",
+  "fraiböllege vo translatewiki.net",
+  "nearest: 0.43 Valle dei Mòcheni, Trentino"
+ ],
+ [
+  "Vangelo di Matteo di Bonaparte",
+  "Evangèlio vo Matteo von Bonaparte",
+  "nearest: 0.43 Valle dei Mòcheni, Trentino"
+ ],
+ [
+  "Il miracolo delle noci, nei dialetti",
+  "'Z mirakl vodar nuss, in di dialèkte",
+  "nearest: 0.41 Riconoscimenti"
+ ],
+ [
+  "Parabola del figliol prodigo, nei dialetti",
+  "Di parabula von vorlornen sunn, in di dialèkte",
+  "nearest: 0.39 clicca una parola per il dizionario, o premi Invio sulla traduzione"
+ ],
+ [
+  "rivista bilingue, siciliano e inglese",
+  "zaitschrift in zboa zungen, sitzilianar un inglés",
+  "nearest: 0.43 le lingue native d'Italia"
+ ],
+ [
+  "Inferno in genovese",
+  "Inferno atz genovesar",
+  "nearest: 0.44 infinito"
+ ],
+ [
+  "Quattro varietà, ciascuna col suo token di lingua: Val Badia (53 098 coppie), Gherdëina (25 011), Fassa (24 462) e le altre, di Agordino, Cadore e Val di Non (25 963).",
+  "Viar varietétn, ìtla pitt soin token vo zung: Val Badia (53 098 par), Gherdëina (25 011), Fassa (24 462) un di åndarn, vo Agordino, Cadore un Val di Non (25 963).",
+  "nearest: 0.79 Quattro varietà, ciascuna col suo token di lingua: Val Badia, Gherdëina, Fassa e le altre, di Agordino, Cadore e Val di Non; i punteggi sono dati per ciascuna."
+ ],
+ [
+  "dizionari del Micurá de Rü",
+  "börtarpüachar vo Micurá de Rü",
+  "nearest: 0.42 condizionale"
+ ],
+ [
+  "Pinocchio, statuto di autonomia e altri testi",
+  "Pinocchio, statùtt vodar autonomì un åndre tèkste",
+  "nearest: 0.40 Stati Uniti"
+ ],
+ [
+  "ladino fassano",
+  "ladinar vo Fassa",
+  "nearest: 0.60 ladino"
+ ],
+ [
+  "comunicati stampa in ladino fassano",
+  "prèss-nåchrichtn atz ladinar vo Fassa",
+  "nearest: 0.45 participio passato"
+ ],
+ [
+  "testi di interfaccia dei telefoni",
+  "tèkste vo interfàcia von telefon",
+  "nearest: 0.46 Valle d'Aosta e valli del Piemonte occidentale"
+ ],
+ [
+  "Edoardo Signoroni; lombardo orientale, con traduzioni di Kimi",
+  "Edoardo Signoroni; orientàl lombardar, pitt übarsetzungen vo Kimi",
+  "nearest: 0.42 frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara"
+ ],
+ [
+  "Bibbia piemontese",
+  "Bibia atz piemontesar",
+  "nearest: 0.74 piemontese"
+ ],
+ [
+  "versetto per versetto con la Riveduta del 1927",
+  "vers vor vers pitt dar Riveduta von 1927",
+  "nearest: 0.37 tutte le fonti, con le licenze"
+ ],
+ [
+  "estratte da Wikipedia",
+  "auzgenump vo Wikipedia",
+  "nearest: 0.49 Lettere speciali"
+ ],
+ [
+  "non commerciale",
+  "nèt kommertziàl",
+  "nearest: 0.62 non copiato"
+ ],
+ [
+  "Statuto del Friuli-Venezia Giulia e legge regionale 29/2007",
+  "Statùtt von Friuli-Venezia Giulia un redjonàl gesetz 29/2007",
+  "nearest: 0.36 ↑ torna alle lettere"
+ ],
+ [
+  "Divina Commedia in friulano",
+  "Divina Commedia atz friulanar",
+  "nearest: 0.47 Dialetti mediani"
+ ],
+ [
+  "Bibbia in friulano",
+  "Bibia atz friulanar",
+  "nearest: 0.62 friulano"
+ ],
+ [
+  "canzoni napoletane",
+  "napoletanar liadar",
+  "nearest: 0.64 napoletano"
+ ],
+ [
+  "Basile, con la traduzione di Croce",
+  "Basile, pitt dar übarsetzung vo Croce",
+  "nearest: 0.57 altre traduzioni"
+ ],
+ [
+  "Inferno in napoletano",
+  "Inferno atz napoletanar",
+  "nearest: 0.65 napoletano"
+ ],
+ [
+  "proverbi di Altamura Ieri",
+  "sprüch vo Altamura Ieri",
+  "nearest: 0.50 Altamura, Puglia"
+ ],
+ [
+  "proverbi altamurani",
+  "altamuranar sprüch",
+  "nearest: 0.62 altamurano"
+ ],
+ [
+  "racconti grichi",
+  "stòrdje griko",
+  "nearest: 0.58 fonti principali"
+ ],
+ [
+  "con la traduzione italiana",
+  "pitt dar belesch übarsetzung",
+  "nearest: 0.68 scrivi la traduzione giusta, poi inviala"
+ ],
+ [
+  "Mediano",
+  "Medianar",
+  "nearest: 0.67 Molisano"
+ ],
+ [
+  "Luserna, Trentino",
+  "Lusérn, Trentino",
+  "nearest: 0.57 Valle dei Mòcheni, Trentino"
+ ],
+ [
+  "esempi del dizionario Zimbarbort",
+  "baispil von börtarpuach Zimbarbort",
+  "nearest: 0.55 Fonti dei dizionari"
+ ],
+ [
+  "comunicati stampa in cimbro",
+  "prèss-nåchrichtn atz zimbar",
+  "nearest: 0.45 congiuntivo imperfetto"
+ ],
+ [
+  "comunicati stampa in mòcheno",
+  "prèss-nåchrichtn atz möknar",
+  "nearest: 0.44 congiuntivo imperfetto"
+ ],
+ [
+  "pagine del Bersntoler Kulturinstitut",
+  "saitn vo Bersntoler Kulturinstitut",
+  "nearest: 0.41 valli occitane del Piemonte"
+ ],
+ [
+  "mòcheno e italiano",
+  "möknar un belesch",
+  "nearest: 0.69 in italiano"
+ ],
+ [
+  "fonti",
+  "kuèlln",
+  "nearest: 0.71 Fondatori"
+ ],
+ [
+  "Dove c’è cuore, c’è speranza.",
+  "Bo 'z iz hèrtz, 'z iz hoffnung.",
+  "nearest: 0.43 tutte le fonti, con le licenze"
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora, fra cui il siciliano di Arba Sicula (Climbing the Ladder); il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "An lai modèll übarsetzt zbisnen zboa varietétn vodar tabèll, bele da soin, 'z belesch un 'z inglés: NLLB-200 3.3B, gerichtet afte paralèll tèkste boda soin khent gesåmmlt sin est, zbisnen in åndarn 'z sitzilianar vo Arba Sicula (Climbing the Ladder); dar modèll, soine punkt un soine khennate grentzan soin af Hugging Face. Vor 'z sitzilianar, dar offitziàl übarsetzar, boda khint gehaltet naü, iz Napizia Translate. Dar dianst slaft ai benn niamat 'n nützt, asó di earst übarsetzung mage nemmen sin an minùt.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "solo per la ricerca",
+  "lai vor di nåsüach",
+  "nearest: 0.42 Salento, Puglia"
+ ],
+ [
+  "tutte le fonti",
+  "alle di kuèlln",
+  "nearest: 0.69 Tutte le parole"
+ ],
+ [
+  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà",
+  "NLLB-200 3.3B af ünsarn test, åna un pitt dar adatatziong af alle di varietétn",
+  "older version of chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test"
+ ]
+]

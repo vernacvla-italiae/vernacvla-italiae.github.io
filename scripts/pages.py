@@ -52,7 +52,8 @@ def sub(pattern, new, text):
 def page(index, slug, code, name, dal, en, other):
     url = SITE + slug
     also = f" ({other})" if other else ""
-    title = f"Traduttore {name}–italiano online e gratuito · Vernacvla Italiæ"
+    # "Traduttore siciliano–italiano", "Traduttore dialetti mediani–italiano"
+    title = f"Traduttore {name.removeprefix('dei ')}–italiano online e gratuito · Vernacvla Italiæ"
     has_dict = (ROOT / "dict" / code).is_dir()
     conj = f"'{code}'" in re.search(r"var CONJ = \{\}, CONJS = \[(.*?)\]", index).group(1)
     desc = (f"Traduttore automatico gratuito {dal}{also} all’italiano e all’inglese, e viceversa"
@@ -64,8 +65,7 @@ def page(index, slug, code, name, dal, en, other):
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": f"Traduttore {name} · Vernacvla Italiæ",
           "url": url, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": ["it", "en"],
           "description": desc, "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
-    p = sub(r'<html lang="en" data-lang="en" data-base="en">', '<html lang="it" data-lang="it" data-base="it">', index)
-    p = sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", p)
+    p = sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", index)
     p = sub(r'<meta name="description" content="[^"]*">',
             f'<meta name="description" content="{html.escape(desc)}">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', p)
     # the address and the card of the page when it is shared (Open Graph, read by the other social networks too)
@@ -80,7 +80,8 @@ def page(index, slug, code, name, dal, en, other):
     intro = (f'<p class="pintro" data-l="en">Free machine translation from {en} into Italian and English, and back.{words_en}</p>\n'
              f'<p class="pintro" data-l="it" lang="it">Traduttore automatico gratuito {dal}{also} all’italiano e all’inglese, '
              f'e viceversa.{words}</p>\n').replace("dall'", "dall’")
-    p = sub(r'<section id="translate" class="translate">.*?<div class="body">\n', lambda m: m.group(0) + intro, p)
+    # under the translator, so that on a phone the first screen shows the text to translate
+    p = sub(r'<section id="translate" class="translate">.*?<div class="recent col" id="trecent" hidden></div>\n', lambda m: m.group(0) + intro, p)
     p = sub(r"<script>\n", f"<script>\n  var PRESET = '{code}';   // made by scripts/pages.py: the translator starts from this variety\n", p)
     return p
 

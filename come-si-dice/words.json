@@ -1,5 +1,5 @@
 {
- "_note": "Hand-curated data of come-si-dice; read by scripts/words.py. src: index of dict/sources.json or a key of sources below.",
+ "_note": "Hand-curated data of come-si-dice; read by scripts/words.py. src: a source of dict/sources.json by its folder in the data (its dir, e.g. siciliano/biundi), or a key of sources below.",
  "sources": {
   "rohlfs-vds-1": {
    "title": "Rohlfs, Vocabolario dei dialetti salentini, vol. I (A-M), 1956",
@@ -524,21 +524,21 @@
      {
       "form": "angüria",
       "family": "angurion",
-      "src": 64
+      "src": "piemontese/panlex"
      }
     ],
     "lmo": [
      {
       "form": "inguria",
       "family": "angurion",
-      "src": 37
+      "src": "lombardo/panlex"
      }
     ],
     "lij": [
      {
       "form": "pateca",
       "family": "pateca",
-      "src": 32
+      "src": "ligure/panlex"
      }
     ],
     "vec": [
@@ -546,14 +546,14 @@
       "form": "anguria",
       "family": "angurion",
       "src": [
-       81,
-       91
+       "veneto/angeli-veronese",
+       "veneto/wiktionary-traduzioni"
       ]
      },
      {
       "form": "inguria",
       "family": "angurion",
-      "src": 91
+      "src": "veneto/wiktionary-traduzioni"
      }
     ],
     "fur": [
@@ -561,8 +561,8 @@
       "form": "angurie",
       "family": "angurion",
       "src": [
-       19,
-       22
+       "friulano/panlex",
+       "friulano/wiktionary-traduzioni"
       ]
      }
     ],
@@ -570,12 +570,12 @@
      {
       "form": "anguria",
       "family": "angurion",
-      "src": 25
+      "src": "ladino/apertium-lld-ita"
      },
      {
       "form": "angúria",
       "family": "angurion",
-      "src": 26,
+      "src": "ladino/panlex",
       "where": "Fascia"
      }
     ],
@@ -620,21 +620,21 @@
      {
       "form": "pastecca",
       "family": "pateca",
-      "src": 13
+      "src": "corso/co-wiktionary"
      }
     ],
     "srd": [
      {
       "form": "síndria",
       "family": "sindria",
-      "src": 72
+      "src": "sardo/panlex"
      }
     ],
     "cit": [
      {
       "form": "cucombro",
       "family": "cucumis",
-      "src": 10,
+      "src": "comuni/giangiacomi-anconitano",
       "where": "Marche"
      },
      {
@@ -648,14 +648,14 @@
      {
       "form": "cetróne",
       "family": "citrone",
-      "src": 2
+      "src": "abruzzese/finamore-wikisource"
      }
     ],
     "nap": [
      {
       "form": "mellone d'acqua",
       "family": "melo",
-      "src": 50
+      "src": "napoletano/gusumpaur-botanico"
      },
      {
       "form": "mellone d'acqua",
@@ -666,7 +666,7 @@
      {
       "form": "mellone",
       "family": "melo",
-      "src": 12
+      "src": "comuni/wikibooks-sud"
      }
     ],
     "sal": [
@@ -678,7 +678,7 @@
      {
       "form": "muloni sarginiscu",
       "family": "melo",
-      "src": 69
+      "src": "salentino/pepe-metodico"
      },
      {
       "form": "melune sargeniscu",
@@ -693,14 +693,14 @@
      {
       "form": "muluni d'acqua",
       "family": "melo",
-      "src": 76
+      "src": "siciliano/panlex"
      },
      {
       "form": "cucùmmaru",
       "family": "cucumis",
       "src": [
-       76,
-       79
+       "siciliano/panlex",
+       "siciliano/scn-wiktionary"
       ]
      }
     ],
@@ -736,7 +736,7 @@
      {
       "form": "melóne d'acqua",
       "family": "melo",
-      "src": 4,
+      "src": "calabrese/scerbo-calabro",
       "url": "https://archive.org/details/ScerboDialettoCalabro/page/n113"
      }
     ],
@@ -1006,7 +1006,7 @@
      {
       "form": "doman",
       "family": "demane",
-      "src": 61
+      "src": "piemontese/corso-wikisource"
      }
     ],
     "lmo": [
@@ -1014,16 +1014,16 @@
       "form": "doman",
       "family": "demane",
       "src": [
-       37,
-       40
+       "lombardo/panlex",
+       "lombardo/wiktionary-glosse"
       ]
      },
      {
       "form": "duman",
       "family": "demane",
       "src": [
-       37,
-       40
+       "lombardo/panlex",
+       "lombardo/wiktionary-glosse"
       ]
      }
     ],
@@ -1031,19 +1031,19 @@
      {
       "form": "doman",
       "family": "demane",
-      "src": 32
+      "src": "ligure/panlex"
      }
     ],
     "vec": [
      {
       "form": "domàn",
       "family": "demane",
-      "src": 83
+      "src": "veneto/boerio"
      },
      {
       "form": "doman",
       "family": "demane",
-      "src": 90
+      "src": "veneto/wiktionary-glosse"
      }
     ],
     "fur": [
@@ -1051,8 +1051,8 @@
       "form": "doman",
       "family": "demane",
       "src": [
-       19,
-       21
+       "friulano/panlex",
+       "friulano/wiktionary-glosse"
       ]
      }
     ],
@@ -1061,8 +1061,8 @@
       "form": "doman",
       "family": "demane",
       "src": [
-       25,
-       27
+       "ladino/apertium-lld-ita",
+       "ladino/vll-ladin-leterar"
       ]
      },
      {
@@ -1105,43 +1105,43 @@
      {
       "form": "morgen",
       "family": "morgen",
-      "src": 5
+      "src": "cimbro/schmeller-cimbrisch"
      },
      {
       "form": "mòrng",
       "family": "morgen",
-      "src": 6
+      "src": "cimbro/wiktionary-glosse"
      }
     ],
     "cos": [
      {
       "form": "dumane",
       "family": "demane",
-      "src": 13
+      "src": "corso/co-wiktionary"
      },
      {
       "form": "dumani",
       "family": "demane",
-      "src": 13
+      "src": "corso/co-wiktionary"
      }
     ],
     "srd": [
      {
       "form": "cras",
       "family": "cras",
-      "src": 72
+      "src": "sardo/panlex"
      },
      {
       "form": "crasi",
       "family": "cras",
-      "src": 72
+      "src": "sardo/panlex"
      }
     ],
     "cit": [
      {
       "form": "dimani",
       "family": "demane",
-      "src": 9,
+      "src": "comuni/belli-sonetti",
       "where": "Lazio",
       "url": "https://it.wikisource.org/wiki/Pagina:Sonetti_romaneschi_I.djvu/414"
      },
@@ -1178,12 +1178,12 @@
      {
       "form": "addemeane",
       "family": "demane",
-      "src": 44
+      "src": "molisano/cremonese-agnone"
      },
      {
       "form": "dumane",
       "family": "demane",
-      "src": 12
+      "src": "comuni/wikibooks-sud"
      },
      {
       "form": "craje",
@@ -1196,27 +1196,27 @@
      {
       "form": "dimane",
       "family": "demane",
-      "src": 12
+      "src": "comuni/wikibooks-sud"
      },
      {
       "form": "craje",
       "family": "cras",
       "src": [
-       45,
-       60
+       "napoletano/basile-croce-note",
+       "napoletano/wiktionary-glosse"
       ]
      },
      {
       "form": "crai",
       "family": "cras",
-      "src": 52
+      "src": "napoletano/imbriani-avellinesi"
      }
     ],
     "apu": [
      {
       "form": "créje",
       "family": "cras",
-      "src": 68
+      "src": "pugliese/wiktionary-glosse-tarantino"
      },
      {
       "form": "creja",
@@ -1295,7 +1295,7 @@
      {
       "form": "domane",
       "family": "demane",
-      "src": 4,
+      "src": "calabrese/scerbo-calabro",
       "url": "https://archive.org/details/ScerboDialettoCalabro/page/n54"
      }
     ],
@@ -1303,17 +1303,17 @@
      {
       "form": "dumani",
       "family": "demane",
-      "src": 76
+      "src": "siciliano/panlex"
      },
      {
       "form": "rumani",
       "family": "demane",
-      "src": 76
+      "src": "siciliano/panlex"
      },
      {
       "form": "crai",
       "family": "cras",
-      "src": 80
+      "src": "siciliano/wiktionary-glosse"
      }
     ],
     "grk": [
@@ -1547,47 +1547,47 @@
      {
       "form": "barba",
       "family": "barba",
-      "src": 61
+      "src": "piemontese/corso-wikisource"
      }
     ],
     "lmo": [
      {
       "form": "barba",
       "family": "barba",
-      "src": 37
+      "src": "lombardo/panlex"
      }
     ],
     "lij": [
      {
       "form": "barba",
       "family": "barba",
-      "src": 32
+      "src": "ligure/panlex"
      }
     ],
     "vec": [
      {
       "form": "barba",
       "family": "barba",
-      "src": 82
+      "src": "veneto/bindoni-trevigiano"
      },
      {
       "form": "barbàn",
       "family": "barba",
-      "src": 83
+      "src": "veneto/boerio"
      }
     ],
     "fur": [
      {
       "form": "barbe",
       "family": "barba",
-      "src": 21
+      "src": "friulano/wiktionary-glosse"
      }
     ],
     "lld": [
      {
       "form": "berba",
       "family": "barba",
-      "src": 25
+      "src": "ladino/apertium-lld-ita"
      },
      {
       "form": "berba",
@@ -1601,7 +1601,7 @@
      {
       "form": "barba",
       "family": "barba",
-      "src": 6,
+      "src": "cimbro/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/barba#Cimbrian"
      }
     ],
@@ -1624,38 +1624,38 @@
      {
       "form": "zién",
       "family": "thius",
-      "src": 16
+      "src": "emiliano/wiktionary-glosse"
      },
      {
       "form": "dàdo",
       "family": "dado",
-      "src": 16
+      "src": "emiliano/wiktionary-glosse"
      }
     ],
     "cos": [
      {
       "form": "ziu",
       "family": "thius",
-      "src": 13
+      "src": "corso/co-wiktionary"
      }
     ],
     "srd": [
      {
       "form": "tziu",
       "family": "thius",
-      "src": 72
+      "src": "sardo/panlex"
      },
      {
       "form": "ziu",
       "family": "thius",
-      "src": 72
+      "src": "sardo/panlex"
      }
     ],
     "cit": [
      {
       "form": "zzio",
       "family": "thius",
-      "src": 9,
+      "src": "comuni/belli-sonetti",
       "where": "Lazio",
       "url": "https://it.wikisource.org/wiki/Pagina:Sonetti_romaneschi_IV.djvu/323"
      }
@@ -1664,19 +1664,19 @@
      {
       "form": "zijene",
       "family": "thius",
-      "src": 44
+      "src": "molisano/cremonese-agnone"
      }
     ],
     "nap": [
      {
       "form": "zizìo",
       "family": "thius",
-      "src": 55
+      "src": "napoletano/panlex"
      },
      {
       "form": "vuònculo",
       "family": "avunculus",
-      "src": 60
+      "src": "napoletano/wiktionary-glosse"
      }
     ],
     "apu": [
@@ -1725,7 +1725,7 @@
       "form": "ziànu",
       "family": "thius",
       "src": [
-       4,
+       "calabrese/scerbo-calabro",
        "rohlfs-cal-2"
       ],
       "url": "https://archive.org/details/ScerboDialettoCalabro/page/n167"
@@ -1748,14 +1748,14 @@
      {
       "form": "ziu",
       "family": "thius",
-      "src": 76
+      "src": "siciliano/panlex"
      },
      {
       "form": "zianu",
       "family": "thius",
       "src": [
-       74,
-       76
+       "siciliano/biundi",
+       "siciliano/panlex"
       ]
      }
     ],
@@ -1764,7 +1764,7 @@
       "form": "tio",
       "family": "thius",
       "src": [
-       23,
+       "griko/wiktionary-griko",
        "morosi",
        "rohlfs-vds-2"
       ]
@@ -2171,65 +2171,65 @@
      {
       "form": "padèla",
       "family": "patella",
-      "src": 64
+      "src": "piemontese/panlex"
      },
      {
       "form": "pèila",
       "family": "patella",
-      "src": 62
+      "src": "piemontese/dissionari-wikisource"
      }
     ],
     "lmo": [
      {
       "form": "padela",
       "family": "patella",
-      "src": 35
+      "src": "lombardo/gambini-pavese"
      },
      {
       "form": "padèlla",
       "family": "patella",
-      "src": 37
+      "src": "lombardo/panlex"
      }
     ],
     "lij": [
      {
       "form": "poêla",
       "family": "patella",
-      "src": 32
+      "src": "ligure/panlex"
      },
      {
       "form": "paela",
       "family": "patella",
-      "src": 32
+      "src": "ligure/panlex"
      }
     ],
     "vec": [
      {
       "form": "farsòra",
       "family": "frixoria",
-      "src": 82
+      "src": "veneto/bindoni-trevigiano"
      },
      {
       "form": "fersòra",
       "family": "frixoria",
-      "src": 83
+      "src": "veneto/boerio"
      },
      {
       "form": "paèla",
       "family": "patella",
-      "src": 83
+      "src": "veneto/boerio"
      }
     ],
     "fur": [
      {
       "form": "fersorie",
       "family": "frixoria",
-      "src": 21
+      "src": "friulano/wiktionary-glosse"
      },
      {
       "form": "padiele",
       "family": "patella",
-      "src": 21
+      "src": "friulano/wiktionary-glosse"
      }
     ],
     "lld": [
@@ -2237,7 +2237,7 @@
       "form": "fana",
       "family": "pfanne",
       "src": [
-       25,
+       "ladino/apertium-lld-ita",
        "ald"
       ]
      },
@@ -2253,12 +2253,12 @@
      {
       "form": "fanna",
       "family": "pfanne",
-      "src": 6
+      "src": "cimbro/wiktionary-glosse"
      },
      {
       "form": "fånn",
       "family": "pfanne",
-      "src": 6
+      "src": "cimbro/wiktionary-glosse"
      }
     ],
     "eml": [
@@ -2288,19 +2288,19 @@
      {
       "form": "padèdda",
       "family": "patella",
-      "src": 72
+      "src": "sardo/panlex"
      },
      {
       "form": "sartàghine",
       "family": "sartago",
-      "src": 73
+      "src": "sardo/wiktionary-glosse"
      }
     ],
     "cit": [
      {
       "form": "padella",
       "family": "patella",
-      "src": 9,
+      "src": "comuni/belli-sonetti",
       "where": "Lazio",
       "url": "https://it.wikisource.org/wiki/Pagina:Sonetti_romaneschi_II.djvu/98"
      }
@@ -2332,12 +2332,12 @@
      {
       "form": "sartaina",
       "family": "sartago",
-      "src": 44
+      "src": "molisano/cremonese-agnone"
      },
      {
       "form": "vissaura",
       "family": "frixoria",
-      "src": 44,
+      "src": "molisano/cremonese-agnone",
       "note": {
        "it": "Finamore dà <i>vessaure</i> fra le varianti di <i>ferzóre</i>",
        "en": "Finamore lists <i>vessaure</i> among the variants of <i>ferzóre</i>"
@@ -2348,12 +2348,12 @@
      {
       "form": "tiella",
       "family": "tegella",
-      "src": 45
+      "src": "napoletano/basile-croce-note"
      },
      {
       "form": "sartanio",
       "family": "sartago",
-      "src": 60
+      "src": "napoletano/wiktionary-glosse"
      }
     ],
     "apu": [
@@ -2382,7 +2382,7 @@
       "form": "firsola",
       "family": "frixoria",
       "src": [
-       69,
+       "salentino/pepe-metodico",
        "rohlfs-vds-1"
       ],
       "where": "Brindisi"
@@ -2420,7 +2420,7 @@
      {
       "form": "fressùra",
       "family": "frixoria",
-      "src": 4,
+      "src": "calabrese/scerbo-calabro",
       "url": "https://archive.org/details/ScerboDialettoCalabro/page/n102"
      },
      {
@@ -2451,14 +2451,14 @@
       "form": "padedda",
       "family": "patella",
       "src": [
-       76,
-       80
+       "siciliano/panlex",
+       "siciliano/wiktionary-glosse"
       ]
      },
      {
       "form": "sartànija",
       "family": "sartago",
-      "src": 80
+      "src": "siciliano/wiktionary-glosse"
      },
      {
       "form": "sartàina",
@@ -2469,7 +2469,7 @@
      {
       "form": "tiedda",
       "family": "tegella",
-      "src": 79
+      "src": "siciliano/scn-wiktionary"
      }
     ],
     "grk": [
@@ -2885,59 +2885,59 @@
       "form": "minchia",
       "family": "mentula",
       "src": [
-       76,
-       79
+       "siciliano/panlex",
+       "siciliano/scn-wiktionary"
       ],
       "url": "https://en.wiktionary.org/wiki/minchia#Sicilian"
      },
      {
       "form": "mincia",
       "family": "mentula",
-      "src": 79,
+      "src": "siciliano/scn-wiktionary",
       "where": "Ragusa",
       "url": "https://it.wikipedia.org/wiki/Minchia"
      },
      {
       "form": "minghia",
       "family": "mentula",
-      "src": 79
+      "src": "siciliano/scn-wiktionary"
      },
      {
       "form": "cazzu",
       "family": "cazzo",
       "src": [
-       76,
-       79
+       "siciliano/panlex",
+       "siciliano/scn-wiktionary"
       ]
      },
      {
       "form": "piciolla",
       "family": "picio",
-      "src": 80,
+      "src": "siciliano/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/piciolla#Sicilian"
      },
      {
       "form": "ciolla",
       "family": "picio",
-      "src": 80,
+      "src": "siciliano/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/ciolla#Sicilian"
      },
      {
       "form": "aceddu",
       "family": "aucellus",
-      "src": 79
+      "src": "siciliano/scn-wiktionary"
      },
      {
       "form": "zonna",
       "family": "altri",
-      "src": 80,
+      "src": "siciliano/wiktionary-glosse",
       "where": "Modica, Ispica",
       "url": "https://en.wiktionary.org/wiki/zonna#Sicilian"
      },
      {
       "form": "marruggiu",
       "family": "altri",
-      "src": 80,
+      "src": "siciliano/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/marruggiu#Sicilian"
      }
     ],
@@ -2945,7 +2945,7 @@
      {
       "form": "minchia",
       "family": "mentula",
-      "src": 4
+      "src": "calabrese/scerbo-calabro"
      },
      {
       "form": "piciu",
@@ -3005,7 +3005,7 @@
      {
       "form": "ciola",
       "family": "ciola",
-      "src": 68,
+      "src": "pugliese/wiktionary-glosse-tarantino",
       "where": "Taranto",
       "url": "https://en.wiktionary.org/wiki/ciola#Tarantino"
      }
@@ -3050,14 +3050,14 @@
       "family": "pesce",
       "src": [
        "andreoli",
-       12
+       "comuni/wikibooks-sud"
       ],
       "url": "https://en.wikibooks.org/wiki/Neapolitan/parts_of_the_body"
      },
      {
       "form": "saciccio",
       "family": "altri",
-      "src": 60,
+      "src": "napoletano/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/saciccio#Neapolitan",
       "note": {
        "it": "«salsiccia», in senso figurato",
@@ -3101,14 +3101,14 @@
      {
       "form": "cazzo",
       "family": "cazzo",
-      "src": 9,
+      "src": "comuni/belli-sonetti",
       "where": "Lazio",
       "url": "https://it.wikisource.org/wiki/Sonetti_romaneschi_(1998)/Le_confidenze_de_le_regazze_II"
      },
      {
       "form": "uscello",
       "family": "aucellus",
-      "src": 9,
+      "src": "comuni/belli-sonetti",
       "where": "Lazio",
       "url": "https://it.wikisource.org/wiki/Sonetti_romaneschi_(1998)/Le_confidenze_de_le_regazze_II"
      },
@@ -3132,8 +3132,8 @@
       "form": "cazzu",
       "family": "cazzo",
       "src": [
-       13,
-       14
+       "corso/co-wiktionary",
+       "corso/wiktionary-glosse"
       ]
      },
      {
@@ -3147,13 +3147,13 @@
      {
       "form": "mincra",
       "family": "mentula",
-      "src": 73,
+      "src": "sardo/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/mincra#Sardinian"
      },
      {
       "form": "minca",
       "family": "mentula",
-      "src": 73,
+      "src": "sardo/wiktionary-glosse",
       "where": "logudorese, campidanese",
       "url": "https://en.wiktionary.org/wiki/mincra#Sardinian"
      }
@@ -3170,25 +3170,25 @@
      {
       "form": "cazzo",
       "family": "cazzo",
-      "src": 83,
+      "src": "veneto/boerio",
       "url": "https://archive.org/details/dizionariodeldi00boergoog/page/n160/mode/1up"
      },
      {
       "form": "oxèƚo",
       "family": "aucellus",
-      "src": 90,
+      "src": "veneto/wiktionary-glosse",
       "url": "https://vec.wiktionary.org/wiki/ox%C3%A8%C6%9Ao"
      },
      {
       "form": "bixato",
       "family": "pesce",
-      "src": 90,
+      "src": "veneto/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/bixato#Venetan"
      },
      {
       "form": "téga",
       "family": "altri",
-      "src": 90,
+      "src": "veneto/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/t%C3%A9ga#Venetan"
      }
     ],
@@ -3203,30 +3203,30 @@
      {
       "form": "ciula",
       "family": "ciola",
-      "src": 40,
+      "src": "lombardo/wiktionary-glosse",
       "url": "https://it.wiktionary.org/wiki/ciula"
      },
      {
       "form": "piciu",
       "family": "picio",
-      "src": 40,
+      "src": "lombardo/wiktionary-glosse",
       "url": "https://it.wiktionary.org/wiki/piciu"
      },
      {
       "form": "bigol",
       "family": "bigolo",
-      "src": 37
+      "src": "lombardo/panlex"
      },
      {
       "form": "ulcell",
       "family": "aucellus",
-      "src": 40,
+      "src": "lombardo/wiktionary-glosse",
       "url": "https://it.wiktionary.org/wiki/ulcell"
      },
      {
       "form": "bura",
       "family": "altri",
-      "src": 40,
+      "src": "lombardo/wiktionary-glosse",
       "url": "https://it.wiktionary.org/wiki/bura"
      }
     ],
@@ -3234,18 +3234,18 @@
      {
       "form": "belin",
       "family": "belin",
-      "src": 32
+      "src": "ligure/panlex"
      },
      {
       "form": "belìn",
       "family": "belin",
-      "src": 33,
+      "src": "ligure/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/bel%C3%ACn#Ligurian"
      },
      {
       "form": "zóbbo",
       "family": "altri",
-      "src": 32
+      "src": "ligure/panlex"
      }
     ],
     "pms": [
@@ -3253,7 +3253,7 @@
       "form": "piciu",
       "family": "picio",
       "src": [
-       64
+       "piemontese/panlex"
       ],
       "url": "https://en.wiktionary.org/wiki/piciu#Piedmontese"
      }
@@ -3262,21 +3262,21 @@
      {
       "form": "ozél",
       "family": "aucellus",
-      "src": 16,
+      "src": "emiliano/wiktionary-glosse",
       "where": "Parma",
       "url": "https://en.wiktionary.org/wiki/oz%C3%A9l#Emilian"
      },
      {
       "form": "uṡèl",
       "family": "aucellus",
-      "src": 16,
+      "src": "emiliano/wiktionary-glosse",
       "where": "Bologna",
       "url": "https://en.wiktionary.org/wiki/u%E1%B9%A1%C3%A8l#Emilian"
      },
      {
       "form": "ôca",
       "family": "altri",
-      "src": 16,
+      "src": "emiliano/wiktionary-glosse",
       "where": "Bologna",
       "url": "https://en.wiktionary.org/wiki/%C3%B4ca#Emilian",
       "note": {
@@ -3290,16 +3290,16 @@
       "form": "cazo",
       "family": "cazzo",
       "src": [
-       25,
-       26
+       "ladino/apertium-lld-ita",
+       "ladino/panlex"
       ]
      },
      {
       "form": "bigul",
       "family": "bigolo",
       "src": [
-       25,
-       28
+       "ladino/apertium-lld-ita",
+       "ladino/wiktionary-glosse"
       ],
       "where": "Gherdëina",
       "url": "https://en.wiktionary.org/wiki/bigul#Ladin"
@@ -3307,7 +3307,7 @@
      {
       "form": "vicel",
       "family": "aucellus",
-      "src": 25
+      "src": "ladino/apertium-lld-ita"
      }
     ]
    },
@@ -3579,8 +3579,8 @@
       "form": "sticchiu",
       "family": "sticchio",
       "src": [
-       76,
-       80
+       "siciliano/panlex",
+       "siciliano/wiktionary-glosse"
       ],
       "url": "https://en.wiktionary.org/wiki/sticchiu#Sicilian"
      },
@@ -3588,9 +3588,9 @@
       "form": "pacchiu",
       "family": "altri",
       "src": [
-       76,
-       79,
-       80
+       "siciliano/panlex",
+       "siciliano/scn-wiktionary",
+       "siciliano/wiktionary-glosse"
       ],
       "url": "https://en.wiktionary.org/wiki/pacchiu#Sicilian"
      },
@@ -3598,29 +3598,29 @@
       "form": "cunnu",
       "family": "cunnus",
       "src": [
-       74,
-       76,
-       79
+       "siciliano/biundi",
+       "siciliano/panlex",
+       "siciliano/scn-wiktionary"
       ]
      },
      {
       "form": "fissa",
       "family": "fissa",
-      "src": 80,
+      "src": "siciliano/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/fissa#Sicilian"
      },
      {
       "form": "nnacchiu",
       "family": "altri",
       "src": [
-       74,
-       79
+       "siciliano/biundi",
+       "siciliano/scn-wiktionary"
       ]
      },
      {
       "form": "babbu",
       "family": "altri",
-      "src": 80,
+      "src": "siciliano/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/babbu#Sicilian",
       "note": {
        "it": "anche «sciocco»",
@@ -3630,13 +3630,13 @@
      {
       "form": "baccalaru",
       "family": "altri",
-      "src": 80,
+      "src": "siciliano/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/baccalaru#Sicilian"
      },
      {
       "form": "panaru",
       "family": "altri",
-      "src": 80,
+      "src": "siciliano/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/panaru#Sicilian",
       "note": {
        "it": "anche «paniere»",
@@ -3733,7 +3733,7 @@
       "form": "pucchiacca",
       "family": "pucchiacca",
       "src": [
-       12,
+       "comuni/wikibooks-sud",
        "wk-en"
       ],
       "url": "https://it.wiktionary.org/wiki/pucchiacca"
@@ -3741,15 +3741,15 @@
      {
       "form": "purchiacca",
       "family": "pucchiacca",
-      "src": 60,
+      "src": "napoletano/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/purchiacca#Neapolitan"
      },
      {
       "form": "fessa",
       "family": "fissa",
       "src": [
-       12,
-       60
+       "comuni/wikibooks-sud",
+       "napoletano/wiktionary-glosse"
       ],
       "url": "https://en.wiktionary.org/wiki/fessa#Neapolitan"
      },
@@ -3803,14 +3803,14 @@
      {
       "form": "ciunna",
       "family": "cunnus",
-      "src": 44,
+      "src": "molisano/cremonese-agnone",
       "where": "Agnone",
       "url": "https://archive.org/details/vocabolariodeldi00crem"
      },
      {
       "form": "fregna",
       "family": "fregna",
-      "src": 44,
+      "src": "molisano/cremonese-agnone",
       "where": "Agnone",
       "url": "https://archive.org/details/vocabolariodeldi00crem"
      }
@@ -3843,7 +3843,7 @@
       "family": "fregna",
       "src": [
        "treccani",
-       9
+       "comuni/belli-sonetti"
       ],
       "where": "Lazio",
       "url": "https://www.treccani.it/vocabolario/fregna/"
@@ -3859,7 +3859,7 @@
       "form": "sorca",
       "family": "altri",
       "src": [
-       9,
+       "comuni/belli-sonetti",
        "treccani"
       ],
       "where": "Lazio",
@@ -3868,28 +3868,28 @@
      {
       "form": "fessa",
       "family": "fissa",
-      "src": 9,
+      "src": "comuni/belli-sonetti",
       "where": "Lazio",
       "url": "https://it.wikisource.org/wiki/La_madre_de_le_sante"
      },
      {
       "form": "potta",
       "family": "potta",
-      "src": 9,
+      "src": "comuni/belli-sonetti",
       "where": "Lazio",
       "url": "https://it.wikisource.org/wiki/La_madre_de_le_sante"
      },
      {
       "form": "cunna",
       "family": "cunnus",
-      "src": 9,
+      "src": "comuni/belli-sonetti",
       "where": "Lazio",
       "url": "https://it.wikisource.org/wiki/La_madre_de_le_sante"
      },
      {
       "form": "patacca",
       "family": "altri",
-      "src": 9,
+      "src": "comuni/belli-sonetti",
       "where": "Lazio",
       "url": "https://it.wikisource.org/wiki/La_madre_de_le_sante"
      }
@@ -3908,7 +3908,7 @@
       "form": "chjichja",
       "family": "altri",
       "src": [
-       14,
+       "corso/wiktionary-glosse",
        "infcor"
       ],
       "url": "https://en.wiktionary.org/wiki/chjichja#Corsican"
@@ -3926,7 +3926,7 @@
       "form": "ùdda",
       "family": "altri",
       "src": [
-       72,
+       "sardo/panlex",
        "wp-fica"
       ],
       "where": "campidanese, sassarese",
@@ -3937,15 +3937,15 @@
      {
       "form": "figa",
       "family": "fica",
-      "src": 83,
+      "src": "veneto/boerio",
       "url": "https://it.wiktionary.org/wiki/figa"
      },
      {
       "form": "móna",
       "family": "altri",
       "src": [
-       83,
-       90
+       "veneto/boerio",
+       "veneto/wiktionary-glosse"
       ],
       "url": "https://en.wiktionary.org/wiki/m%C3%B3na#Venetan",
       "note": {
@@ -3956,7 +3956,7 @@
      {
       "form": "pota",
       "family": "potta",
-      "src": 83,
+      "src": "veneto/boerio",
       "url": "https://archive.org/details/dizionariodeldi00boergoog"
      }
     ],
@@ -3964,7 +3964,7 @@
      {
       "form": "figa",
       "family": "fica",
-      "src": 36,
+      "src": "lombardo/monti-comasco",
       "where": "Como",
       "url": "https://archive.org/details/vocabolariodeid00montgoog"
      },
@@ -3972,7 +3972,7 @@
       "form": "pota",
       "family": "potta",
       "src": [
-       36,
+       "lombardo/monti-comasco",
        "wp-fica"
       ],
       "where": "Como",
@@ -3985,7 +3985,7 @@
      {
       "form": "crena",
       "family": "altri",
-      "src": 40,
+      "src": "lombardo/wiktionary-glosse",
       "url": "https://it.wiktionary.org/wiki/crena",
       "note": {
        "it": "anche «fessura»",
@@ -3995,7 +3995,7 @@
      {
       "form": "zanforgna",
       "family": "altri",
-      "src": 40,
+      "src": "lombardo/wiktionary-glosse",
       "url": "https://it.wiktionary.org/wiki/zanforgna",
       "note": {
        "it": "gergale; anche «scacciapensieri»",
@@ -4007,14 +4007,14 @@
      {
       "form": "fìga",
       "family": "fica",
-      "src": 64
+      "src": "piemontese/panlex"
      },
      {
       "form": "ciòrgna",
       "family": "altri",
       "src": [
-       61,
-       64
+       "piemontese/corso-wikisource",
+       "piemontese/panlex"
       ]
      }
     ],
@@ -4023,8 +4023,8 @@
       "form": "móssa",
       "family": "altri",
       "src": [
-       32,
-       33
+       "ligure/panlex",
+       "ligure/wiktionary-glosse"
       ],
       "url": "https://en.wiktionary.org/wiki/m%C3%B3ssa#Ligurian",
       "note": {
@@ -4035,7 +4035,7 @@
      {
       "form": "goèrsa",
       "family": "altri",
-      "src": 33,
+      "src": "ligure/wiktionary-glosse",
       "url": "https://en.wiktionary.org/wiki/go%C3%A8rsa#Ligurian",
       "note": {
        "it": "anche «guercia»",
@@ -4047,12 +4047,12 @@
      {
       "form": "figa",
       "family": "fica",
-      "src": 25
+      "src": "ladino/apertium-lld-ita"
      },
      {
       "form": "natöra",
       "family": "altri",
-      "src": 25,
+      "src": "ladino/apertium-lld-ita",
       "note": {
        "it": "«natura»",
        "en": "“nature”"

@@ -4,13 +4,13 @@ word with come-si-dice/csd.js: nothing here writes HTML.
     python3 scripts/words.py            # writes the data
     python3 scripts/words.py --check    # only checks it
 
-The four words of come-si-dice/words.json are written by hand: every form has its source (an index of
-dict/sources.json, or the key of a source listed in words.json itself), every family its etymon with
-the page that gives it, and every variety without a form says what was searched. Forms whose source is
-for research only are shown with an asterisk; --public leaves them out. Every other Italian headword of
-the reverse dictionaries (dict/*.rev.json) comes from scripts/autowords.py, with its forms grouped by
-likeness of spelling and no etymology; a hand-made word wins over the automatic one of the same
-headword. Written: d/<xx>.json (the words, by the first two letters of their slug), q/<xx>.json (the
+The four words of come-si-dice/words.json are written by hand: every form has its source (a source of
+dict/sources.json by its folder in the data, or the key of a source listed in words.json itself), every
+family its etymon with the page that gives it, and every variety without a form says what was searched.
+Forms whose source is for research only are shown with an asterisk; --public leaves them out. Every other
+Italian headword of the reverse dictionaries (dict/*.rev.json) comes from scripts/autowords.py, with its
+forms grouped by likeness of spelling and no etymology; a hand-made word wins over the automatic one of the
+same headword. Written: d/<xx>.json (the words, by the first two letters of their slug), q/<xx>.json (the
 index of the search, by the first two letters of what is searched), abc/<x>.json (the words of at least
 two varieties, by initial), v/<code>.json (for each variety, the places in abc/<x>.json of its words),
 rand.json (the slugs of the words of at least 10 varieties, for a random word), meta.json (varieties,
@@ -184,6 +184,15 @@ class Data:
         self.lsources = self.raw["sources"]
         self.public = public
         self.words = self.raw["words"]
+        # a source of dict/sources.json is written by its folder in the data (siciliano/biundi), which a new
+        # folder does not shift, and read here as its index
+        at = {s["dir"]: i for i, s in enumerate(self.dsources)}
+        ref = lambda r: at[r] if isinstance(r, str) and "/" in r else r
+        for w in self.words:
+            for fs in w["forms"].values():
+                for f in fs:
+                    if "src" in f:
+                        f["src"] = [ref(r) for r in f["src"]] if isinstance(f["src"], list) else ref(f["src"])
 
     def source(self, ref):
         return self.dsources[ref] if isinstance(ref, int) else self.lsources[ref]

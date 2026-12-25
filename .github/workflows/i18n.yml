@@ -1,27 +1,34 @@
-# Translate the page again with the current models, so that it follows them as they change.
+# Translate the page into its varieties with the current models: on a push only the strings missing from
+# i18n/<lang>.json, every week all of them again, so that the page follows the models as they change.
 name: i18n
 on:
   schedule:
     - cron: "17 4 * * 1"
   workflow_dispatch:
   push:
-    paths: [index.html, come-si-dice/csd.js, scripts/i18n.py, scripts/pages.py]
+    paths: [index.html, scripts/i18n.py]
 permissions:
   contents: write
+# one run at a time: a new push stops the run still going, whose strings the new one translates
+concurrency:
+  group: i18n
+  cancel-in-progress: true
 jobs:
   translate:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
-      # on a push only the strings the page did not have are translated; the weekly run redoes them all
-      - run: |
-          for l in $(python3 -c "import re; s = open('index.html').read(); print(*re.findall(r\"'([a-z_]+)'\", re.search(r'var SITE = \{\};\s*\[(.*?)\]', s, re.S).group(1)))"); do
-            python3 scripts/i18n.py $l ${{ github.event_name == 'push' && '--new' || '' }}
-          done
-      # the page of each variety is a copy of index.html: made again after every change
-      - run: python3 scripts/pages.py
+      - run: python3 scripts/i18n.py all ${{ github.event_name == 'push' && '--new' || '' }}
+      # only the translations are committed, on top of whatever was pushed meanwhile
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add i18n index.html *.html sitemap.xml
-          git diff --cached --quiet || (git commit -m "Translations from the current models, and the pages of the varieties" && git push)
+          git add i18n
+          git diff --cached --quiet && exit 0
+          git commit -m "Translations of the page from the current models"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done
+          exit 1

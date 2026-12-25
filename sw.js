@@ -4,13 +4,14 @@
    seen whole as soon as it is published; the copy kept is used only offline. The words (d/), the search (q/)
    and the dictionaries (dict/, one file per initial) are kept as they are opened (those of padella, the
    word the page opens on, at once, so that a first visit opens offline too), shown from the cache and refreshed
-   in the background, also past the cache of the browser. A page of a variety never opened, offline, gets a short page
-   that says so. The translator (run.app) and every other site are left alone, except the fonts of Google, kept
+   in the background, also past the cache of the browser. What a first visit loaded before this worker took the
+   page over (the page itself, a page of a variety too, and the words it opened on) is sent here by the page and kept
+   the same way. A page of a variety never opened, offline, gets a short page that says so. The translator (run.app) and every other site are left alone, except the fonts of Google, kept
    only when their answer can be read (the stylesheet and the font files the page asks for); the recordings of
    the forms, on Wikimedia Commons, are not kept, so that the cache does not grow with every one listened to.
    Bump V when the code of How to say it or the shape of its data change: the caches of the old version are
    then deleted. */
-var V = '4', SHELL = 'shell-' + V, RUN = 'run-' + V;
+var V = '5', SHELL = 'shell-' + V, RUN = 'run-' + V;
 var PRE = ['./', 'come-si-dice/csd.js', 'come-si-dice/meta.json', 'come-si-dice/map.svg', 'come-si-dice/rand.json',
            'come-si-dice/d/pa.json', 'come-si-dice/q/pa.json', 'logo/mark.svg', 'logo/icon-192.png', 'manifest.webmanifest'];
 // the files that go together with the page and the code: from the network first
@@ -38,6 +39,22 @@ function keep(name, r, res) {
     return (u.search && u.origin === location.origin ? c.delete(r, { ignoreSearch: true }) : Promise.resolve()).then(function () { return c.put(r, copy); });
   });
 }
+
+// the files of the site that a page loaded before this worker controlled it (the page itself, its words, ...): kept in the
+// cache where their own requests would have put them, unless a copy is there already
+self.addEventListener('message', function (e) {
+  var urls = e.data && e.data.keep;
+  if (!Array.isArray(urls)) return;
+  e.waitUntil(Promise.all(urls.map(function (u) {
+    var url = new URL(u, location.href);
+    if (url.origin !== location.origin || /\/sw\.js$/.test(url.pathname)) return null;
+    url.hash = '';
+    var r = new Request(url.href), name = /\/come-si-dice\/(d|q)\/|\/dict\/|\/i18n\/|\/conj\//.test(url.pathname) ? RUN : SHELL;
+    return caches.match(r).then(function (hit) {
+      if (!hit) return fetch(r, { cache: 'no-cache' }).then(function (res) { return keep(name, r, res); });
+    }).catch(function () {});
+  })));
+});
 
 // the network first, past the cache of the browser; offline, the copy kept in any of the caches
 function first(e, name) {

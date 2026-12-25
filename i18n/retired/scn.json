@@ -1,0 +1,22 @@
+[
+ [
+  "raccolta dati",
+  "ricota di dati",
+  "nearest: 0.60 ascolta"
+ ],
+ [
+  "rivista bilingue, siciliano e inglese",
+  "rivista bilingui, sicilianu e nglisi",
+  "nearest: 0.43 le lingue native d'Italia"
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora, fra cui il siciliano di Arba Sicula (Climbing the Ladder); il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "Un sulu modellu traduci tra qualunchi dui dî varietà ntâ tavula, talianu e nglisi: NLLB-200 3.3B adattatu ê testi parallelli ricugghiuti finu a ora, tra cui lu sicilianu di Arba Sicula (Climbing the Ladder), lu modellu, li sò punteggi e li sò limiti canusciuti sunnu supra Hugging Face. Pû sicilianu, lu tradutturi officiali, mantinutu agghiurnatu, è Napizia Translate. Lu sirvizziu dormi quannu nuddu l'usa, quinni la prima traduzzioni pò richiediri finu a un minutu.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "tutte le fonti",
+  "tutti li fonti",
+  "nearest: 0.69 Tutte le parole"
+ ]
+]

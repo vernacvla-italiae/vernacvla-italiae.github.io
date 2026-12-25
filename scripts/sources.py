@@ -47,6 +47,8 @@ IT = {
         "ARLeF, comunicati e notizie in friulano e in italiano",
     "AThEME Verona-Trento Corpus, transcriptions of the syntactic questionnaire":
         "AThEME Verona-Trento Corpus, trascrizioni del questionario sintattico",
+    "Baudelaire, Les Fleurs du mal, in Piedmontese":
+        "Baudelaire, Les Fleurs du mal, in piemontese",
     "Bersntoler Kulturinstitut / Istituto Culturale Mòcheno, site pages":
         "Bersntoler Kulturinstitut / Istituto Culturale Mòcheno, pagine del sito",
     "Bonaffini, trilingual books":
@@ -67,6 +69,8 @@ IT = {
         "Comun general de Fascia, contenuti del sito in ladino fassano e in italiano",
     "Comunità Montana del Pinerolese, bilingual booklets":
         "Comunità Montana del Pinerolese, opuscoli bilingui",
+    "De Franchi, Molière in Genoese":
+        "De Franchi, Molière in genovese",
     "Dialettando.com, poems and tales of Apulia and Calabria":
         "Dialettando.com, poesie e racconti di Puglia e Calabria",
     "Dialettando.com, poems and tales of Campania, Abruzzo, Molise and Basilicata":
@@ -99,10 +103,18 @@ IT = {
         "Franco Artese, proverbi e canti calabresi di Crucoli con l’italiano",
     "Friulian Bible 1997":
         "Bibbia friulana 1997",
+    "GotQuestions.org, Neapolitan pages with their Italian and English versions":
+        "GotQuestions.org, pagine napoletane con le loro versioni italiana e inglese",
     "Griko-Italian narrative corpus":
         "Corpus narrativo griko-italiano",
+    "LFSAG, Griko of Calimera answering the ALI questionnaire":
+        "LFSAG, il griko di Calimera nelle risposte al questionario dell’ALI",
+    "LFSAG, Griko proverbs of Calimera and Sternatia":
+        "LFSAG, proverbi grichi di Calimera e Sternatia",
     "La Bibia piemontèisa, aligned by verse with the Riveduta":
         "La Bibia piemontèisa, allineata per versetti con la Riveduta",
+    "Manuale di conversazione, Sardinian dialogues with their Italian translation":
+        "Manuale di conversazione, dialoghi sardi con la loro traduzione italiana",
     "MediaWiki and translatewiki messages in Tarantino":
         "Messaggi di MediaWiki e translatewiki in tarantino",
     "MediaWiki interface messages":
@@ -133,6 +145,8 @@ IT = {
         "Poeti del Parco, e-book",
     "Poeti del Parco, dialect poems of Campania, Abruzzo and Basilicata with the poet's Italian":
         "Poeti del Parco, poesie dialettali di Campania, Abruzzo e Basilicata con l’italiano del poeta",
+    "Ponzio, Qohélet in the Salentine of San Pietro Vernotico":
+        "Ponzio, il Qohélet nel salentino di San Pietro Vernotico",
     "Proverbs of Altamura Ieri":
         "Proverbi di Altamura Ieri",
     "Proverbs of Altamura, Vito Barone":
@@ -141,6 +155,8 @@ IT = {
         "Comunicati della Provincia di Trento in cimbro",
     "Provincia di Trento press releases in Mòcheno":
         "Comunicati della Provincia di Trento in mòcheno",
+    "Stalder 1819, Prodigal Son in the Lombard dialects of Ticino and Bregaglia":
+        "Stalder 1819, il figliol prodigo nei dialetti lombardi del Ticino e della Bregaglia",
     "Verses of traditional Neapolitan songs with the Italian translation of napoligrafia.it, from efederici/mt_nap_it":
         "Versi di canzoni napoletane tradizionali con la traduzione italiana di napoligrafia.it, da efederici/mt_nap_it",
     "Weblate and Pontoon interface strings":
@@ -151,6 +167,12 @@ IT = {
         "Wikiquote, proverbi regionali",
     "Wikiquote, sayings of Apulia and Calabria":
         "Wikiquote, detti di Puglia e Calabria",
+    "Wiktionary translation tables, Corsican":
+        "Wiktionary, tabelle delle traduzioni, corso",
+    "Wiktionary translation tables, Emilian and Romagnol":
+        "Wiktionary, tabelle delle traduzioni, emiliano e romagnolo",
+    "Wiktionary translation tables, Neapolitan":
+        "Wiktionary, tabelle delle traduzioni, napoletano",
     "Wiktionary usage examples, Cimbrian":
         "Wiktionary, esempi d’uso in cimbro",
     "Wiktionary, Emilian and Romagnol headwords with their glosses":
@@ -159,6 +181,8 @@ IT = {
         "Zimbarbort, cimbro",
     "it.wikipedia, examples and quotations in Venetian, Friulian, Ladin, Cimbrian and Mòcheno":
         "it.wikipedia, esempi e citazioni in veneto, friulano, ladino, cimbro e mòcheno",
+    "it.wikiquote, Neapolitan quotations with the Italian of the footnotes":
+        "it.wikiquote, citazioni napoletane con l’italiano delle note",
     "pms-wiki-mined, from Wikipedia":
         "pms-wiki-mined, da Wikipedia",
 }

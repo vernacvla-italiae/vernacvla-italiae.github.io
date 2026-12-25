@@ -1,0 +1,77 @@
+[
+ [
+  "testi di interfaccia di Mozilla",
+  "tescj di interface di Mozilla",
+  "nearest: 0.44 Fonti dei dizionari"
+ ],
+ [
+  "testi di interfaccia del software libero",
+  "tescj di interface dal software libar",
+  "nearest: 0.42 valli occitane del Piemonte"
+ ],
+ [
+  "Vangelo di Matteo di Bonaparte",
+  "Vanzeli di Matieu di Bonaparte",
+  "nearest: 0.43 Valle dei Mòcheni, Trentino"
+ ],
+ [
+  "Parabola del figliol prodigo, nei dialetti",
+  "Parabule dal fi prodic, tai dialets",
+  "nearest: 0.39 clicca una parola per il dizionario, o premi Invio sulla traduzione"
+ ],
+ [
+  "rivista bilingue, siciliano e inglese",
+  "riviste bilengâl, sicilian e inglês",
+  "nearest: 0.43 le lingue native d'Italia"
+ ],
+ [
+  "dizionari del Micurá de Rü",
+  "dizionaris dal Micurá de Rü",
+  "nearest: 0.42 condizionale"
+ ],
+ [
+  "comunicati stampa in ladino fassano",
+  "comunicâts di stampe in ladin fassan",
+  "nearest: 0.45 participio passato"
+ ],
+ [
+  "Bibbia piemontese",
+  "Bibie piemontese",
+  "nearest: 0.74 piemontese"
+ ],
+ [
+  "estratte da Wikipedia",
+  "gjavadis fûr di Wikipedia",
+  "nearest: 0.49 Lettere speciali"
+ ],
+ [
+  "Statuto del Friuli-Venezia Giulia e legge regionale 29/2007",
+  "Statût dal Friûl-Vignesie Julie e leç regjonâl 29/2007",
+  "nearest: 0.36 ↑ torna alle lettere"
+ ],
+ [
+  "Basile, con la traduzione di Croce",
+  "Basile, cu la traduzion di Croce",
+  "nearest: 0.57 altre traduzioni"
+ ],
+ [
+  "racconti grichi",
+  "contis grics",
+  "nearest: 0.58 fonti principali"
+ ],
+ [
+  "con la traduzione italiana",
+  "cu la traduzion taliane",
+  "nearest: 0.68 scrivi la traduzione giusta, poi inviala"
+ ],
+ [
+  "comunicati stampa in cimbro",
+  "comunicâts di stampe in cimbri",
+  "nearest: 0.45 congiuntivo imperfetto"
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora, fra cui il siciliano di Arba Sicula (Climbing the Ladder); il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "Un sôl model al tradûs fra dôs varietâts cualsisei de tabele, il talian e l'inglês: NLLB-200 3.3B adatât ai tescj paralêi cjapâts sù fin cumò, tra i quai il sicilian di Arba Sicula (Climbing the Ladder); il model, i siei ponts e i siei limits cognossûts a son su Hugging Face. Pal sicilian, il tradutôr uficiâl, tignût inzornât, al è Napizia Translate. Il servizi si indurmidìs cuant che nissun lu dopre, duncje la prime traduzion e pues domandâ fin a un minût.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ]
+]

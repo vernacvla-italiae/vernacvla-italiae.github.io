@@ -2,7 +2,9 @@
 word, lowercase and without accents, to its entries [headword, gloss, pivot language, source], one file for
 the words of each initial (_ for the others),
 dict/<lang>.rev.json maps an Italian or English word to the entries whose gloss it is (for a translation
-from the variety), and dict/sources.json lists the sources (title, url, license). Only the lexicons whose
+from the variety), and dict/sources.json lists the sources (title, url, license, and dir, the folder in the
+data, by which scripts/autowords.py and come-si-dice/words.json name a source, since a new folder shifts the
+indices). Only the lexicons whose
 license lets them be published are read (public domain, CC0, GPL, and CC BY in all its forms, the
 non-commercial ones too, which a site without commerce that credits each source may publish); those for
 research only are left out, and so are those whose sample was too noisy (NOISY). The words that the
@@ -87,7 +89,7 @@ def initial(k):
 
 def shard(out, lang, w):
     """dict/<lang>/<letter>.json, the entries of the words that start with that letter, so that the page
-    downloads only the part of the dictionary it needs."""
+    downloads only the part of the dictionary it needs, and dict/<lang>/index.json, the list of the letters."""
     d = out / lang
     d.mkdir(exist_ok=True)
     for f in d.glob("*.json"):
@@ -97,6 +99,8 @@ def shard(out, lang, w):
         parts[initial(k)][k] = e
     for c, part in parts.items():
         (d / f"{c}.json").write_text(json.dumps(part, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # the initials that have a file, so that the page does not ask for one that is not there
+    (d / "index.json").write_text(json.dumps(sorted(parts)), encoding="utf-8")
 
 
 def main():
@@ -117,7 +121,7 @@ def main():
         if not rows:
             continue
         src = len(sources)
-        sources.append({"title": info[0], "url": info[1], "license": "public domain" if re.search("public domain", info[2], re.I) and not re.search("CC", info[2].split(";")[0]) else re.split(r" \(|;|, ", info[2])[0].rstrip(".")})
+        sources.append({"title": info[0], "url": info[1], "license": "public domain" if re.search("public domain", info[2], re.I) and not re.search("CC", info[2].split(";")[0]) else re.split(r" \(|;|, ", info[2])[0].rstrip("."), "dir": f"{d.parent.name}/{d.name}"})
         for r in rows:
             add(r, src)
         lower = sum(r["text"][:1].islower() for r in rows) > len(rows) / 2   # headwords in lowercase

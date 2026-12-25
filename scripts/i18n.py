@@ -2,16 +2,18 @@
 the page can be read in each of them and follows the model as it changes.
 
     python3 scripts/i18n.py scn [--new]
+    python3 scripts/i18n.py all [--new]     (every variety of the page)
 
 The text of every element marked data-l="it" (and every Italian string of the script: the map
 cards, written as L('en', 'it'), the strings passed to T(), the messages of flash(), written as
 ['en', 'it'], and the names of the tenses of the conjugator) is sent to the translator, and i18n/<lang>.json maps it
 to its translation. A reader's correction goes in i18n/overrides/<lang>.json, which the page
-applies over the automatic one; this script never touches it. A translation that loops (the same words
-three times in a row, more repeated groups of three words than the Italian has, or a text much longer
-than the Italian) is left out, and the page keeps the Italian there. For the varieties in REVIEWED, whose
-automatic translation of the interface is not reliable yet, the page shows only the corrected strings and
-the Italian elsewhere: this script writes no automatic translation for them.
+applies over the automatic one; this script never touches it, and never sends the strings it corrects. A
+translation that loops (the same words three times in a row, more repeated groups of three words than the
+Italian has, or a text much longer than the Italian) is written as the Italian itself, and the page keeps
+the Italian there. For the varieties in REVIEWED, whose automatic translation of the interface is not
+reliable yet, the page shows only the corrected strings and the Italian elsewhere: this script sends nothing
+to the translator for them and writes no automatic translation.
 """
 import html
 import json
@@ -123,24 +125,48 @@ def keep_form(src, tgt):
     return lead + tgt + trail
 
 
-def main():
-    lang = sys.argv[1]
+def site():
+    """The varieties the page is translated into, as the script of index.html lists them (var SITE)."""
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    return re.findall(r"'([a-z_]+)'", re.search(r"var SITE = \{\};\s*\[(.*?)\]", page, re.S).group(1))
+
+
+def one(lang, strings, new):
+    """Write i18n/<lang>.json and give the number of strings sent to the translator."""
     out = ROOT / "i18n" / f"{lang}.json"
     out.parent.mkdir(exist_ok=True)
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
-    # --new (on a push): keep the translations already made and translate only the strings the page did
-    # not have; without it (the weekly run) every string is translated again by the model served.
-    # A reader's correction is in i18n/overrides/ and holds in both cases
-    keep = old if "--new" in sys.argv else {}
-    strings = {}
+    over = ROOT / "i18n" / "overrides" / f"{lang}.json"
+    fixed = json.loads(over.read_text(encoding="utf-8")) if over.exists() else {}
+    # --new: keep the translations already made and translate only the strings missing from the file; without it
+    # every string is translated again by the model served. A string corrected by a reader (i18n/overrides/) is
+    # never sent, since the page shows the correction; for the varieties in REVIEWED nothing is sent at all
+    keep = old if new else {}
+    result, calls = {}, 0
     if lang not in REVIEWED:
-        for t in texts((ROOT / "index.html").read_text(encoding="utf-8")):
-            y = keep[t] if t in keep else keep_form(t, translate(t, lang))
-            if not loops(t, y):
-                strings[t] = y
-    if strings != old:
-        out.write_text(json.dumps(strings, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{lang}: {len(strings)} strings, {'changed' if strings != old else 'unchanged'}")
+        for t in strings:
+            if t in fixed:
+                continue
+            if t in keep:
+                result[t] = keep[t]
+                continue
+            y = keep_form(t, translate(t, lang))
+            calls += 1
+            # a translation caught in a loop is kept as the Italian itself, which the page shows as Italian, so that
+            # the next push does not ask for it again (the weekly run does)
+            result[t] = t if loops(t, y) else y
+    if result != old:
+        out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{lang}: {len(result)} strings, {calls} sent to the translator, {'changed' if result != old else 'unchanged'}")
+    return calls
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    langs = site() if args == ["all"] else args
+    strings = texts((ROOT / "index.html").read_text(encoding="utf-8"))
+    calls = sum(one(lang, strings, "--new" in sys.argv) for lang in langs)
+    print(calls, "strings sent to the translator")
 
 
 if __name__ == "__main__":

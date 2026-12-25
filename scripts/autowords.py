@@ -24,12 +24,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LEX = json.loads((Path(__file__).resolve().parent / "autowords-lexicon.json").read_text(encoding="utf-8"))
+# the sources of dict/sources.json by their folder in the data (dir), since a new folder shifts the indices
+SRC = {x["dir"]: i for i, x in enumerate(json.loads((ROOT / "dict" / "sources.json").read_text(encoding="utf-8")))}
+def idx(dirs):
+    return {SRC[d] for d in dirs}
+BIUNDI = SRC["siciliano/biundi"]
 # the files of one variety on the map
 MERGE = {"lld_fassan": "lld", "lld_gherd": "lld", "lld_misc": "lld", "lmo_east": "lmo"}
 # varieties without a shape on the map of the site
 SKIP = {"frp"}
 # the region of the Central Italian dialects that each source of dict/cit.rev.json describes
-CIT_WHERE = {9: "Lazio", 10: "Marche", 11: "Lazio"}
+CIT_WHERE = {SRC[d]: where for d, where in {"comuni/belli-sonetti": "Lazio", "comuni/giangiacomi-anconitano": "Marche", "comuni/romanesco-glosse": "Lazio"}.items()}
 KEEP_CASE = {"cim"}  # Cimbrian writes its nouns with a capital, as German does
 
 HEAD = re.compile(r"[a-zàèéìíòóù]+(?:-[a-zàèéìíòóù]+)*")   # one word: no space, no elision
@@ -50,7 +55,7 @@ RENAME = LEX["rename"]                                       # nobilita -> nobil
 ROUTE = {tuple(k.split("|")): v for k, v in LEX["route"].items()}
 # forms that a source of dict/sources.json gives for a headword and that its dictionary leaves out (a form
 # misread by the OCR, one its converter drops, a gloss in English only): [headword, variety, form, source, where]
-ADD = LEX["add"]
+ADD = [[k, code, f, SRC[src], where] for k, code, f, src, where in LEX["add"]]
 
 # errors of the dictionaries found by reading the pages: (headword, variety, form)
 BAD = {("arme", "scn", "giacca"), ("andare", "lmo", "dio"), ("uno", "lmo", "giu"), ("pane", "vec", "urto"),
@@ -112,12 +117,12 @@ PREPOSITIONS = {"de", "di", "da", "a", "in", "cu", "cun", "con", "cum", "pe", "p
 AUXILIARIES = {"esser", "essere", "aver", "avere", "aveir", "eser", "esar", "essiri", "aviri", "avire", "ave", "have"}
 # sources whose forms come from OCR or from glossaries that often shift a line: a lone Italian word
 # that only one of them gives, unlike the headword, is taken for an error
-OCR = {9, 82, 83, 84, 38, 39, 31, 25, 27, 86, 19, 26, 32, 37, 55, 64, 72, 76, 88}
+OCR = idx({"comuni/belli-sonetti", "veneto/bindoni-trevigiano", "veneto/boerio", "veneto/boerio-indice", "lombardo/peri", "lombardo/samarani-cremasco", "ligure/paganini-domestico", "ladino/apertium-lld-ita", "ladino/vll-ladin-leterar", "veneto/kosovitz-bozze", "friulano/panlex", "ladino/panlex", "ligure/panlex", "lombardo/panlex", "napoletano/panlex", "piemontese/panlex", "sardo/panlex", "siciliano/panlex", "veneto/panlex"})
 # varieties of a headword that make it a common Italian word for common_words(); 0 leaves the filter
 # off: on a sample of 30 of its drops, 18 to 21 were right forms (dialect words spelled as an Italian
 # synonym: ombra for rezzo, corno for nulla), so only the errors listed in BAD are left out
 COMMON = 0
-PANLEX = {19, 26, 32, 37, 55, 64, 72, 76, 88}
+PANLEX = idx({"friulano/panlex", "ladino/panlex", "ligure/panlex", "lombardo/panlex", "napoletano/panlex", "piemontese/panlex", "sardo/panlex", "siciliano/panlex", "veneto/panlex"})
 CONSONANT_RUN = re.compile(r"[bcdfgklmnpqrstvwxzçčšžłß]{4,}")
 # PanLex read in the wrong code page: dromedŕriu is dromedàriu
 MOJIBAKE = re.compile(r"[ŕňěůĺ]")
@@ -306,7 +311,7 @@ def load():
                     raw[k][code].setdefault(f, set()).add(src)
                     if src not in PANLEX:
                         attested.add(k)
-                        only_biundi[k] = only_biundi.get(k, True) and src == 74
+                        only_biundi[k] = only_biundi.get(k, True) and src == BIUNDI
     for k, code, f, src, _ in ADD:
         raw[k][code].setdefault(f, set()).add(src)
         attested.add(k)
@@ -354,7 +359,7 @@ def load():
 
 
 # sources printed with the long s, which the OCR reads as f (Pertufo for pertuso, the hole)
-LONG_S = {49}
+LONG_S = idx({"napoletano/galiani-vocabolario"})
 
 
 def long_s(words, stats, changed=None):
@@ -395,7 +400,7 @@ def long_s(words, stats, changed=None):
             w["forms"][code] = sorted(out.values(), key=lambda x: (-len(x["src"]), x["form"].lower()))
 
 
-NGRAM_SOURCES = {74}   # Biundi: about one form in ten broken by the OCR (maislràli, bagilliràtn)
+NGRAM_SOURCES = idx({"siciliano/biundi"})   # Biundi: about one form in ten broken by the OCR (maislràli, bagilliràtn)
 
 
 def trigrams(form):

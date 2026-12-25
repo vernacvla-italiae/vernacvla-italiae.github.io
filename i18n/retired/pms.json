@@ -1,0 +1,57 @@
+[
+ [
+  "Persone",
+  "Përson-e",
+  "nearest: 0.67 presente"
+ ],
+ [
+  "licenze aperte",
+  "license duverte",
+  "nearest: 0.49 valli occitane del Piemonte"
+ ],
+ [
+  "Vangelo di Matteo di Bonaparte",
+  "Evangeli ëd Maté ëd Bonaparte",
+  "nearest: 0.43 Valle dei Mòcheni, Trentino"
+ ],
+ [
+  "Il miracolo delle noci, nei dialetti",
+  "Ël miràcol dle nos, ant ij dialet",
+  "nearest: 0.41 Riconoscimenti"
+ ],
+ [
+  "Quattro varietà, ciascuna col suo token di lingua: Val Badia (53 098 coppie), Gherdëina (25 011), Fassa (24 462) e le altre, di Agordino, Cadore e Val di Non (25 963).",
+  "Quatr varietà, mincadun-a con sò token ëd lenga: Val Badia (53 098 cobie), Gherdëina (25 011), Fassa (24 462) e j'àutre, d'Agordino, Cadore e Val di Non (25 963).",
+  "nearest: 0.79 Quattro varietà, ciascuna col suo token di lingua: Val Badia, Gherdëina, Fassa e le altre, di Agordino, Cadore e Val di Non; i punteggi sono dati per ciascuna."
+ ],
+ [
+  "dizionari del Micurá de Rü",
+  "dissionari dël Micurá de Rü",
+  "nearest: 0.42 condizionale"
+ ],
+ [
+  "esempi del dizionario Zimbarbort",
+  "esempi dël dissionari Zimbarbort",
+  "nearest: 0.55 Fonti dei dizionari"
+ ],
+ [
+  "comunicati stampa in cimbro",
+  "comunicà stampa an cimber",
+  "nearest: 0.45 congiuntivo imperfetto"
+ ],
+ [
+  "canzoni napoletane",
+  "canson napolitan-e",
+  "nearest: 0.64 napoletano"
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora, fra cui il siciliano di Arba Sicula (Climbing the Ladder); il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "Un sol model a tradùis an tra doe qualsëssìa dle varietà dla tàula, l'italian e l'anglèis: NLLB-200 3.3B adatà ai test paralej archeuit fin-a adess, an tra ij qual ël sicilian d'Arba Sicula (Climbing the Ladder); ël model, ij sò pont e ij sò lìmit conossù a son su Hugging Face. Për ël sicilian, ël tradutor ofissial, tenù agiornà, a l'é Napizia Translate. Ël servissi as andeurm cand che gnun a lo deuvra, donca la prima tradussion a peul pijé fin a un minut.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "solo per la ricerca",
+  "mach për l'arserca",
+  "nearest: 0.42 Salento, Puglia"
+ ]
+]

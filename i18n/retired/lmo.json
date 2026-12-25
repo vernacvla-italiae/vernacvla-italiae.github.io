@@ -1,0 +1,162 @@
+[
+ [
+  "Persone",
+  "Personn",
+  "nearest: 0.67 presente"
+ ],
+ [
+  "licenze aperte",
+  "licenze averte",
+  "nearest: 0.49 valli occitane del Piemonte"
+ ],
+ [
+  "testi di interfaccia e traduzioni di Wikipedia",
+  "test de l'interfacia e traduzzion de Wikipedia",
+  "nearest: 0.45 altre traduzioni"
+ ],
+ [
+  "atlante ASIt dell'Università di Padova, le stesse frasi in ogni comune",
+  "atlant ASIt de l'Università de Padova, i istess frasi in ogni comun",
+  "nearest: 0.45 Università di Padova"
+ ],
+ [
+  "articoli tradotti dagli editori di Wikipedia",
+  "articol tradott dai editor de Wikipedia",
+  "nearest: 0.42 Cancella le traduzioni recenti: restano solo in questo browser"
+ ],
+ [
+  "licenze libere",
+  "licenze libere",
+  "nearest: 0.55 in linea"
+ ],
+ [
+  "testi di interfaccia del software libero",
+  "test de l'interfacia del software liber",
+  "nearest: 0.42 valli occitane del Piemonte"
+ ],
+ [
+  "Vangelo di Matteo di Bonaparte",
+  "Vangel de Matteo de Bonaparte",
+  "nearest: 0.43 Valle dei Mòcheni, Trentino"
+ ],
+ [
+  "Il miracolo delle noci, nei dialetti",
+  "El miracol di nos, in di dialett",
+  "nearest: 0.41 Riconoscimenti"
+ ],
+ [
+  "rivista bilingue, siciliano e inglese",
+  "rivista bilingua, sicilian e ingles",
+  "nearest: 0.43 le lingue native d'Italia"
+ ],
+ [
+  "Inferno in genovese",
+  "Inferno in genoves",
+  "nearest: 0.44 infinito"
+ ],
+ [
+  "Pinocchio, statuto di autonomia e altri testi",
+  "Pinocchio, statut de autonomia e alter test",
+  "nearest: 0.40 Stati Uniti"
+ ],
+ [
+  "comunicati stampa in ladino fassano",
+  "comunicaa stampa in ladin fassan",
+  "nearest: 0.45 participio passato"
+ ],
+ [
+  "estratte da Wikipedia",
+  "tiraa foeura de Wikipedia",
+  "nearest: 0.49 Lettere speciali"
+ ],
+ [
+  "Statuto del Friuli-Venezia Giulia e legge regionale 29/2007",
+  "Statut del Friuli-Venezia Giulia e legg regional 29/2007",
+  "nearest: 0.36 ↑ torna alle lettere"
+ ],
+ [
+  "Basile, con la traduzione di Croce",
+  "Basile, cont la traduzzion de Croce",
+  "nearest: 0.57 altre traduzioni"
+ ],
+ [
+  "Inferno in napoletano",
+  "Inferno in napoletan",
+  "nearest: 0.65 napoletano"
+ ],
+ [
+  "proverbi di Altamura Ieri",
+  "proverbi de Altamura Ieri",
+  "nearest: 0.50 Altamura, Puglia"
+ ],
+ [
+  "proverbi altamurani",
+  "proverbi altamuran",
+  "nearest: 0.62 altamurano"
+ ],
+ [
+  "racconti grichi",
+  "cunt grich",
+  "nearest: 0.58 fonti principali"
+ ],
+ [
+  "Mediano",
+  "Median",
+  "nearest: 0.67 Molisano"
+ ],
+ [
+  "comunicati stampa in cimbro",
+  "comunicaa stampa in cimbro",
+  "nearest: 0.45 congiuntivo imperfetto"
+ ],
+ [
+  "comunicati stampa in mòcheno",
+  "comunicaa stampa in mòcheno",
+  "nearest: 0.44 congiuntivo imperfetto"
+ ],
+ [
+  "pagine del Bersntoler Kulturinstitut",
+  "pagine del Bersntoler Kulturinstitut",
+  "nearest: 0.41 valli occitane del Piemonte"
+ ],
+ [
+  "mòcheno e italiano",
+  "mòcheno e italian",
+  "nearest: 0.69 in italiano"
+ ],
+ [
+  "con la traduzione italiana",
+  "cont la traduzzion italiana",
+  "nearest: 0.68 scrivi la traduzione giusta, poi inviala"
+ ],
+ [
+  "Edoardo Signoroni; lombardo orientale, con traduzioni di Kimi",
+  "Edoardo Signoroni; lombard oriental, cont traduzzion de Kimi",
+  "nearest: 0.42 frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara"
+ ],
+ [
+  "versetto per versetto con la Riveduta del 1927",
+  "verset per verset cont la Riveduta del 1927",
+  "nearest: 0.37 tutte le fonti, con le licenze"
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora, fra cui il siciliano di Arba Sicula (Climbing the Ladder); il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "Gh'è domà on model che 'l traduz tra duu qualsessia di varietà de la tabella, l'italian e l'ingles: NLLB-200 3.3B adattaa ai test paralell miss insema fina adess, tra i quai el sicilian de Arba Sicula (Climbing the Ladder); el model, i sò punteggi e i sò limit cognossuu inn su Hugging Face. Per el sicilian, el tradutor ufficial, tegnuu aggiornaa, l'è Napizia Translate. El servizzi el se indormenta quand nissun el le dopera, donca la prima traduzzion la pò vorè fina a on minut.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "tutte le fonti",
+  "tutt i font",
+  "nearest: 0.69 Tutte le parole"
+ ],
+ [
+  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà",
+  "NLLB-200 3.3B sul noster test, senza e cont l'adattament a tutt i varietà",
+  "older version of chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test"
+ ],
+ [
+  "copiato",
+  "copiaa",
+  "nearest: 0.83 copia"
+ ]
+]

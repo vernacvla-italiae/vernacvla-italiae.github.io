@@ -1,0 +1,62 @@
+[
+ [
+  "traduzioni di Minecraft",
+  "tradutziones de Minecraft",
+  "nearest: 0.68 traduzioni recenti"
+ ],
+ [
+  "Il miracolo delle noci, nei dialetti",
+  "Su miràculu de sas nughes, in sos dialetos",
+  "nearest: 0.41 Riconoscimenti"
+ ],
+ [
+  "Quattro varietà, ciascuna col suo token di lingua: Val Badia (53 098 coppie), Gherdëina (25 011), Fassa (24 462) e le altre, di Agordino, Cadore e Val di Non (25 963).",
+  "Bator variedades, cada una cun su token suo de limba: Val Badia (53 098 crobas), Gherdëina (25 011), Fassa (24 462) e sas àteras, de Agordino, Cadore e Val di Non (25 963).",
+  "nearest: 0.79 Quattro varietà, ciascuna col suo token di lingua: Val Badia, Gherdëina, Fassa e le altre, di Agordino, Cadore e Val di Non; i punteggi sono dati per ciascuna."
+ ],
+ [
+  "ladino fassano",
+  "ladinu fassanu",
+  "nearest: 0.60 ladino"
+ ],
+ [
+  "Bibbia piemontese",
+  "Bìblia piemontesa",
+  "nearest: 0.74 piemontese"
+ ],
+ [
+  "Bibbia in friulano",
+  "Bìblia in friulanu",
+  "nearest: 0.62 friulano"
+ ],
+ [
+  "estratte da Wikipedia",
+  "bogadas dae Wikipedia",
+  "nearest: 0.49 Lettere speciali"
+ ],
+ [
+  "Statuto del Friuli-Venezia Giulia e legge regionale 29/2007",
+  "Istatutu de su Friuli-Venezia Giulia e lege regionale 29/2007",
+  "nearest: 0.36 ↑ torna alle lettere"
+ ],
+ [
+  "Inferno in napoletano",
+  "Inferru in napoletanu",
+  "nearest: 0.65 napoletano"
+ ],
+ [
+  "Mediano",
+  "Medianu",
+  "nearest: 0.67 Molisano"
+ ],
+ [
+  "comunicati stampa in mòcheno",
+  "comunicados stampa in mòchenu",
+  "nearest: 0.44 congiuntivo imperfetto"
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora, fra cui il siciliano di Arba Sicula (Climbing the Ladder); il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "Unu modellu ebbia tradùit intre duas cale si siat de sas variedades de sa tabella, s'italianu e s'inglesu: NLLB-200 3.3B adatadu a sos testos paralleles collidos finas a como, intre cales su sicilianu de Arba Sicula (Climbing the Ladder); su modellu, sos puntègios suos e sos lìmites suos nòdidos sunt subra de Hugging Face. Pro su sicilianu, su tradutore ufitziale, mantesu agiornadu, est Napizia Translate. Su servìtziu s'addormit cando nemos lu impreat, duncas sa prima tradutzione podet rechèdere finas a unu minutu.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ]
+]

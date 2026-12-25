@@ -1,0 +1,107 @@
+[
+ [
+  "testi di interfaccia di Mozilla",
+  "tesć d'interfacia de Mozilla",
+  "nearest: 0.44 Fonti dei dizionari"
+ ],
+ [
+  "licenze libere",
+  "lizenzes lëdies",
+  "nearest: 0.55 in linea"
+ ],
+ [
+  "testi di interfaccia del software libero",
+  "tesć d'interfacia dl software lëde",
+  "nearest: 0.42 valli occitane del Piemonte"
+ ],
+ [
+  "Vangelo di Matteo di Bonaparte",
+  "Vangele de Matî de Bonaparte",
+  "nearest: 0.43 Valle dei Mòcheni, Trentino"
+ ],
+ [
+  "Il miracolo delle noci, nei dialetti",
+  "Le miraco dles nusc, ti dialec",
+  "nearest: 0.41 Riconoscimenti"
+ ],
+ [
+  "Parabola del figliol prodigo, nei dialetti",
+  "Parabola dl fi prodigh, ti dialec",
+  "nearest: 0.39 clicca una parola per il dizionario, o premi Invio sulla traduzione"
+ ],
+ [
+  "rivista bilingue, siciliano e inglese",
+  "revista bilingua, sizilian y inglesc",
+  "nearest: 0.43 le lingue native d'Italia"
+ ],
+ [
+  "Quattro varietà, ciascuna col suo token di lingua: Val Badia (53 098 coppie), Gherdëina (25 011), Fassa (24 462) e le altre, di Agordino, Cadore e Val di Non (25 963).",
+  "Cater varietés, vigni öna cun so token de lingaz: Val Badia (53 098 pers), Gherdëina (25 011), Fassa (24 462) y les atres, de Agordino, Cadore y Val di Non (25 963).",
+  "nearest: 0.79 Quattro varietà, ciascuna col suo token di lingua: Val Badia, Gherdëina, Fassa e le altre, di Agordino, Cadore e Val di Non; i punteggi sono dati per ciascuna."
+ ],
+ [
+  "comunicati stampa in ladino fassano",
+  "comunicac stampa en ladin fascian",
+  "nearest: 0.45 participio passato"
+ ],
+ [
+  "estratte da Wikipedia",
+  "tutes fora da Wikipedia",
+  "nearest: 0.49 Lettere speciali"
+ ],
+ [
+  "non commerciale",
+  "nia comerziala",
+  "nearest: 0.62 non copiato"
+ ],
+ [
+  "Bibbia in friulano",
+  "Biblia en furlan",
+  "nearest: 0.62 friulano"
+ ],
+ [
+  "Basile, con la traduzione di Croce",
+  "Basile, cun la traduziun de Croce",
+  "nearest: 0.57 altre traduzioni"
+ ],
+ [
+  "racconti grichi",
+  "cuntes grics",
+  "nearest: 0.58 fonti principali"
+ ],
+ [
+  "comunicati stampa in cimbro",
+  "comunicac stampa en cimbri",
+  "nearest: 0.45 congiuntivo imperfetto"
+ ],
+ [
+  "comunicati stampa in mòcheno",
+  "comunicac stampa en mochen",
+  "nearest: 0.44 congiuntivo imperfetto"
+ ],
+ [
+  "Dove c’è cuore, c’è speranza.",
+  "Olache al é cör, él speranza.",
+  "nearest: 0.43 tutte le fonti, con le licenze"
+ ],
+ [
+  "Divina Commedia in friulano",
+  "Divina Comedia en furlan",
+  "nearest: 0.47 Dialetti mediani"
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora, fra cui il siciliano di Arba Sicula (Climbing the Ladder); il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "N sol model traslatëia danter döes varietés cini che an ó dla tabela, le talian y l'inglesc: NLLB-200 3.3B adaté ai tesć paralel che é gnüs tuć adöm cina sëgn, danter chisc le sizilian de Arba Sicula (Climbing the Ladder); le model, si resultac y si limic conesciüs é sön Hugging Face. Por le sizilian é le tradutur ofizial, tigní ajorné, Napizia Translate. Le sorvisc s'indormedësc canche degügn ne l'adora, porchël pó la pröma traduziun ti dorà cina n menüt.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "solo per la ricerca",
+  "ma por la inrescida",
+  "nearest: 0.42 Salento, Puglia"
+ ],
+ [
+  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà",
+  "NLLB-200 3.3B sön nosc test, zënza y cun l'adatamënt a dötes les varietés",
+  "older version of chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test"
+ ]
+]
