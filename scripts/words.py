@@ -12,7 +12,12 @@ the reverse dictionaries (dict/*.rev.json) comes from scripts/autowords.py, with
 likeness of spelling and no etymology; a hand-made word wins over the automatic one of the same
 headword. Written: d/<xx>.json (the words, by the first two letters of their slug), q/<xx>.json (the
 index of the search, by the first two letters of what is searched), abc/<x>.json (the words of at least
-two varieties, by initial), meta.json (varieties, places on the map, sources) and map.svg. With
+two varieties, by initial), v/<code>.json (for each variety, the places in abc/<x>.json of its words),
+rand.json (the slugs of the words of at least 10 varieties, for a random word), meta.json (varieties,
+places on the map, sources, speakers of the recordings) and map.svg. A form with a free recording of a
+speaker of its variety (data/comuni/pronuncia, see SPEAKERS below) has it in the sixth element of its
+word, {variety: {form: [first two letters of the md5 of the Commons file, rest of its name, speaker]}},
+where the rest of the name is left out when it is the form itself and the speaker when it is the first. With
 --research, an automatic word that has a research file (RESEARCH/<slug>.json) is merged with it by
 merge_research and drawn as fully as a hand-made one.
 """
@@ -73,6 +78,83 @@ CORSICA = [(9.40, 43.01), (9.46, 42.98), (9.48, 42.85), (9.47, 42.70), (9.45, 42
            (8.60, 41.90), (8.62, 42.05), (8.58, 42.13), (8.55, 42.24), (8.62, 42.35), (8.56, 42.38), (8.66, 42.48),
            (8.73, 42.57), (8.94, 42.64), (9.07, 42.66), (9.29, 42.68), (9.34, 42.79), (9.33, 42.90), (9.35, 42.97)]
 VIEW = "-104 -16 519 392"
+
+
+# the recordings of the forms: pronuncia.tsv lists the free recordings on Wikimedia Commons whose word is
+# a form of the site in the same variety; only the exact matches are used, of the speakers below, and for
+# Sicilian a form takes the recording of XANA000 (a native speaker from Gela) when there is one. A speaker
+# is [name, license, place it, place en, profile, source, prefix and suffix of the names of its files, key in the tsv]
+PRON = ROOT.parent / "data" / "comuni" / "pronuncia" / "pronuncia.tsv"
+SPEAKERS = [
+    ["XANA000", "CC0", "Gela, CL", "Gela, CL", "https://lingualibre.org/wiki/Q687891", "Lingua Libre", "LL-Q33973 (scn)-XANA000-", ".wav", "XANA000"],
+    ["Crunchy Cloaky Crackdown", "CC BY-SA 4.0", None, None, "https://lingualibre.org/wiki/Q1418293", "Lingua Libre",
+     "LL-Q33973 (scn)-Crunchy Cloaky Crackdown-", ".wav", "Crunchy Cloaky Crackdown"],
+    ["Brian", "CC BY 4.0", None, None, None, "Lingua Libre", "LL-Q33754 (lmo)-Brian (Sciking)-", ".wav", "Brian (Sciking)"],
+    ["Brian", "CC0", None, None, None, "Lingua Libre", "LL-Q33754 (lmo)-Brian (LinguaLibreBooth)-", ".wav", "Brian (LinguaLibreBooth)"],
+    ["Klenje", "CC0", None, None, "https://lingualibre.org/wiki/Q1255510", "Lingua Libre", "LL-Q33441 (fur)-Klenje-", ".wav", "Klenje"],
+    ["Sajoch", "CC BY-SA 3.0", None, None, "https://commons.wikimedia.org/wiki/User:Sajoch", "Wikimedia Commons", "Lld-", ".oga", "Sajoch"],
+    ["Don Eros", "CC BY-SA 3.0", "padovano", "Paduan", "https://commons.wikimedia.org/wiki/User:Don_Eros", "Wikimedia Commons", "", ".ogg", "Don Eros"],
+    ["Claudio Panai", "CC BY-SA 4.0", None, None, "https://commons.wikimedia.org/wiki/User:Claudio_Panai", "Wikimedia Commons", "Sr-", ".wav", "Claudio Panai"],
+    ["Antomanu14", "CC BY-SA 4.0", None, None, "https://commons.wikimedia.org/wiki/User:Antomanu14", "Wikimedia Commons", "Nap-", ".ogg", "Antomanu14"],
+]
+# exact matches left out: a homograph (Friulian lui is also "he"), another word (Venetian stiora is the
+# fan mussel, not the mat; Ladin Sëlva is the village), a speaker of Gascon, the Apulian-looking files of
+# Carlog3 filed as Neapolitan, a Sicilian speaker who is not native; and Lombard papa only for the pope
+AUDIO_SKIP = {("fur", "lui"), ("vec", "stiora"), ("lld", "sëlva")}
+AUDIO_ONLY = {("lmo", "papa"): {"pontefice"}}
+
+
+def nfc(s):
+    return unicodedata.normalize("NFC", s).lower()
+
+
+def recordings():
+    """(variety, form) -> [md5 prefix, rest of the file name, speaker] from PRON, or {} without it."""
+    import csv
+    import hashlib
+    if not PRON.exists():
+        return {}
+    spk = {s[8]: i for i, s in enumerate(SPEAKERS)}
+    out = {}
+    with PRON.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            k = (r["var"], nfc(r["form"]))
+            if r["match"] != "exact" or r["speaker"] not in spk or k in AUDIO_SKIP:
+                continue
+            i = spk[r["speaker"]]
+            if k in out and out[k][2] <= i:      # the first speaker of the list wins
+                continue
+            name = r["file"][:1].upper() + r["file"][1:]      # as Commons writes it
+            pre = SPEAKERS[i][6]
+            if not name.startswith(pre):
+                continue
+            h = hashlib.md5(name.replace(" ", "_").encode()).hexdigest()[:2]
+            out[k] = [h, name[len(pre):], i]
+    return out
+
+
+def add_audio(data, audio):
+    """The recordings of the forms of each word, as the sixth element of its entry (the fifth is null for
+    the automatic words)."""
+    n = 0
+    for words in data.values():
+        for slug, e in words.items():
+            rec = {}
+            for c, rows in e[3].items():
+                for row in rows:
+                    k = (c, nfc(row[0]))
+                    if k in audio and (k not in AUDIO_ONLY or slug in AUDIO_ONLY[k]):
+                        h, rest, spk = audio[k]
+                        r = [h, None if rest == row[0] + SPEAKERS[spk][7] else rest, spk]
+                        while len(r) > 1 and r[-1] in (None, 0):    # the form itself, the first speaker
+                            r.pop()
+                        rec.setdefault(c, {})[row[0]] = r
+            if rec:
+                if len(e) == 4:
+                    e.append(None)
+                e.append(rec)
+                n += sum(len(x) for x in rec.values())
+    return n
 
 
 def norm(s):
@@ -477,7 +559,8 @@ def meta(d, words, letters):
     var = {c: [v[1], v[2], [v[3], v[4]], v[0]] for c, v in VARIETIES.items()}
     return {"var": var, "cit": {r: list(x) for r, x in CIT.items()}, "where": WHERE_EN, "mail": MAIL,
             "src": [source_row(d, s, i) for i, s in enumerate(d.dsources)], "hand": [w["id"] for w in d.words],
-            "count": {t: sum(1 for w in words.values() if w["nvar"] >= t) for t in (AUTO_PAGE, 5, 10)}, "letters": sorted(letters)}
+            "count": {t: sum(1 for w in words.values() if w["nvar"] >= t) for t in (AUTO_PAGE, 5, 10)}, "letters": sorted(letters),
+            "spk": [s[:8] for s in SPEAKERS]}
 
 
 def main():
@@ -496,19 +579,30 @@ def main():
         path.write_text(data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         written.add(path)
     write(OUT / "map.svg", base_map())
-    for pre, data in data_shards(d, words).items():
+    entries = data_shards(d, words)
+    n_audio = add_audio(entries, recordings())
+    for pre, data in entries.items():
         write(OUT / "d" / f"{pre}.json", data)
     for pre, data in shards(d, words).items():
         write(OUT / "q" / f"{pre}.json", data)
     letters = letter_lists(d, words)
     for k, data in letters.items():
         write(OUT / "abc" / f"{k}.json", data)
+    # the words of each variety, as their places in the lists by initial: {initial: [index in abc/<x>.json]}
+    has = {slug: set(e[3]) for ws in entries.values() for slug, e in ws.items()}
+    for c in VARIETIES:
+        idx = {k: [i for i, x in enumerate(ws) if c in has.get(x[1], ())] for k, ws in letters.items()}
+        idx = {k: v for k, v in idx.items() if v}
+        if idx:
+            write(OUT / "v" / f"{c}.json", idx)
     write(OUT / "meta.json", meta(d, words, letters))
+    # the slugs drawn by the button "a random word": the words of at least 10 varieties
+    write(OUT / "rand.json", sorted({x[1] for ws in letters.values() for x in ws if x[2] >= 10}))
     keep = {OUT / "words.json", OUT / "csd.js"}
     for path in OUT.rglob("*"):
         if path.is_file() and path not in written and path not in keep:
             path.unlink()
-    print(len(d.words), "hand-made words,", len(words), "automatic headwords;",
+    print(n_audio, "forms with a recording;", len(d.words), "hand-made words,", len(words), "automatic headwords;",
           {t: sum(1 for w in words.values() if w["nvar"] >= t) for t in (1, 2, 5, 10)})
     for k, v in dropped.most_common():
         print(f"   {v:6d}  {k}")

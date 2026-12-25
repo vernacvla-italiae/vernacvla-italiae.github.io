@@ -5,7 +5,7 @@
   var B = 'come-si-dice/', root = document.documentElement, out = document.getElementById('wout');
   var META = fetch(B + 'meta.json').then(function (r) { return r.json(); });
   var SVG = fetch(B + 'map.svg').then(function (r) { return r.text(); });
-  var cache = {}, VAR, CIT, SRC, MAIL, WHERE = {}, shown = null, last = null, asked = 0;
+  var cache = {}, VAR, CIT, SRC, MAIL, SPK = [], WHERE = {}, shown = null, last = null, asked = 0;
   var NS = 'http://www.w3.org/2000/svg', COLOURS = 7;
 
   function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -21,7 +21,8 @@
     if (!cache[p]) cache[p] = fetch(B + 'd/' + p + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     return cache[p];
   }
-  function vlink(c) { return '<a href="' + VAR[c][3] + '">' + bi(esc(VAR[c][0]), esc(VAR[c][1])) + '</a>'; }
+  // the page of the variety, open on the same word
+  function vlink(c, slug) { return '<a href="' + VAR[c][3] + '#w=' + encodeURIComponent(slug) + '">' + bi(esc(VAR[c][0]), esc(VAR[c][1])) + '</a>'; }
   function mail(it, c) {
     return '<a class="pr" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Come si dice ' + it + ' in ' + VAR[c][0]) + '">' +
       bi('conosci la forma? scrivici', 'do you know the form? write to us') + '</a>';
@@ -35,9 +36,61 @@
     }).join(', ');
   }
 
+  // the recordings of the forms (w[5]), on Wikimedia Commons: AUD[variety][form] = [first two letters of the md5 of
+  // the file, rest of its name after the prefix of its speaker (null or left out: the form), speaker (left out: the
+  // first)]; played as the MP3 that Commons makes of every file, or as the file itself
+  var AUD = {}, AU = null, playing = null;
+  function rec(c, f) {
+    var r = AUD[c] && AUD[c][f];
+    if (!r) return null;
+    var s = SPK[r[2] || 0];
+    return { h: r[0], s: s, name: (s[6] + (r[1] == null ? f + s[7] : r[1])).replace(/ /g, '_') };
+  }
+  function rurl(r, mp3) {
+    var n = encodeURIComponent(r.name), h = r.h;
+    return 'https://upload.wikimedia.org/wikipedia/commons/' + (mp3 ? 'transcoded/' : '') + h[0] + '/' + h + '/' + n + (mp3 ? '/' + n + '.mp3' : '');
+  }
+  function rpage(r) { return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(r.name); }
+  // who speaks, the license and the source; as HTML, with the profile of the speaker and the page of the file
+  function credit(r, html) {
+    var s = r.s, at = s[2] ? ' (' + (en() ? s[3] : s[2]) + ')' : '', who = html && s[4] ? '<a href="' + esc(s[4]) + '">' + esc(s[0]) + '</a>' : esc(s[0]);
+    return (en() ? 'Recording: ' : 'Registrazione: ') + who + esc(at + ', ' + s[1] + ', ' + s[5]) + (html ? ', <a href="' + esc(rpage(r)) + '">Commons</a>' : '');
+  }
+  function play(c, f) {
+    var r = rec(c, f);
+    if (!r) return '';
+    var t = en() ? 'Listen to ' + f : 'Ascolta ' + f;
+    return '<button type="button" class="play" data-v="' + c + '" data-f="' + esc(f) + '" aria-label="' + esc(t) + '" title="' + credit(r) + '">▶\uFE0E</button>';
+  }
+  function stop() {
+    if (!playing) return;
+    playing.textContent = '▶\uFE0E'; playing.setAttribute('aria-label', playing.dataset.l); playing = null;
+  }
+  out.addEventListener('click', function (e) {
+    var b = e.target.closest('.play'), r = b && rec(b.dataset.v, b.dataset.f);
+    if (!r) return;
+    if (playing === b) { AU.pause(); return; }
+    if (!AU) {
+      AU = new Audio(); AU.preload = 'none';
+      // a pause of the recording before is seen only after the next one has started: then it is not paused
+      var idle = function () { if (AU.paused) stop(); };
+      AU.addEventListener('ended', idle); AU.addEventListener('pause', idle);
+      // the MP3 of Commons missing, the file itself
+      AU.addEventListener('error', function () { if (AU.mp3 && playing) { AU.mp3 = false; AU.src = rurl(AU.r, false); AU.play().catch(stop); } else stop(); });
+    }
+    if (playing) AU.pause();
+    stop();
+    playing = b; b.dataset.l = b.getAttribute('aria-label'); b.textContent = '■'; b.setAttribute('aria-label', en() ? 'Stop' : 'Ferma');
+    AU.r = r; AU.mp3 = true; AU.src = rurl(r, true); AU.play().catch(function () {});
+    // who speaks, under the form, so that it is seen on a phone too
+    var box = b.closest('.tip') || b.parentNode;
+    if (!box.querySelector('.rec')) box.insertAdjacentHTML('beforeend', ' <span class="rec">' + credit(r, true) + '</span>');
+  });
+
   var now = null;   // the word on screen, for the buttons copy and correct of the section
   function draw(slug, w) {
-    now = w;
+    now = w; AUD = w[5] || {};
+    if (playing) { AU.pause(); stop(); }
     var it = w[0], nv = w[1], fams = w[2], forms = w[3], x = w[4] || { src: {} }, hand = !!w[4], h = '', key = '', rows = '', gaps = [];
     var ten = x.en || it;
     var cnt = function (n) { return bi(n + ' varietà', n + (n === 1 ? ' variety' : ' varieties')); };
@@ -102,12 +155,12 @@
       if (!fs) {
         if (!hand) { gaps.push(c); return; }
         var g = x.gaps[c];
-        rows += '<tr class="gap" data-v="' + c + '"><td class="v">' + vlink(c) + '</td><td>— <span class="src">' + (g ? bi(g.it, g.en) + ' ' : '') + mail(it, c) + '</span></td></tr>';
+        rows += '<tr class="gap" data-v="' + c + '"><td class="v">' + vlink(c, slug) + '</td><td>— <span class="src">' + (g ? bi(g.it, g.en) + ' ' : '') + mail(it, c) + '</span></td></tr>';
         return;
       }
-      rows += '<tr data-v="' + c + '"><td class="v">' + vlink(c) + '</td><td>' + fs.map(function (f) {
+      rows += '<tr data-v="' + c + '"><td class="v">' + vlink(c, slug) + '</td><td>' + fs.map(function (f) {
         var k = fc(f[3]), s = star(f[1], x), note = f[5];
-        return '<div><i class="sw f' + k + '"></i><i class="f">' + esc(f[0]) + (s ? '*' : '') + '</i>' +
+        return '<div><i class="sw f' + k + '"></i><i class="f">' + esc(f[0]) + (s ? '*' : '') + '</i>' + play(c, f[0]) +
           (f[2] ? ' <span class="small">(' + esc(place(f[2])) + ')</span>' : '') + ' <span class="src">' + srcLinks(f[1], x, f[4]) + '</span>' +
           (note ? ' <span class="small">' + bi(note.it, note.en) + '</span>' : '') + '</div>';
       }).join('') + '</td></tr>';
@@ -119,9 +172,24 @@
       }).join(', ') + ' ' + bi('(conosci la forma? scrivici)', '(do you know the form? write to us)') + '.</p>';
     h += '<p class="small">' + bi('Le forme vengono dai dizionari del sito e dai vocabolari citati accanto, nella grafia della loro fonte; un asterisco segna le fonti che possiamo citare solo per la ricerca, e ogni forma va ancora controllata da chi parla la varietà.',
       'The forms come from the dictionaries of the site and from the vocabularies cited next to them, in the spelling of their source; an asterisk marks the sources we may cite for research only, and every form is still to be checked by a speaker of the variety.') + '</p>';
-    out.innerHTML = h;
-    SVG.then(function (svg) { if (shown === slug) paint(out.querySelector('.wmap'), svg, forms, x, it); });
+    if (Object.keys(AUD).length) {
+      var one = !AUD.scn || Object.keys(AUD.scn).every(function (f) { return !AUD.scn[f][2]; });
+      h += '<p class="small">' + bi('Le registrazioni (▶) vengono da Lingua Libre e da Wikimedia Commons' +
+        (AUD.scn ? (one ? '; quelle in siciliano sono di un parlante di Gela' : '; quelle in siciliano sono quasi tutte di un parlante di Gela') + ', e altrove la parola si può pronunciare diversamente' : '') + '.',
+        'The recordings (▶) come from Lingua Libre and Wikimedia Commons' +
+        (AUD.scn ? (one ? '; the Sicilian ones are of a speaker from Gela' : '; the Sicilian ones are almost all of a speaker from Gela') + ', and other places may pronounce the word differently' : '') + '.') + '</p>';
+    }
+    // a new word cross-fades into the old one where the browser can do it and the reader allows motion
+    var swap = function () {
+      out.innerHTML = h;
+      return SVG.then(function (svg) { if (shown === slug) paint(out.querySelector('.wmap'), svg, forms, x, it); });
+    };
+    var fade = document.startViewTransition && drawn && drawn !== slug && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    drawn = slug;
+    if (fade) document.startViewTransition(swap).ready.catch(function () {});   // skipped when the next word comes first
+    else swap();
   }
+  var drawn = null;
 
   // the map: every shape takes the colour of the family of its first form, striped when it has two
   var FORMS = {};
@@ -129,7 +197,7 @@
     FORMS = forms;
     fig.innerHTML = svg + '<p class="hint">' + bi('tocca una regione per vederne le forme', 'tap a region to see its forms') + '</p>';
     var s = fig.querySelector('svg'), defs = s.querySelector('defs'), places = {};
-    s.setAttribute('aria-label', (en() ? 'Map: ' : 'Carta: ') + it);
+    s.setAttribute('role', 'group'); s.setAttribute('aria-label', (en() ? 'Map: ' : 'Carta: ') + it);
     Object.keys(forms).forEach(function (c) {
       forms[c].forEach(function (f) {
         var k = c + (c === 'cit' && f[2] ? '|' + f[2] : '');
@@ -171,7 +239,24 @@
       tx.setAttribute('x', l[0]); tx.setAttribute('y', l[1]); tx.setAttribute('text-anchor', a); tx.textContent = txt.join(' · ').length > 20 ? txt[0] : txt.join(' · ');
       g.appendChild(tx); s.appendChild(g);
     });
-    s.querySelectorAll('[data-v]').forEach(function (e) { e.addEventListener('click', function () { mark(e.dataset.v); }); });
+    // each region is a button, named with its variety and its forms, that Enter and Space press too; a small
+    // dot has a wider invisible circle around it, which is easier to tap (a rect, so that phone() below does not see it)
+    s.querySelectorAll('[data-v]').forEach(function (e) {
+      var v = e.dataset.v, fs = forms[v] || [], t = e.querySelector('title');
+      e.addEventListener('click', function () { mark(v); });
+      if (e.tagName === 'g') return;   // a label: a click marks its variety, the keyboard goes by the regions
+      e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button');
+      e.setAttribute('aria-label', (VAR[v] ? VAR[v][en() ? 1 : 0] : v) + (t && v === 'cit' ? ' (' + place(t.textContent) + ')' : '') + ': ' +
+        (fs.length ? fs.map(function (f) { return f[0]; }).join(', ') : en() ? 'no form in the sources' : 'nessuna forma nelle fonti'));
+      e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); mark(v); } });
+      if (e.tagName === 'circle') {
+        var r = document.createElementNS(NS, 'rect'), cx = +e.getAttribute('cx'), cy = +e.getAttribute('cy');
+        r.setAttribute('x', cx - 10); r.setAttribute('y', cy - 10); r.setAttribute('width', 20); r.setAttribute('height', 20); r.setAttribute('rx', 10);
+        r.setAttribute('class', 'hit'); r.setAttribute('aria-hidden', 'true');
+        r.addEventListener('click', function () { mark(v); });
+        e.parentNode.insertBefore(r, e);
+      }
+    });
     // on a phone the labels above are hidden and the map is cut to Italy, so that it is not drawn small: the labels of
     // the phone are laid out again for its width (phone below), and a tap on a region shows all its forms above it
     var narrow = matchMedia('(max-width: 40rem)'), wide = 0;
@@ -315,10 +400,14 @@
       g.addEventListener('click', function () { mark(it.v); });
     });
   }
-  // a tap outside the map closes the tooltip of the phone; a tap inside it leaves it open, to select its words
+  // a tap outside the map, or Escape, closes the tooltip; a tap inside it leaves it open, to select its words
   document.addEventListener('click', function (e) {
     var t = out && out.querySelector('.wmap .tip');
-    if (t && !t.hidden && !e.target.closest('.wmap')) t.hidden = true;
+    if (t && !t.hidden && !e.target.closest('.wmap')) { t.hidden = true; unhide(out); }
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = out && out.querySelector('.wmap .tip');
+    if (e.key === 'Escape' && t && !t.hidden) { t.hidden = true; unhide(out); }
   });
   // a click on a variety of the map marks its row in the forms
   function mark(v) {
@@ -328,17 +417,28 @@
     out.querySelectorAll('.map .lab.on').forEach(function (e) { e.classList.remove('on'); });
     out.querySelectorAll('.map .lab[data-v="' + v + '"]').forEach(function (e) { e.classList.add('on'); });
     var fig = out.querySelector('.wmap'), tip = fig && fig.querySelector('.tip'), reg = fig && fig.querySelector('.map [data-v="' + v + '"]');
-    if (!fig || !reg || !matchMedia('(max-width: 40rem)').matches) return;
+    if (!fig || !reg) return;
     if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; fig.appendChild(tip); }
     var f = FORMS[v] || [], name = VAR[v] ? bi(esc(VAR[v][0]), esc(VAR[v][1])) : v;
-    tip.innerHTML = '<b>' + name + '</b> ' + (f.length ? f.map(function (x) { return '<i>' + esc(x[0]) + '</i>'; }).join(' · ')
+    tip.innerHTML = '<b>' + name + '</b> ' + (f.length ? f.map(function (x) { var p = play(v, x[0]); return p ? '<span class="nw"><i>' + esc(x[0]) + '</i>' + p + '</span>' : '<i>' + esc(x[0]) + '</i>'; }).join(' · ')
       : '<span class="no">' + bi('nessuna forma nelle fonti', 'no form in the sources') + '</span>');
     var a = fig.getBoundingClientRect(), r = reg.getBoundingClientRect();
     tip.style.left = '0px'; tip.style.top = '0px'; tip.hidden = false;
-    var w = tip.offsetWidth, h = tip.offsetHeight, cx = r.left - a.left + r.width / 2;
-    tip.style.left = Math.max(0, Math.min(a.width - w, cx - w / 2)) + 'px';
-    tip.style.top = Math.max(0, r.top - a.top - h - 6) + 'px';
+    var w = tip.offsetWidth, h = tip.offsetHeight, cx = r.left - a.left + r.width / 2, cy = r.top - a.top + r.height / 2;
+    // above, below, right or left of the region, inside the figure, where it covers the fewest labels of
+    // the map; the labels it still covers are hidden while it is open
+    var labs = [].slice.call(fig.querySelectorAll('.map .lab, .map .plab')).filter(function (g) { return getComputedStyle(g).display !== 'none'; })
+      .map(function (g) { var b = (g.querySelector('text') || g).getBoundingClientRect(); return [g, b.left - a.left, b.top - a.top, b.width, b.height]; });
+    var H = fig.querySelector('svg').getBoundingClientRect().height;
+    var clamp = function (x, y) { return [Math.max(0, Math.min(a.width - w, x)), Math.max(0, Math.min(H - h, y))]; };
+    var under = function (p) { return labs.filter(function (l) { return l[1] < p[0] + w && p[0] < l[1] + l[3] && l[2] < p[1] + h && p[1] < l[2] + l[4]; }); };
+    var cands = [clamp(cx - w / 2, r.top - a.top - h - 6), clamp(cx - w / 2, r.bottom - a.top + 6),
+                 clamp(r.right - a.left + 6, cy - h / 2), clamp(r.left - a.left - w - 6, cy - h / 2)];
+    var best = cands.map(function (p, i) { return [under(p).length + i * .01, p]; }).sort(function (m, n) { return m[0] - n[0]; })[0][1];
+    tip.style.left = best[0] + 'px'; tip.style.top = best[1] + 'px';
+    unhide(fig); under(best).forEach(function (l) { l[0].classList.add('under'); });
   }
+  function unhide(fig) { fig.querySelectorAll('.under').forEach(function (g) { g.classList.remove('under'); }); }
 
   function show(slug) {
     slug = String(slug || '').toLowerCase().trim();
@@ -346,12 +446,16 @@
     return Promise.all([META, shard(slug)]).then(function (r) {
       if (me !== asked) return;
       var m = r[0], d = r[1];
-      VAR = m.var; CIT = m.cit; SRC = m.src; MAIL = m.mail; WHERE = m.where || {};
+      VAR = m.var; CIT = m.cit; SRC = m.src; MAIL = m.mail; WHERE = m.where || {}; SPK = m.spk || [];
       shown = slug;
       last = d[slug] ? [slug, d[slug]] : null;
       if (d[slug]) draw(slug, d[slug]);
-      else out.innerHTML = '<h3 class="wt">' + bi('Parola non trovata', 'Word not found') + '</h3><p>' +
-        bi('Non è fra le parole della sezione: cercala qui sopra o sceglila dall’elenco qui sotto.', 'It is not among the words of the section: search it above or pick it from the list below.') + '</p>';
+      else {
+        drawn = null;
+        out.innerHTML = '<h3 class="wt">' + bi('Parola non trovata', 'Word not found') + '</h3><p>' +
+          bi('Non è fra le parole della sezione: cercala qui sopra o sceglila dall’elenco qui sotto.', 'It is not among the words of the section: search it above or pick it from the list below.') +
+          ' <a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Come si dice ' + slug) + '">' + bi('Conosci la parola? Scrivici.', 'Do you know the word? Write to us.') + '</a></p>';
+      }
       return d[slug] ? d[slug][0] || slug : false;   // the Italian word, for the search bar
     });
   }
@@ -364,17 +468,95 @@
       ' parole italiane con forme in almeno 2 varietà, ' + f(n[5], 'it') + ' in almeno 5 e ' + f(n[10], 'it') + ' in almeno 10 (in grassetto nelle liste); per queste le forme sono raggruppate per somiglianza della grafia, senza etimologia, e le parole che compaiono in una sola varietà si trovano solo con la ricerca.',
       'Besides the ' + k + ' featured words, written by hand with the etymology of each family, there are ' + f(n[2], 'en') + ' Italian words with forms in at least 2 varieties, ' +
       f(n[5], 'en') + ' in at least 5 and ' + f(n[10], 'en') + ' in at least 10 (in bold in the lists); for these the forms are grouped by likeness of spelling, with no etymology, and the words found in a single variety are reached only through the search.');
-    abc.innerHTML = m.letters.map(function (l) { return '<button type="button" aria-pressed="false">' + l + '</button>'; }).join('');
+    LETTERS = m.letters; VAR_ = m.var;
+    // the page of a variety shows the words of its variety first
+    var c = window.PRESET && window.PRESET.split('_')[0];
+    if (c && m.var[c]) VF = c;
+    chip(); letters();
   });
+  // a letter shows its words of at least 5 varieties, or all of them; when they are many, they are split by
+  // their first two letters (ca, ce, ci, ...), one group at a time
+  var filt = document.getElementById('wfilt'), abc2 = document.getElementById('wabc2'), back = document.getElementById('wback');
+  var MIN = 5, MANY = 150, words = null, pre = null, LIST = {};
+  // the lists may show the words of one variety only (VF): v/<code>.json gives their places in the lists by initial
+  var wonly = document.getElementById('wonly'), VF = null, VIDX = {}, LETTERS = [];
+  function json(u, none) { return fetch(B + u).then(function (r) { return r.ok ? r.json() : none; }).catch(function () { return none; }); }
+  function vidx(c) { return VIDX[c] || (VIDX[c] = json('v/' + c + '.json', {})); }
+  function wordsOf(l) {
+    var c = VF;
+    return Promise.all([LIST[l] = LIST[l] || json('abc/' + l + '.json', []), c ? vidx(c) : null]).then(function (r) {
+      return c ? (r[1][l] || []).map(function (i) { return r[0][i]; }).filter(Boolean) : r[0];
+    });
+  }
+  // the letters, only those of the variety chosen; the one pressed stays pressed when it is still there
+  function letters() {
+    var on = abc.querySelector('[aria-pressed="true"]'), l0 = on && on.textContent;
+    return (VF ? vidx(VF) : Promise.resolve(null)).then(function (ix) {
+      var ls = ix ? LETTERS.filter(function (l) { return ix[l]; }) : LETTERS;
+      abc.innerHTML = ls.map(function (l) { return '<button type="button" aria-pressed="' + (l === l0) + '">' + l + '</button>'; }).join('');
+      return ls;
+    });
+  }
+  function pick(l) {
+    var b = [].filter.call(abc.querySelectorAll('button'), function (x) { return x.textContent === l; })[0], c = VF;
+    press(abc, b || null); pre = null;
+    if (!b) { words = null; words2(); return Promise.resolve(); }
+    return wordsOf(l).then(function (ws) { if (b.isConnected && b.getAttribute('aria-pressed') === 'true' && c === VF) { words = ws; words2(); } });
+  }
+  function chip() {
+    if (!wonly) return;
+    wonly.hidden = !VF;
+    if (!VF) { wonly.innerHTML = ''; return; }
+    var n = VAR_ && VAR_[VF] ? VAR_[VF][en() ? 1 : 0] : VF, t = en() ? 'only ' + n : 'solo ' + n;
+    wonly.innerHTML = '<button type="button" aria-label="' + esc(t + (en() ? ': show every variety' : ': mostra tutte le varietà')) + '">' + esc(t) + ' <span aria-hidden="true">✕</span></button>';
+  }
+  // the words of variety c (null: of all), at the first letter when open
+  function only(c, open) {
+    return META.then(function (m) {
+      VAR_ = m.var; VF = c && m.var[c] ? c : null;
+      chip();
+      return letters();
+    }).then(function (ls) {
+      var on = abc.querySelector('[aria-pressed="true"]');
+      return pick(on ? on.textContent : open ? ls[0] : null);
+    }).then(function () { return SVG; });
+  }
+  var VAR_ = null;
+  if (wonly) wonly.addEventListener('click', function (e) {
+    if (!e.target.closest('button')) return;
+    if (/^#wv=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    only(null).then(function () { var b = abc.querySelector('button'); if (b) b.focus({ preventScroll: true }); });
+  });
+  function bare(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, ''); }
+  function press(box, b) { box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }
+  function words2() {
+    if (!words) { abc2.innerHTML = ''; list.innerHTML = ''; back.hidden = true; return; }
+    var ws = words.filter(function (w) { return w[2] >= MIN; }), groups = {}, keys = [];
+    if (ws.length > MANY) ws.forEach(function (w) { var k = bare(w[0]).slice(0, 2) || w[0].charAt(0); if (!groups[k]) { groups[k] = []; keys.push(k); } groups[k].push(w); });
+    if (keys.length > 1) {
+      if (keys.indexOf(pre) < 0) pre = keys[0];
+      abc2.innerHTML = keys.map(function (k) { return '<button type="button" aria-pressed="' + (k === pre) + '">' + esc(k) + '</button>'; }).join('');
+      ws = groups[pre];
+    } else { abc2.innerHTML = ''; pre = null; }
+    list.innerHTML = ws.map(function (w) { return '<a href="#w=' + w[1] + '"' + (w[2] >= 10 ? ' class="many"' : '') + '>' + esc(w[0]) + '</a>'; }).join(' ');
+    back.hidden = ws.length < 40;
+  }
   if (abc) abc.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var on = b.getAttribute('aria-pressed') === 'true';
-    abc.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-    if (on) { list.innerHTML = ''; return; }
-    b.setAttribute('aria-pressed', 'true');
-    fetch(B + 'abc/' + b.textContent + '.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (ws) {
-      list.innerHTML = ws.map(function (w) { return '<a href="#w=' + w[1] + '"' + (w[2] >= 10 ? ' class="many"' : '') + '>' + esc(w[0]) + '</a>'; }).join(' ');
-    });
+    pick(b.getAttribute('aria-pressed') === 'true' ? null : b.textContent);
+  });
+  if (filt) filt.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    press(filt, b); MIN = +b.dataset.min; words2();
+  });
+  if (abc2) abc2.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    pre = b.textContent; words2();
+  });
+  if (back) back.addEventListener('click', function () {
+    var b = abc.querySelector('[aria-pressed="true"]') || abc.querySelector('button');
+    if (b) b.focus({ preventScroll: true });   // first, so that the letters of the search, hidden with the focus, do not move the target
+    (filt || abc).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   if (srcs) srcs.addEventListener('toggle', function () {
     if (!srcs.open || srcs.dataset.done) return;
@@ -387,7 +569,7 @@
     });
   });
   // the titles of the sources and the label of the map are written in the language of the page: drawn again when it changes
-  new MutationObserver(function () { if (last && shown === last[0]) draw(last[0], last[1]); }).observe(root, { attributes: true, attributeFilter: ['data-base'] });
+  new MutationObserver(function () { if (last && shown === last[0]) draw(last[0], last[1]); chip(); }).observe(root, { attributes: true, attributeFilter: ['data-base'] });
   // the word on screen as plain text: the Italian word, then the forms of each variety that has them
   function text(en) {
     if (!now) return '';
@@ -396,12 +578,12 @@
       var f = now[3][c]; if (!f || !f.length) return;
       t += VAR[c][en ? 1 : 0] + ': ' + f.map(function (x) { return x[0] + (x[2] ? ' (' + x[2] + ')' : ''); }).join(', ') + '\n';
     });
-    return t;
+    return t + location.origin + location.pathname + '#w=' + encodeURIComponent(shown) + '\n';
   }
   function fix(en) {
     if (!now) return '';
     return 'mailto:' + MAIL + '?subject=' + encodeURIComponent((en ? 'How to say it: ' : 'Come si dice: ') + now[0]) + '&body=' +
       encodeURIComponent(en ? 'Variety:\nWrong form:\nRight form:\nSource, if there is one:\n' : 'Varietà:\nForma sbagliata:\nForma giusta:\nFonte, se c’è:\n');
   }
-  window.CSD = { show: show, text: text, fix: fix };
+  window.CSD = { show: show, text: text, fix: fix, only: only, n: function () { return now ? now[1] : 0; } };
 })();
