@@ -54,7 +54,9 @@ class Texts(HTMLParser):
 
 
 def texts(page):
-    body, script = page.split("<script>", 1)
+    # the markup without its scripts, and the scripts together (one sits in the head, the main one in the body)
+    script = "\n".join(re.findall(r"<script>(.*?)</script>", page, re.S))
+    body = re.sub(r"<script>.*?</script>", "", page, flags=re.S)
     p = Texts()
     p.feed(body)
     for it in re.findall(r"L\('(?:[^'\\]|\\.)*',\s*'((?:[^'\\]|\\.)*)'\)", script):
