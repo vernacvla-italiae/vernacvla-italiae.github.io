@@ -4,7 +4,16 @@ dict/<lang>.rev.json maps an Italian or English word to the entries whose gloss 
 from the variety), and dict/sources.json lists the sources (title, url, license). Only the lexicons whose
 license lets them be published are read (public domain, CC0, GPL, and CC BY in all its forms, the
 non-commercial ones too, which a site without commerce that credits each source may publish); those for
-research only are left out, and so are those whose sample was too noisy (NOISY).
+research only are left out, and so are those whose sample was too noisy (NOISY). The words that the
+converters keep out of the training pairs, spelled as their gloss (casa = casa) or shorter than 3 letters
+(ca = casa), come from dict-only.tsv beside them and only fill the places the other entries leave free. A
+form spelled as its gloss is taken when it is one word, the same word is the gloss of another entry (so
+it is a word of the pivot language), the source is not a set of notes, whose notes start by quoting the
+word they explain ("Stanga, stangone: vocaboli indicanti dolorosa difficoltà nel pagare"), and the form
+has no capital where the source writes its headwords in lowercase (Alabama, Boé are names); a gloss
+of fewer than 3 letters (mi = io) is taken when at least 2 sources give it, which leaves out most
+truncations of the OCR (Utre = pl), and a gloss that is a grammatical abbreviation (grole = pi, the OCR of
+"pl.") is never taken.
 
     python3 scripts/dictionary.py <data dir written by the fetchers>
 """
@@ -22,6 +31,10 @@ NOISY = {"malara", "frisoni", "melchiori", "mattioli", "patriarchi", "ricci-tren
          "ostermann-proverbi", "contursi-domestico", "santalbino", "angiolini", "casaccia"}
 # corpora of sentences, whose short rows are titles or fragments rather than entries
 SENTENCES = re.compile(r"wiki(pedia|voyage|books)|tatoeba|smorfia")
+# sources of notes to a text rather than lexicons, by their title
+NOTES = re.compile(r"\bnotes\b|footnotes|authors?'?s?'? glosses|: the glosses", re.I)
+# grammatical abbreviations that the converters of the OCR take for a gloss (pl. read as pi, sost.)
+ABBREVIATIONS = {"pi", "pl", "sost", "agg", "avv", "sf", "sm"}
 ARTICLE = re.compile(r"^(il|lo|la|i|gli|le|l'|l’|un|uno|una|un'|the|a|an|to) ", re.I)
 
 
@@ -40,40 +53,69 @@ def readme(d):
     return lines[0].lstrip("# ").strip(), url, lic
 
 
+def senses(gloss):
+    """The senses of a gloss, without notes in brackets and articles, as keys."""
+    return [k for part in re.split(r"[,;/]| o | or ", re.sub(r"\(.*?\)", "", gloss))
+            if (k := key(ARTICLE.sub("", part.strip()))) and len(k.split()) <= 2]
+
+
+def read(f):
+    return list(csv.DictReader(f.open(encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE)) if f.exists() else []
+
+
 def lexicon(d):
     for name in ("lexicon.tsv", "pairs.tsv"):
         f = d / name
         if f.exists():
-            rows = list(csv.DictReader(f.open(encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE))
+            rows = read(f)
             if d.name == "smol":   # GATITOS, the word list, is the part with clean=0
-                return [r for r in rows if r["clean"] == "0"]
+                return [r for r in rows if r["clean"] == "0"], []
             # a lexicon: most entries one or two words on the side of the variety; in a vocabulary with
             # phrases besides (at least half the rows short) only the short rows are taken, below
             short = sum(len(r["text"].split()) <= 2 for r in rows)
             if name == "lexicon.tsv" or rows and (short > .9 * len(rows) or
                                                   short >= .5 * len(rows) and not SENTENCES.search(d.name)):
-                return rows
-    return []
+                return rows, read(d / "dict-only.tsv")
+    return [], []
 
 
 def main():
     sources, words = [], collections.defaultdict(lambda: collections.defaultdict(list))
+    extra, glosses = [], collections.defaultdict(set)   # (pivot, sense) -> sources that give it as a gloss
+    def add(r, src):
+        head, gloss = (" ".join(x.split()).rstrip(".;:") for x in (r["text"], r["ref"]))
+        if not head or not gloss or len(head.split()) > 2:
+            return
+        e = words[r["lang"]][key(head)]
+        if len(e) < PER_WORD and not any(x[1].lower() == gloss.lower() for x in e):
+            e.append([head, gloss, r["pivot"], src])
     for d in sorted(p for p in DATA.glob("*/*") if p.is_dir()):
         info = readme(d)
         if not info or not OPEN.search(info[2]) or CLOSED.search(info[2]) or d.name in NOISY:
             continue
-        rows = lexicon(d)
+        rows, more = lexicon(d)
         if not rows:
             continue
         src = len(sources)
         sources.append({"title": info[0], "url": info[1], "license": "public domain" if re.search("public domain", info[2], re.I) and not re.search("CC", info[2].split(";")[0]) else re.split(r" \(|;|, ", info[2])[0].rstrip(".")})
         for r in rows:
-            head, gloss = (" ".join(x.split()).rstrip(".;:") for x in (r["text"], r["ref"]))
-            if not head or not gloss or len(head.split()) > 2:
+            add(r, src)
+        lower = sum(r["text"][:1].islower() for r in rows) > len(rows) / 2   # headwords in lowercase
+        extra += [(r, src, bool(NOTES.search(info[0])) or lower and r["text"][:1].isupper()) for r in more]
+        for r in rows + more:
+            if r["text"] != r["ref"]:
+                for k in senses(r["ref"]):
+                    glosses[r["pivot"], k].add(src)
+    for r, src, skip in extra:   # dict-only.tsv: in the places left free
+        if r["pivot"] == "it" and key(r["ref"]) in ABBREVIATIONS:
+            continue
+        if r["text"] == r["ref"]:
+            if " " in r["text"] or skip or not glosses.get((r["pivot"], key(r["ref"]))):
                 continue
-            e = words[r["lang"]][key(head)]
-            if len(e) < PER_WORD and not any(x[1].lower() == gloss.lower() for x in e):
-                e.append([head, gloss, r["pivot"], src])
+        elif sum(c.isalpha() for c in r["ref"]) < 3:
+            if not senses(r["ref"]) or any(len(glosses.get((r["pivot"], k), ())) < 2 for k in senses(r["ref"])):
+                continue
+        add(r, src)
     out = ROOT / "dict"
     out.mkdir(exist_ok=True)
     (out / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -82,9 +124,8 @@ def main():
         rev = collections.defaultdict(list)   # every sense of the gloss, without its article, to the entry
         for e in w.values():
             for x in e:
-                for part in re.split(r"[,;/]| o | or ", re.sub(r"\(.*?\)", "", x[1])):
-                    k = key(ARTICLE.sub("", part.strip()))
-                    if k and len(k.split()) <= 2 and len(rev[k]) < PER_WORD and x not in rev[k]:
+                for k in senses(x[1]):
+                    if len(rev[k]) < PER_WORD and x not in rev[k]:
                         rev[k].append(x)
         (out / f"{lang}.rev.json").write_text(json.dumps(rev, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"{lang}: {len(w)} words, {len(rev)} Italian or English words")

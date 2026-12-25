@@ -11,7 +11,7 @@ two; a form is left out when it has digits, another script or other traces of OC
 preposition, when it is an error of a dictionary listed in BAD, or when it is an Italian word unlike
 the headword that a single source prone to OCR errors gives and no other variety confirms
 (common_words(), off for now). The forms that a source gives and its dictionary leaves out (a form
-spelled as its gloss, a form of two letters, a gloss in English only) come from the list add of
+misread by the OCR, one its converter drops, a gloss in English only) come from the list add of
 autowords-lexicon.json, each with where the source gives it. A family made here is a grouping by
 similar forms, not an etymology: it has no etymon and says so.
 """
@@ -49,7 +49,7 @@ RENAME = LEX["rename"]                                       # nobilita -> nobil
 # entries whose gloss has no accent but whose form means the accented homograph: (key, variety, form) -> headword
 ROUTE = {tuple(k.split("|")): v for k, v in LEX["route"].items()}
 # forms that a source of dict/sources.json gives for a headword and that its dictionary leaves out (a form
-# spelled as its Italian gloss, a form of two letters, a gloss in English only): [headword, variety, form, source, where]
+# misread by the OCR, one its converter drops, a gloss in English only): [headword, variety, form, source, where]
 ADD = LEX["add"]
 
 # errors of the dictionaries found by reading the pages: (headword, variety, form)
