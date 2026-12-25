@@ -10,6 +10,12 @@
 
   function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function bi(it, en) { return '<span data-l="en">' + en + '</span><span data-l="it" lang="it">' + it + '</span>'; }
+  // a message written after the page was translated: its Italian through the translation of the interface (window.T), as
+  // the messages of the dictionary, in the language of the page when there is one
+  function biT(it, en) {
+    var t = window.T ? window.T(it) : it;
+    return t === it ? bi(it, en) : '<span data-l="en">' + en + '</span><span data-l="it" lang="' + document.documentElement.lang + '">' + t + '</span>';
+  }
   function en() { return root.getAttribute('data-base') === 'en'; }
   // the place of a form, in English when the data give it (Tuscany for Toscana)
   function place(p) { return en() && WHERE[p] || p; }
@@ -523,16 +529,16 @@
       if (d[slug]) draw(slug, d[slug]);
       else {
         drawn = null;
-        out.innerHTML = '<h3 class="wt">' + bi('Parola non trovata', 'Word not found') + '</h3><p>' +
-          bi('Non è fra le parole della sezione: cercala qui sopra o sceglila dall’elenco qui sotto.', 'It is not among the words of the section: search it above or pick it from the list below.') +
-          ' <a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Come si dice ' + slug) + '">' + bi('Conosci la parola? Scrivici.', 'Do you know the word? Write to us.') + '</a></p>';
+        out.innerHTML = '<h3 class="wt">' + biT('Parola non trovata', 'Word not found') + '</h3><p>' +
+          biT('Non è fra le parole della sezione: cercala qui sopra o sceglila dall’elenco qui sotto.', 'It is not among the words of the section: search it above or pick it from the list below.') +
+          ' <a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Come si dice ' + slug) + '">' + biT('Conosci la parola? Scrivici.', 'Do you know the word? Write to us.') + '</a></p>';
       }
       return d[slug] ? d[slug][0] || slug : false;   // the Italian word, for the search bar
     }, function () {
       if (me !== asked) return;
       shown = null; last = null; drawn = null;
-      out.innerHTML = '<h3 class="wt">' + bi('Sei offline', 'You are offline') + '</h3><p>' +
-        bi('Questa parola non è ancora salvata sul dispositivo: si salva quando la si apre in linea.', 'This word is not saved on this device yet: it is saved when it is opened online.') + '</p>';
+      out.innerHTML = '<h3 class="wt">' + biT('Sei offline', 'You are offline') + '</h3><p>' +
+        biT('Questa parola non è ancora salvata sul dispositivo: si salva quando la si apre in linea.', 'This word is not saved on this device yet: it is saved when it is opened online.') + '</p>';
       return null;
     });
   }
@@ -588,7 +594,7 @@
     return wordsOf(l).then(function (ws) {
       if (!b.isConnected || b.getAttribute('aria-pressed') !== 'true' || c !== VF) return;
       words = ws; words2();
-      if (!ws) list.innerHTML = '<span class="off">' + bi('Sei offline: le parole di questa lettera non sono ancora salvate sul dispositivo.', 'You are offline: the words of this letter are not saved on this device yet.') + '</span>';
+      if (!ws) list.innerHTML = '<span class="off">' + biT('Sei offline: le parole di questa lettera non sono ancora salvate sul dispositivo.', 'You are offline: the words of this letter are not saved on this device yet.') + '</span>';
     });
   }
   function chip() {

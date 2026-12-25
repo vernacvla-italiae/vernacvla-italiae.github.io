@@ -73,5 +73,35 @@
   "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora, fra cui il siciliano di Arba Sicula (Climbing the Ladder); il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
   "Un sôl model al tradûs fra dôs varietâts cualsisei de tabele, il talian e l'inglês: NLLB-200 3.3B adatât ai tescj paralêi cjapâts sù fin cumò, tra i quai il sicilian di Arba Sicula (Climbing the Ladder); il model, i siei ponts e i siei limits cognossûts a son su Hugging Face. Pal sicilian, il tradutôr uficiâl, tignût inzornât, al è Napizia Translate. Il servizi si indurmidìs cuant che nissun lu dopre, duncje la prime traduzion e pues domandâ fin a un minût.",
   "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "Vernacvla Italiae è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti della cultura italiana: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra traduttori neurali fra ciascuna varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati.",
+  "Vernacvla Italiae e je une organizazion vierte che e tutele e e difont lis lenghis regjonâls e i dialets de culture taliane: e cjape sù tescj scrits in ogni varietât adun cu la lôr traduzion, e su chescj e adestre tradutôrs neurâi fra ogni varietât, il talian e l'inglês, che e publiche in mût viert adun cui dâts.",
+  "older version of Vernacvla Italiæ è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti d'Italia: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra un solo traduttore neurale fra tutte le varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati la cui licenza lo consente."
+ ],
+ [
+  "Se avete testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scriveteci: ogni fonte è citata nei dati e nei modelli.",
+  "Se o vês tescj intune lenghe regjonâl o intun dialet de Italie cu la lôr traduzion (libris, rivistis, teatri, proverbis), scrivinus: ogni font e je citade tai dâts e tai modei.",
+  "older version of Se hai testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scrivici: ogni fonte è citata nei dati e nei modelli."
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "Un sôl model al tradûs fra dôs varietâts cualsisei de tabele, il talian e l'inglês: NLLB-200 3.3B adatât ai tescj paralêi cjapâts sù fin cumò (al massim 12 000 cubiis par varietât e direzion, gjavadis fûr di dutis lis sôs fonts), come che Climbing the Ladder al à fat pal sicilian; il model, i siei ponts e i siei limits cognossûts a son su Hugging Face. Pal sicilian, il tradutôr uficiâl, tignût inzornât, al è Napizia Translate. Il servizi si indurmidìs cuant che nissun lu dopre, duncje la prime traduzion e pues domandâ fin a un minût.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "Il servizio tiene fuori dalle traduzioni in siciliano le parole che scrive solo il corso, perché il modello tende a scivolare nel corso; i punteggi qui sotto sono senza quel filtro.",
+  "Il servizi al ten fûr des traduzions in sicilian lis peraulis che dome il cors al scrîf, parcè che il model al tint a sbrissâ tal cors; i ponts chi sot a son cence chel filtri.",
+  "older version of Il servizio toglie dalle traduzioni in siciliano le parole che esistono solo nella grafia del corso, perché il modello tende a scivolare nel corso (come già fa NLLB-200 senza adattamento); i punteggi qui sotto sono senza quel filtro."
+ ],
+ [
+  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test",
+  "NLLB-200 3.3B sul nestri test, cence e cun l'adatament a dutis lis varietâts; n al è il numar di frasis dal test",
+  "older version of chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test"
+ ],
+ [
+  "grazie, la rivediamo e la usiamo per addestrare il prossimo modello",
+  "graciis, le riviodìn e le doprìn par adestrâ il prossim model",
+  "older version of grazie: la rivediamo e, se è giusta, la usiamo per addestrare il prossimo modello"
  ]
 ]

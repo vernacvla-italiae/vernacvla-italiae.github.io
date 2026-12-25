@@ -18,5 +18,25 @@
   "tutte le fonti",
   "tutti li fonti",
   "nearest: 0.69 Tutte le parole"
+ ],
+ [
+  "Vernacvla Italiae è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti della cultura italiana: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra traduttori neurali fra ciascuna varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati.",
+  "Vernacvla Italiae è na organizzazzioni aperta ca tutela e diffunni li lingui riggiunali e li dialetti dâ cultura taliana: ricogghi testi scritti in ciascuna varietà nzèmmula â sò traduzzioni, e supra chisti addestra tradutturi neurali tra ciascuna varietà, lu talianu e lu nglisi, ca rilascia apertamenti nzèmmula ê dati.",
+  "older version of Vernacvla Italiæ è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti d'Italia: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra un solo traduttore neurale fra tutte le varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati la cui licenza lo consente."
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "Un sulu modellu traduci tra qualunchi dui dî varietà ntâ tavula, talianu e nglisi: NLLB-200 3.3B adattatu ê testi parallelli ricugghiuti finu a ora (a lu cchiù 12 000 coppii pi varietà e direzzioni, estratti tra tutti li sò fonti), comu Climbing the Ladder fici pû sicilianu; lu modellu, li sò punteggi e li sò limiti canusciuti sunnu supra Hugging Face. Pû sicilianu, lu tradutturi officiali, mantinutu agghiurnatu, è Napizia Translate. Lu sirvizziu dormi quannu nuddu l'usa, quinni la prima traduzzioni pò richiediri finu a un minutu.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "Il servizio tiene fuori dalle traduzioni in siciliano le parole che scrive solo il corso, perché il modello tende a scivolare nel corso; i punteggi qui sotto sono senza quel filtro.",
+  "Lu sirvizziu teni fora dî traduzzioni in sicilianu li palori ca scrivi sulu lu corsu, pirchì lu modellu tenni a sciddicari ntô corsu; li punteggi ccà sutta sunnu senza chiddu filtru.",
+  "older version of Il servizio toglie dalle traduzioni in siciliano le parole che esistono solo nella grafia del corso, perché il modello tende a scivolare nel corso (come già fa NLLB-200 senza adattamento); i punteggi qui sotto sono senza quel filtro."
+ ],
+ [
+  "grazie, la rivediamo e la usiamo per addestrare il prossimo modello",
+  "grazzi, la rividemu e l'usamu pi addestrari lu prossimu modellu",
+  "older version of grazie: la rivediamo e, se è giusta, la usiamo per addestrare il prossimo modello"
  ]
 ]

@@ -7,7 +7,8 @@ the page can be read in each of them and follows the model as it changes.
 The text of every element marked data-l="it" (and every Italian string of the script: the map
 cards, written as L('en', 'it'), the strings passed to T(), the messages of flash(), written as
 ['en', 'it'], and the names of the tenses of the conjugator) is sent to the translator, and i18n/<lang>.json maps it
-to its translation. A reader's correction goes in i18n/overrides/<lang>.json, which the page
+to its translation; so are the strings of come-si-dice/csd.js passed to T() or biT(), and the heading, the line
+over it and the introduction that scripts/pages.py writes in each page of a variety (siciliano.html, ...). A reader's correction goes in i18n/overrides/<lang>.json, which the page
 applies over the automatic one; this script never touches it, and never sends the strings it corrects. A
 translation that loops (the same words three times in a row, more repeated groups of three words than the
 Italian has, or a text much longer than the Italian) is written as the Italian itself, and the page keeps
@@ -76,6 +77,20 @@ def texts(page):
     tense, nonfin = (re.search(rf"var {v} = (.*?);", script, re.S).group(1) for v in ("TENSE", "NONFIN"))
     p.out += re.findall(r": '([^']+)'", tense) + re.findall(r"\['\w+', '([^']+)'", nonfin)
     return list(dict.fromkeys([t for t in p.out + EXTRA if t and t not in KEEP]))
+
+
+def pages():
+    """The Italian strings of csd.js, and those that only the pages of the varieties have (their heading, eyebrow
+    and introduction), which index.html does not hold."""
+    csd = (ROOT / "come-si-dice" / "csd.js").read_text(encoding="utf-8")
+    out = [norm(t.replace("\\'", "'")) for t in re.findall(r"\b(?:T|biT)\('((?:[^'\\]|\\.)+)'", csd)]
+    for f in sorted(ROOT.glob("*.html")):
+        page = f.read_text(encoding="utf-8")
+        if f.name != "index.html" and "var PRESET = " in page:
+            p = Texts()
+            p.feed(re.sub(r"<script>.*?</script>", "", page, flags=re.S))
+            out += p.out
+    return [t for t in out if t and t not in KEEP]
 
 
 def translate(text, tgt):
@@ -165,6 +180,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     langs = site() if args == ["all"] else args
     strings = texts((ROOT / "index.html").read_text(encoding="utf-8"))
+    strings = list(dict.fromkeys(strings + pages()))
     calls = sum(one(lang, strings, "--new" in sys.argv) for lang in langs)
     print(calls, "strings sent to the translator")
 

@@ -52,8 +52,8 @@ def sub(pattern, new, text):
 def page(index, slug, code, name, dal, en, other):
     url = SITE + slug
     also = f" ({other})" if other else ""
-    # "Traduttore siciliano–italiano", "Traduttore dialetti mediani–italiano"
-    title = f"Traduttore {name.removeprefix('dei ')}–italiano online e gratuito · Vernacvla Italiæ"
+    # "Traduttore siciliano–italiano", "Traduttore dei dialetti mediani–italiano"
+    title = f"Traduttore {name}–italiano online e gratuito · Vernacvla Italiæ"
     has_dict = (ROOT / "dict" / code).is_dir()
     conj = f"'{code}'" in re.search(r"var CONJ = \{\}, CONJS = \[(.*?)\]", index).group(1)
     desc = (f"Traduttore automatico gratuito {dal}{also} all’italiano e all’inglese, e viceversa"

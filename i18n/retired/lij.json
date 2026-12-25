@@ -98,5 +98,30 @@
   "copiato",
   "copiou",
   "nearest: 0.83 copia"
+ ],
+ [
+  "Vernacvla Italiae è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti della cultura italiana: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra traduttori neurali fra ciascuna varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati.",
+  "Vernacvla Italiae a l'é unn'organizzaçion averta ch'a l'avvarda e a spantega e lengue regionale e i dialetti da coltua italiaña: a l'arrecugge di testi scriti inte ciascheduña varietæ insemme a-a seu traduçion, e in sce sti chì a l'addestra di traduttoî neurali tra ciascheduña varietæ, l'italian e l'ingleise, ch'a pubbrica apertamente insemme a-i dæti.",
+  "older version of Vernacvla Italiæ è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti d'Italia: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra un solo traduttore neurale fra tutte le varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati la cui licenza lo consente."
+ ],
+ [
+  "Se avete testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scriveteci: ogni fonte è citata nei dati e nei modelli.",
+  "Se gh'ei di testi inte unna lengua regionale ò inte un dialetto d'Italia co-a seu traduçion (libbri, reviste, tiatro, proverbi), scriveine: ògni vivagna a l'é çittâ inti dæti e inti modelli.",
+  "older version of Se hai testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scrivici: ogni fonte è citata nei dati e nei modelli."
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "Un solo modello o traduxe tra doe quæsesegge de varietæ da tabella, l'italian e l'ingleise: NLLB-200 3.3B adattou a-i testi paralleli recuggeiti fin à oua (a-o ciù 12 000 cobbie pe varietæ e direçion, piggiæ tra tutte e seu vivagne), comme o l'à fæto Climbing the Ladder pe-o siçilian; o modello, i seu ponti e i seu limiti conosciui son in sce Hugging Face. Pe-o siçilian, o traduttô offiçiâ, tegnuo agiornou, o l'é Napizia Translate. O serviçio o s'addormia quande nisciun o l'addeuvia, donca a primma traduçion a peu domandâ fin à un menuto.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "Il servizio tiene fuori dalle traduzioni in siciliano le parole che scrive solo il corso, perché il modello tende a scivolare nel corso; i punteggi qui sotto sono senza quel filtro.",
+  "O serviçio o tegne feua da-e traduçioin in siçilian e paròlle che solo o còrso o scrive, perché o modello o tende à sguggiâ into còrso; i ponti chì sotta son sensa quello filtro.",
+  "older version of Il servizio toglie dalle traduzioni in siciliano le parole che esistono solo nella grafia del corso, perché il modello tende a scivolare nel corso (come già fa NLLB-200 senza adattamento); i punteggi qui sotto sono senza quel filtro."
+ ],
+ [
+  "grazie, la rivediamo e la usiamo per addestrare il prossimo modello",
+  "graçie, a rivedemmo e a deuviemmo pe addestrâ o pròscimo modello",
+  "older version of grazie: la rivediamo e, se è giusta, la usiamo per addestrare il prossimo modello"
  ]
 ]

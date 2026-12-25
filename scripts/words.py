@@ -457,6 +457,14 @@ def shards(d, words):
     return out
 
 
+def clean_url(u):
+    """An address without the <> around it and the punctuation after it, as scripts/dictionary.py writes it."""
+    u = u.strip().strip("<>")
+    while u and (u[-1] in ".,;:" or u[-1] == ")" and u.count("(") < u.count(")")):
+        u = u[:-1]
+    return u
+
+
 def short_en(short):
     """The short name in English: Petronella and Fiorenzo for Petronella e Fiorenzo."""
     return short.replace(" e ", " and ")
@@ -467,7 +475,7 @@ def source_row(d, s, ref):
     lic = s.get("license") or ""
     li = LICENSE.get(lic, (lic, lic))
     short = short_source(s["title"])
-    return [short, title_it(s["title"]), s["title"], (s.get("url") or "").strip("<>"), li[0], li[1], int(d.restricted(ref)), short_en(short)]
+    return [short, title_it(s["title"]), s["title"], clean_url(s.get("url") or ""), li[0], li[1], int(d.restricted(ref)), short_en(short)]
 
 
 def hand_entry(d, w):
@@ -512,7 +520,7 @@ def merge_research(d, w, r):
         k = "r" + str(len(local))
         lic = s.get("license") or ""
         li = LICENSE.get(lic, (lic, lic))
-        local[k] = [s.get("title", "")[:40], title_it(s.get("title", "")), s.get("title", ""), s.get("url", ""), li[0], li[1],
+        local[k] = [s.get("title", "")[:40], title_it(s.get("title", "")), s.get("title", ""), clean_url(s.get("url", "")), li[0], li[1],
                     int(any(t in lic.lower() for t in ("research", "not stated", "not verified")))]
         return k
     fams = r.get("families") or []

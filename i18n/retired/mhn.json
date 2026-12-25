@@ -258,5 +258,35 @@
   "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà",
   "NLLB-200 3.3B af inser test, a'ne ont pet en u'passen af òlla de varietetn",
   "older version of chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test"
+ ],
+ [
+  "Vernacvla Italiae è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti della cultura italiana: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra traduttori neurali fra ciascuna varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati.",
+  "Vernacvla Italiae ist an offena organisazion as schutzt ont verbraitet de regionaln sprochen ont de dialektn va de balsch kultur: si klaupt zòmm tekstn gschriben en an iatn varietet zòmm pet de sai' ibersetzung, ont pet doi learnt si neuraln ibersetzer zbischn an iatn varietet, s balsch ont s englesch, as si offet zòmm pet de datn aussgip.",
+  "older version of Vernacvla Italiæ è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti d'Italia: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra un solo traduttore neurale fra tutte le varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati la cui licenza lo consente."
+ ],
+ [
+  "Se avete testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scriveteci: ogni fonte è citata nei dati e nei modelli.",
+  "Benn es tekstn hòt en a regionala sproch oder en an dialekt va Balschlònt pet de sai'na ibersetzung (piacher, zaitschriftn, teater, sprich), schraipt ins: an iada quell kimmt gnennt en de datn ont en de modeln.",
+  "older version of Se hai testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scrivici: ogni fonte è citata nei dati e nei modelli."
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "An oa'zeger model ibersetzt zbischn zboa beleg varietetn va de tobell, s balsch ont s englesch: NLLB-200 3.3B, u'gapasst en de parallel tekstn as finz iaz zòmmklaupt sai' (finz za 12 000 parn ver varietet ont richtung, ausganommen va òlla de sai'na quelln), bia Climbing the Ladder ver s sizilianisch gamòcht hòt; der model, de sai'na puntn ont de sai'na bekonntn grenzn sai' af Hugging Face. Ver s sizilianisch der offiziale ibersetzer, as olbe nai gahòltn kimmp, ist Napizia Translate. Der dinst schloft ai' benn niamp en praucht, ont asou de earste ibersetzung kònn finz an minut tauern.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "Il servizio tiene fuori dalle traduzioni in siciliano le parole che scrive solo il corso, perché il modello tende a scivolare nel corso; i punteggi qui sotto sono senza quel filtro.",
+  "Der dinst lòt aus van de sizilianischen ibersetzungen de beirter as lai s korsisch schraipt, drum as der model gearn ins korsisch rutscht; de puntn do unt sai' a'ne sèll filter.",
+  "older version of Il servizio toglie dalle traduzioni in siciliano le parole che esistono solo nella grafia del corso, perché il modello tende a scivolare nel corso (come già fa NLLB-200 senza adattamento); i punteggi qui sotto sono senza quel filtro."
+ ],
+ [
+  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test",
+  "NLLB-200 3.3B af inser test, a'ne ont pet en u'passen af òlla de varietetn; n ist de zòl va de setz van test",
+  "older version of chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test"
+ ],
+ [
+  "grazie, la rivediamo e la usiamo per addestrare il prossimo modello",
+  "vergèltsgott, ber schaung se bider u' ont ber prauchen se ver za learnen en model as kimmp",
+  "older version of grazie: la rivediamo e, se è giusta, la usiamo per addestrare il prossimo modello"
  ]
 ]

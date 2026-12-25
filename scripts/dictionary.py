@@ -29,9 +29,27 @@ OPEN = re.compile(r"public domain|CC0|CC BY|GPL", re.I)
 CLOSED = re.compile(r"research use only|not redistributed|protected|not verified|have not verified|riserva", re.I)
 PER_WORD = 6
 # sources left out until they are cleaned: OCR or alignment errors in a sample of their entries
+# a folder enters the dictionaries only once it has been checked: either it is registered for training in
+# vernacvla/sources.py (the pipeline next to the data), or it serves the dictionaries only and is listed here;
+# a folder that the search for sources has just written stays out until its check accepts it
+DICT_ONLY = {
+    "abruzzese/finamore-dialetto-lingua", "abruzzese/romani-abruzzesismi", "calabrese/scerbo-calabro",
+    "cimbro/schmeller-cimbrisch", "cimbro/wiktionary-glosse", "cimbro/zingerle-lusern", "comuni/belli-sonetti",
+    "comuni/giangiacomi-anconitano", "comuni/romanesco-glosse", "corso/co-wiktionary",
+    "francoprovenzale/wiktionary-glosse", "friulano/panlex", "friulano/wiktionary-glosse",
+    "ladino/alton-vocabolario", "ladino/apertium-lld-ita", "ladino/panlex", "ladino/wiktionary-glosse",
+    "ligure/panlex", "ligure/wiktionary-glosse", "lombardo/gambini-pavese", "lombardo/panlex",
+    "lombardo/samarani-cremasco", "lombardo/wiktionary-glosse", "lucano/danzi-potentino",
+    "napoletano/basile-croce-note", "napoletano/digiacomo-glossario", "napoletano/galiani-vocabolario",
+    "napoletano/imbriani-avellinesi", "napoletano/puoti-domestico", "piemontese/panlex",
+    "piemontese/wiktionary-glosse", "sardo/panlex", "sardo/wiktionary-glosse", "siciliano/biundi",
+    "siciliano/panlex", "siciliano/scn-wiktionary", "siciliano/wiktionary-glosse", "veneto/goldoni-note",
+    "veneto/panlex", "veneto/wiktionary-glosse"
+}
 NOISY = {"malara", "frisoni", "melchiori", "mattioli", "patriarchi", "ricci-trentino", "azzolini", "cesarini-sforza",
          "nazari-bellunese", "nazari-veneziano", "nazari-vicentino", "vecwikisource-glosse", "pirona",
-         "ostermann-proverbi", "contursi-domestico", "santalbino", "angiolini", "casaccia"}
+         "ostermann-proverbi", "contursi-domestico", "santalbino", "angiolini", "casaccia", "arrighi-milanese",
+         "bertoldo-bolognese"}
 # corpora of sentences, whose short rows are titles or fragments rather than entries
 SENTENCES = re.compile(r"wiki(pedia|voyage|books)|tatoeba|smorfia")
 # sources of notes to a text rather than lexicons, by their title
@@ -43,7 +61,7 @@ ARTICLE = re.compile(r"^(il|lo|la|i|gli|le|l'|l’|un|uno|una|un'|the|a|an|to) "
 
 def key(w):
     w = unicodedata.normalize("NFD", w.lower())
-    return unicodedata.normalize("NFC", "".join(c for c in w if unicodedata.category(c) != "Mn")).strip(" .,;:!?'’\"")
+    return unicodedata.normalize("NFC", "".join(c for c in w if unicodedata.category(c) != "Mn")).strip(" .,;:!?'‘’\"")
 
 
 def readme(d):
@@ -52,8 +70,20 @@ def readme(d):
         return None
     lines = f.read_text(encoding="utf-8").splitlines()
     lic = next((l.split(":", 1)[1].strip() for l in lines if l.lower().startswith(("license:", "licence:"))), "")
-    url = next((l.split(":", 1)[1].strip().split()[0] for l in lines if l.startswith("URL:")), "")
+    url = next((clean_url(m.group(1)) for l in lines if (m := URL.match(l))), "")
     return lines[0].lstrip("# ").strip(), url, lic
+
+
+# the address on the line URL: of a README, without the <> around it and the punctuation of the sentence after
+# it (a comma, a full stop, a bracket that it does not open); commas inside it stay (Opere_complete,_Venezia_1907)
+URL = re.compile(r"^URL: *<?(https?://[^\s>]+)")
+
+
+def clean_url(u):
+    u = u.strip("<>")
+    while u and (u[-1] in ".,;:" or u[-1] == ")" and u.count("(") < u.count(")")):
+        u = u[:-1]
+    return u
 
 
 def senses(gloss):
@@ -110,12 +140,18 @@ def main():
         head, gloss = (" ".join(x.split()).rstrip(".;:") for x in (r["text"], r["ref"]))
         if not head or not gloss or len(head.split()) > 2:
             return
+        # a word of a variety in another script (καρα among Neapolitan entries) is an error of the source, except in Griko,
+        # which some sources write in Greek letters
+        if r["lang"] != "grk" and any(c.isalpha() and not unicodedata.name(c, "").startswith("LATIN") for c in head):
+            return
         e = words[r["lang"]][key(head)]
         if len(e) < PER_WORD and not any(x[1].lower() == gloss.lower() for x in e):
             e.append([head, gloss, r["pivot"], src])
+    registered = (DATA.parent / "vernacvla" / "vernacvla" / "sources.py").read_text(encoding="utf-8")
     for d in sorted(p for p in DATA.glob("*/*") if p.is_dir()):
         info = readme(d)
-        if not info or not OPEN.search(info[2]) or CLOSED.search(info[2]) or d.name in NOISY:
+        if (not info or not OPEN.search(info[2]) or CLOSED.search(info[2]) or d.name in NOISY
+                or (f"{d.parent.name}/{d.name}" not in registered and f"{d.parent.name}/{d.name}" not in DICT_ONLY)):
             continue
         rows, more = lexicon(d)
         if not rows:

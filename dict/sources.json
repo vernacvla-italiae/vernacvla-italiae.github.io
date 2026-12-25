@@ -30,6 +30,12 @@
   "dir": "calabrese/degregorio-grecita"
  },
  {
+  "title": "Dorsa, La tradizione greco-latina nei dialetti della Calabria citeriore (1876): glossary headwords",
+  "url": "https://archive.org/details/latradizionegre00dorsgoog",
+  "license": "public domain",
+  "dir": "calabrese/dorsa-calabria"
+ },
+ {
   "title": "Scerbo, Sul dialetto calabro (1886)",
   "url": "https://archive.org/details/ScerboDialettoCalabro",
   "license": "public domain",
@@ -73,13 +79,13 @@
  },
  {
   "title": "Romanesco poems on it.wikisource: the authors' glosses",
-  "url": "<https://it.wikisource.org/wiki/Indice:Ferretti_-_Centoventi_sonetti_in_dialetto_romanesco.pdf>",
+  "url": "https://it.wikisource.org/wiki/Indice:Ferretti_-_Centoventi_sonetti_in_dialetto_romanesco.pdf",
   "license": "public domain",
   "dir": "comuni/romanesco-glosse"
  },
  {
   "title": "Wikibooks, courses of Neapolitan and of the dialect of Pizzone",
-  "url": "https://en.wikibooks.org/wiki/Neapolitan,",
+  "url": "https://en.wikibooks.org/wiki/Neapolitan",
   "license": "CC BY-SA 4.0",
   "dir": "comuni/wikibooks-sud"
  },
@@ -91,7 +97,7 @@
  },
  {
   "title": "Viale, Canti popolari corsi con note (1855): the glosses",
-  "url": "<https://archive.org/details/cantipopolarico00unkngoog>",
+  "url": "https://archive.org/details/cantipopolarico00unkngoog",
   "license": "public domain",
   "dir": "corso/viale-canti"
  },
@@ -103,25 +109,25 @@
  },
  {
   "title": "Wiktionary translation tables, Corsican",
-  "url": "<https://kaikki.org/itwiktionary/Italiano/>",
+  "url": "https://kaikki.org/itwiktionary/Italiano/",
   "license": "CC BY-SA 4.0",
   "dir": "corso/wiktionary-traduzioni"
  },
  {
   "title": "Aureli, Nuovo dizionario usuale tascabile del dialetto bolognese (1851)",
-  "url": "<https://archive.org/details/nuovodizionario00auregoog>,",
+  "url": "https://archive.org/details/nuovodizionario00auregoog",
   "license": "public domain",
   "dir": "emiliano/aureli-bolognese"
  },
  {
   "title": "Azzi, Vocabolario domestico ferrarese-italiano (1857)",
-  "url": "<https://archive.org/details/vocabolariodome00azzigoog>",
+  "url": "https://archive.org/details/vocabolariodome00azzigoog",
   "license": "public domain",
   "dir": "emiliano/azzi-ferrarese"
  },
  {
   "title": "Galvani, Saggio di un glossario modenese (1868)",
-  "url": "<https://archive.org/details/saggiodiunglossa00galv>,",
+  "url": "https://archive.org/details/saggiodiunglossa00galv",
   "license": "public domain",
   "dir": "emiliano/galvani-modenese"
  },
@@ -139,7 +145,7 @@
  },
  {
   "title": "Wiktionary translation tables, Emilian and Romagnol",
-  "url": "<https://kaikki.org/itwiktionary/Italiano/>",
+  "url": "https://kaikki.org/itwiktionary/Italiano/",
   "license": "CC BY-SA 4.0",
   "dir": "emiliano/wiktionary-traduzioni"
  },
@@ -330,6 +336,12 @@
   "dir": "molisano/cremonese-agnone"
  },
  {
+  "title": "Amalfi, Canti del popolo di Piano di Sorrento (1883), glosses of the footnotes",
+  "url": "https://archive.org/details/canti_del_popolo_di_piano_di_sorrento",
+  "license": "public domain",
+  "dir": "napoletano/amalfi-piano-sorrento"
+ },
+ {
   "title": "Basile, Lo cunto de li cunti, ed. Croce (1891), glosses of the footnotes",
   "url": "https://it.wikisource.org/wiki/Indice:Basile_-_Lu_cunto_de_li_cunti,_Vol.I.djvu",
   "license": "public domain",
@@ -354,6 +366,12 @@
   "dir": "napoletano/digiacomo-glossario"
  },
  {
+  "title": "Di Giacomo, Poesie (1907), glossary",
+  "url": "https://commons.wikimedia.org/wiki/File:Poesie_-_Salvatore_di_Giacomo.djvu",
+  "license": "public domain",
+  "dir": "napoletano/digiacomo-poesie-glossario"
+ },
+ {
   "title": "Galiani and the Accademici Filopatridi, Vocabolario delle parole del dialetto napoletano (1789)",
   "url": "https://archive.org/details/bub_gb_NxcJAAAAQAAJ",
   "license": "public domain",
@@ -376,6 +394,12 @@
   "url": "https://archive.org/details/cantipopolariav00igoog",
   "license": "public domain",
   "dir": "napoletano/imbriani-avellinesi"
+ },
+ {
+  "title": "Imbriani, XII conti pomiglianesi (1876), glosses of the footnotes",
+  "url": "https://archive.org/details/xiiiedodicicont00imbrgoog",
+  "license": "public domain",
+  "dir": "napoletano/imbriani-pomiglianesi"
  },
  {
   "title": "Molinaro Del Chiaro, Canti popolari raccolti in Napoli (1916), glosses of the footnotes",
@@ -439,7 +463,7 @@
  },
  {
   "title": "Corso elementare di Piemontese, Glossario minimo and Gramàtica piemontèisa (pms.wikisource)",
-  "url": "https://pms.wikisource.org/wiki/Lenga_piemontèisa/Corso_elementare_di_Piemontese,",
+  "url": "https://pms.wikisource.org/wiki/Lenga_piemontèisa/Corso_elementare_di_Piemontese",
   "license": "CC BY-SA 4.0",
   "dir": "piemontese/corso-wikisource"
  },
@@ -472,6 +496,12 @@
   "url": "https://kaikki.org/dictionary/Piedmontese/",
   "license": "CC BY-SA 4.0",
   "dir": "piemontese/wiktionary-glosse"
+ },
+ {
+  "title": "Piedmontese Wiktionary in the Wikimedia Incubator (Wt/pms)",
+  "url": "https://incubator.wikimedia.org/wiki/Wt/pms",
+  "license": "CC BY-SA 4.0",
+  "dir": "piemontese/wiktionary-incubator"
  },
  {
   "title": "Wiktionary translation tables, Piedmontese",
@@ -508,6 +538,12 @@
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
   "license": "CC BY-NC-SA 4.0",
   "dir": "sardo/panlex"
+ },
+ {
+  "title": "Rolla, Fauna popolare sarda (1895)",
+  "url": "https://it.wikisource.org/wiki/Fauna_popolare_sarda",
+  "license": "public domain",
+  "dir": "sardo/rolla-fauna"
  },
  {
   "title": "Wiktionary, Sardinian headwords with their English glosses",
@@ -610,6 +646,12 @@
   "url": "",
   "license": "public domain",
   "dir": "veneto/paoletti"
+ },
+ {
+  "title": "vec.wiktionary, Venetian words with their Italian or English equivalent",
+  "url": "https://dumps.wikimedia.org/vecwiktionary/latest/vecwiktionary-latest-pages-articles.xml.bz2",
+  "license": "CC BY-SA 4.0",
+  "dir": "veneto/vecwiktionary"
  },
  {
   "title": "Wiktionary, Venetian headwords with their glosses",

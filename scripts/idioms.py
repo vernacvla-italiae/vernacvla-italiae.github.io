@@ -4,10 +4,13 @@ where the page gives it, its meaning and the Italian saying it is equivalent to 
 one: "Equivalente all'italiano: «Chi dorme non piglia pesci»"); and the dialect proverbs that the collections of
 Pitrè (1880), Reinsberg-Düringsfeld (1872-1875), Frisoni (1910), Ostermann (1876) and Tiraboschi (1875) print next
 to the Italian proverb of the same sense, as reviewed in comuni/equivalenti-rivisti (fetch/equivalenti_rivisti.py).
+The rows of a work not yet reviewed by hand (UNREVIEWED: the Sicilian phrases of Castagnola, 1863, about one in five
+with an OCR error or a wrong equivalent) are left out, and its name is removed from the sources of a reviewed row.
 A Wikiquote proverb wins over the same proverb of a collection, which only adds its Italian equivalent and its
 source when the page has none. dict/<lang>.idioms.json is a list of [saying, literal translation, meaning,
 sources, Italian equivalent], where sources is a Wikiquote page or "work|volume|page" (several joined by ";"), and
-dict/idioms-sources.json maps each page to its address and each work to its citation, its scans and its licence.
+dict/idioms-sources.json maps each page to its address and each work to its citation, its scans and its licence;
+dict/idioms-index.json lists the varieties that have a file.
 
     python3 scripts/idioms.py <data dir written by the fetchers>
 """
@@ -38,6 +41,8 @@ WORKS = {
                    "u": ["https://it.wikisource.org/wiki/Pagina:Raccolta_di_proverbi_bergamaschi.djvu/"], "n": "p",
                    "l": "CC BY-SA 4.0 (Wikisource)"},
 }
+# works whose rows in comuni/equivalenti-rivisti have no review in its reviews.tsv: not shown until they have one
+UNREVIEWED = {"castagnola"}
 
 
 def clean(s):
@@ -100,6 +105,10 @@ def reviewed():
     out = {}
     with open(REVIEWED, encoding="utf-8") as f:
         for c in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+            src = [x for x in c["sources"].split(";") if x.split("|")[0] not in UNREVIEWED]
+            if not src:
+                continue
+            c["sources"] = ";".join(src)
             out.setdefault(c["lang"], []).append([c["saying"], c["literal_it"], c["meaning"], c["sources"], c["equivalent_it"]])
     return out
 
@@ -135,6 +144,8 @@ def main():
         print(lang, len(rows), "sayings,", sum(1 for r in rows if r[2]), "with a meaning,", sum(1 for r in rows if r[4]),
               "with an Italian equivalent (", added, "from the collections,", filled, "filled in ),", size // 1024, "KB")
     sources.update(WORKS)
+    # the varieties that have a file of sayings, so that the page does not ask for one that is not there
+    (ROOT / "dict" / "idioms-index.json").write_text(json.dumps(sorted(set(wq) | set(more))), encoding="utf-8")
     (ROOT / "dict" / "idioms-sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=0), encoding="utf-8")
 
 

@@ -63,6 +63,8 @@ IT = {
         "Canzoni contro la guerra, canzoni di Campania, Abruzzo, Molise e Basilicata con le loro traduzioni",
     "Canzoni contro la guerra / Antiwar Songs, songs of Emilia-Romagna, Lazio, Tuscany, the Marche, Umbria and Corsica with their translations":
         "Canzoni contro la guerra, canzoni di Emilia-Romagna, Lazio, Toscana, Marche, Umbria e Corsica con le loro traduzioni",
+    "Canzoni contro la guerra / Antiwar Songs, songs of Piedmont, Liguria, Lombardy and the Occitan and Francoprovençal valleys with their translations":
+        "Canzoni contro la guerra, canzoni del Piemonte, della Liguria, della Lombardia e delle valli occitane e francoprovenzali con le loro traduzioni",
     "CoDET, the ASIt sentences of the University of Padova":
         "CoDET, le frasi dell’ASIt dell’Università di Padova",
     "Comun general de Fascia, site contents in Fascian Ladin and Italian":
@@ -111,6 +113,8 @@ IT = {
         "LFSAG, il griko di Calimera nelle risposte al questionario dell’ALI",
     "LFSAG, Griko proverbs of Calimera and Sternatia":
         "LFSAG, proverbi grichi di Calimera e Sternatia",
+    "LFSAG, Salentine answers to the questionnaire of the Carta dei Dialetti Italiani":
+        "LFSAG, risposte salentine al questionario della Carta dei Dialetti Italiani",
     "La Bibia piemontèisa, aligned by verse with the Riveduta":
         "La Bibia piemontèisa, allineata per versetti con la Riveduta",
     "Manuale di conversazione, Sardinian dialogues with their Italian translation":
@@ -141,6 +145,8 @@ IT = {
         "PacìMT, traduzioni di Kimi",
     "PatoisVdA, Francoprovençal":
         "PatoisVdA, francoprovenzale",
+    "Piedmontese Wiktionary in the Wikimedia Incubator":
+        "Wikizionario piemontese nel Wikimedia Incubator",
     "Poeti del Parco e-books":
         "Poeti del Parco, e-book",
     "Poeti del Parco, dialect poems of Campania, Abruzzo and Basilicata with the poet's Italian":
@@ -157,6 +163,8 @@ IT = {
         "Comunicati della Provincia di Trento in mòcheno",
     "Stalder 1819, Prodigal Son in the Lombard dialects of Ticino and Bregaglia":
         "Stalder 1819, il figliol prodigo nei dialetti lombardi del Ticino e della Bregaglia",
+    "Ubuntu interface strings in Francoprovençal and Piedmontese":
+        "Ubuntu, stringhe dell’interfaccia in francoprovenzale e piemontese",
     "Verses of traditional Neapolitan songs with the Italian translation of napoligrafia.it, from efederici/mt_nap_it":
         "Versi di canzoni napoletane tradizionali con la traduzione italiana di napoligrafia.it, da efederici/mt_nap_it",
     "Weblate and Pontoon interface strings":

@@ -8,7 +8,9 @@ contributors.
 
 wiktextract loses some headers of the tables: a cell without its person takes the next free
 person of its tense (or the one its subject pronoun says), and a tense without its name takes the
-one its mood still lacks; a tense that stays ambiguous is left out. The Ladin tables do not say
+one its mood still lacks; a tense that stays ambiguous is left out. A Neapolitan verb is named by the
+infinitive of its table (mangià, not the name of its page, mangiare), and a page that is only an
+alternative form of a verb with a table (magnà) leads to that table. The Ladin tables do not say
 their valley, and the Sardinian pages put the Logudorese, LSC and Nuorese ones together: both are
 left out.
 """
@@ -135,28 +137,76 @@ def table(e, lang):
 
 
 
+# the varieties whose Wiktionary pages of verbs are named by an Italian-like infinitive (mangiare, fare), not by the
+# infinitive of their tables (mangià, fà)
+NAMED_IN_ITALIAN = {"nap"}
+# a verb page that only points to another: "alternative form of magnare", "alternative spelling of mangiare"
+ALTERNATIVE = re.compile(r"^(?:\w+ )?(?:alternative|archaic|obsolete|dated|rare|nonstandard|eye dialect) ?(?:\w+ )?(?:form|spelling) of (\S+)")
+ENDINGS = re.compile(r"(?:are|ere|ire|à|é|è|í|ì|ari|iri|ar|er|ir|ae|ai)$")
+
+
+def stem(w):
+    return ENDINGS.sub("", w)
+
+
 def main():
     out = ROOT / "conj"
     out.mkdir(exist_ok=True)
     for lang, path in FILES.items():
-        verbs = collections.defaultdict(dict)
+        verbs, alt = collections.defaultdict(dict), {}
         for line in gzip.open(DATA / path, "rt", encoding="utf-8"):
             e = json.loads(line)
-            if e.get("pos") != "verb" or not e.get("forms"):
+            if e.get("pos") != "verb":
+                continue
+            if not e.get("forms"):
+                m = ALTERNATIVE.match(" ".join((e.get("senses") or [{}])[0].get("glosses") or []))
+                if m:
+                    alt[e["word"]] = m.group(1)
                 continue
             nonfinite, tenses = table(e, lang)
             if len(tenses) < 3:
                 continue
-            verbs[lang][e["word"]] = {"n": nonfinite, "t": tenses}
+            # a verb is shown by the infinitive its table gives (the Neapolitan pages are named mangiare and give
+            # mangià), and keeps the name of its page (w) for the link to Wiktionary
+            inf = next((f for f in nonfinite.get("infinitive", []) if " " not in f and "(" not in f), e["word"]) \
+                if lang in NAMED_IN_ITALIAN else e["word"]
+            if inf in verbs[lang]:
+                inf = e["word"]
+            v = {"n": nonfinite, "t": tenses}
+            if inf != e["word"]:
+                v["w"] = e["word"]
+            verbs[lang][inf] = v
         for code, vs in verbs.items():
             index = collections.defaultdict(list)
+            page = {v.get("w", lemma): lemma for lemma, v in vs.items()}
+
+            def put(f, lemma):
+                for w in {f, CLITIC.sub("", f) if " " in f or "'" in f else f, re.sub(r" \(\w+\)$", "", f)}:
+                    k = bare(w)
+                    if k and lemma not in index[k]:
+                        index[k].append(lemma)
             for lemma, v in vs.items():
-                forms = [lemma] + [f for fs in v["n"].values() for f in fs] + [f for c in v["t"].values() for cell in c for f in ([cell] if isinstance(cell, str) else cell)]
+                forms = [lemma, v.get("w", lemma)] + [f for fs in v["n"].values() for f in fs] + [f for c in v["t"].values() for cell in c for f in ([cell] if isinstance(cell, str) else cell)]
                 for f in forms:
-                    for w in {f, CLITIC.sub("", f) if " " in f or "'" in f else f, re.sub(r" \(\w+\)$", "", f)}:
-                        k = bare(w)
-                        if k and lemma not in index[k]:
-                            index[k].append(lemma)
+                    put(f, lemma)
+            # an alternative form of a verb with a table (magnà, alternative of magnare, alternative of mangiare) leads to
+            # that table: its own forms are those of the table with its stem (magn-) in place of the stem of the verb (mangi-)
+            for a in alt:
+                to, seen = alt[a], {a}
+                while to in alt and to not in page and to not in seen:
+                    seen.add(to)
+                    to = alt[to]
+                if to not in page:
+                    continue
+                lemma, v = page[to], vs[page[to]]
+                old, new = stem(bare(to)), stem(bare(a))
+                put(a, lemma)
+                if not old or old == new:
+                    continue
+                for f in [f for fs in v["n"].values() for f in fs] + [f for c in v["t"].values() for cell in c for f in ([cell] if isinstance(cell, str) else cell)]:
+                    b = bare(f)
+                    if b.startswith(old):
+                        put(new + b[len(old):], lemma)
             (out / f"{code}.json").write_text(json.dumps({"v": vs, "f": index}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             print(f"{code}: {len(vs)} verbs, {len(index)} forms, {(out / f'{code}.json').stat().st_size // 1024} KB")
 

@@ -238,5 +238,35 @@
   "copiato",
   "cupiê",
   "nearest: 0.83 copia"
+ ],
+ [
+  "Vernacvla Italiae è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti della cultura italiana: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra traduttori neurali fra ciascuna varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati.",
+  "Vernacvla Italiae l'é un'organisasiòun avèrta ch'la tutèla e la spantga al léngui regionêli e i dialèt ed la cultûra italiâna: la mètt insèm tèst scrètt in ògni varietà insèm a la sō tradusiòun, e cun quî l'adèstra di tradutōr neurêli fra ògni varietà, l'italiân e l'inglês, ch'la dà fōra liberamèint insèm ai dât.",
+  "older version of Vernacvla Italiæ è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti d'Italia: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra un solo traduttore neurale fra tutte le varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati la cui licenza lo consente."
+ ],
+ [
+  "Se avete testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scriveteci: ogni fonte è citata nei dati e nei modelli.",
+  "S'a gh'avî di tèst in 'na léngua regionêla o in un dialèt d'Itàlia cun la sō tradusiòun (léber, rivésti, teâter, pruvèrbi), scrivîn: ògni fōnt l'é citêda int i dât e int i mudèi.",
+  "older version of Se hai testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scrivici: ogni fonte è citata nei dati e nei modelli."
+ ],
+ [
+  "Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è Napizia Translate. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.",
+  "Un mudèl sōl al tradûś fra dû qualsiṡìa ed al varietà ed la tabèla, l'italiân e l'inglês: NLLB-200 3.3B adatê ai tèst paralèl mìs insèm fin adès (al pió 12 000 còpi per varietà e diresiòun, tirê fōra fra tòtt al sō fōnt), cme Climbing the Ladder l'à fât per al sicilian; al mudèl, i sō puntèż e i sō lìmit cgnusû i èn insìma a Hugging Face. Per al sicilian, al tradutōr ufisêl, tgnû ajurnê, l'é Napizia Translate. Al servési al s'indurmèinta quand nisûn al le drōva, e alōra la préma tradusiòun la pōl dmandêr fin a un minût.",
+  "older version of Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12 000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come Climbing the Ladder ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su Hugging Face. Per il siciliano, il traduttore di riferimento è Napizia Translate, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto."
+ ],
+ [
+  "Il servizio tiene fuori dalle traduzioni in siciliano le parole che scrive solo il corso, perché il modello tende a scivolare nel corso; i punteggi qui sotto sono senza quel filtro.",
+  "Al servési al tén fōra dal tradusiòun in sicilian al parôl ch'al scrîv sōl al córs, perché al mudèl al tènd a sbrisèr int al córs; i puntèż ché sòtta i èn sèinsa cal fìlter.",
+  "older version of Il servizio toglie dalle traduzioni in siciliano le parole che esistono solo nella grafia del corso, perché il modello tende a scivolare nel corso (come già fa NLLB-200 senza adattamento); i punteggi qui sotto sono senza quel filtro."
+ ],
+ [
+  "NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test",
+  "NLLB-200 3.3B int al nòster test, sèinsa e cun l'adatamèint a tòtt al varietà; n l'é al nómmer ed frâsi dal test",
+  "older version of chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà; n è il numero di frasi del test"
+ ],
+ [
+  "grazie, la rivediamo e la usiamo per addestrare il prossimo modello",
+  "grâzie, a l'arvdän e a la drōvän per adestrêr al pròsim mudèl",
+  "older version of grazie: la rivediamo e, se è giusta, la usiamo per addestrare il prossimo modello"
  ]
 ]

@@ -5,8 +5,8 @@
    and the dictionaries (dict/, one file per initial) are kept as they are opened (those of padella, the
    word the page opens on, at once, so that a first visit opens offline too), shown from the cache and refreshed
    in the background, also past the cache of the browser. What a first visit loaded before this worker took the
-   page over (the page itself, a page of a variety too, and the words it opened on) is sent here by the page and kept
-   the same way. A page of a variety never opened, offline, gets a short page that says so. The translator (run.app) and every other site are left alone, except the fonts of Google, kept
+   page over (the page itself, a page of a variety too, the words it opened on and the fonts) is sent here by the page
+   and kept the same way. A page of a variety never opened, offline, gets a short page that says so. The translator (run.app) and every other site are left alone, except the fonts of Google, kept
    only when their answer can be read (the stylesheet and the font files the page asks for); the recordings of
    the forms, on Wikimedia Commons, are not kept, so that the cache does not grow with every one listened to.
    Bump V when the code of How to say it or the shape of its data change: the caches of the old version are
@@ -15,6 +15,8 @@ var V = '5', SHELL = 'shell-' + V, RUN = 'run-' + V;
 var PRE = ['./', 'come-si-dice/csd.js', 'come-si-dice/meta.json', 'come-si-dice/map.svg', 'come-si-dice/rand.json',
            'come-si-dice/d/pa.json', 'come-si-dice/q/pa.json', 'logo/mark.svg', 'logo/icon-192.png', 'manifest.webmanifest'];
 // the files that go together with the page and the code: from the network first
+// the fonts of Google, the only files of another site that are kept
+var FONTS = /^fonts\.(googleapis|gstatic)\.com$/;
 var FIRST = /\/come-si-dice\/(csd\.js|meta\.json|rand\.json|abc\/|v\/)/;
 
 self.addEventListener('install', function (e) {
@@ -46,10 +48,11 @@ self.addEventListener('message', function (e) {
   var urls = e.data && e.data.keep;
   if (!Array.isArray(urls)) return;
   e.waitUntil(Promise.all(urls.map(function (u) {
-    var url = new URL(u, location.href);
-    if (url.origin !== location.origin || /\/sw\.js$/.test(url.pathname)) return null;
+    var url = new URL(u, location.href), font = FONTS.test(url.hostname);
+    if (url.origin !== location.origin && !font || /\/sw\.js$/.test(url.pathname)) return null;
     url.hash = '';
-    var r = new Request(url.href), name = /\/come-si-dice\/(d|q)\/|\/dict\/|\/i18n\/|\/conj\//.test(url.pathname) ? RUN : SHELL;
+    // the fonts go where fresh() looks for them
+    var r = new Request(url.href), name = font || /\/come-si-dice\/(d|q)\/|\/dict\/|\/i18n\/|\/conj\//.test(url.pathname) ? RUN : SHELL;
     return caches.match(r).then(function (hit) {
       if (!hit) return fetch(r, { cache: 'no-cache' }).then(function (res) { return keep(name, r, res); });
     }).catch(function () {});
@@ -94,7 +97,7 @@ self.addEventListener('fetch', function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== 'GET') return;
   if (u.origin !== location.origin) {
-    if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') e.respondWith(fresh(e));
+    if (FONTS.test(u.hostname)) e.respondWith(fresh(e));
     return;
   }
   if (r.mode === 'navigate') {
@@ -102,9 +105,13 @@ self.addEventListener('fetch', function (e) {
       e.waitUntil(keep(SHELL, r, res));
       return res;
     }).catch(function () {
-      // the home page answers to its own address only, with or without a query or index.html
-      var home = /\/(index\.html)?$/.test(u.pathname);
-      return caches.match(r, { ignoreSearch: true }).then(function (hit) { return hit || (home ? caches.match('./') : null); })
+      // the home page answers to its own address only, with or without a query or index.html; a page of a variety to its
+      // address with or without .html (siciliano.html and siciliano are the same page)
+      var home = /\/(index\.html)?$/.test(u.pathname),
+          twin = /\.html$/.test(u.pathname) ? u.pathname.replace(/\.html$/, '') : u.pathname + '.html';
+      return caches.match(r, { ignoreSearch: true }).then(function (hit) {
+        return hit || (home ? caches.match('./') : caches.match(new Request(location.origin + twin), { ignoreSearch: true }));
+      })
         .then(function (hit) { return hit || away(); });
     }));
     return;
