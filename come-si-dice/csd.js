@@ -172,12 +172,148 @@
       g.appendChild(tx); s.appendChild(g);
     });
     s.querySelectorAll('[data-v]').forEach(function (e) { e.addEventListener('click', function () { mark(e.dataset.v); }); });
-    // on a phone the labels are hidden and the map is cut to Italy, so that it is not drawn small: a tap on a region
-    // shows its forms above it
-    var narrow = matchMedia('(max-width: 40rem)');
-    var fit = function () { s.setAttribute('viewBox', narrow.matches ? '-3 -3 306 360' : s.dataset.view); };
-    s.dataset.view = s.getAttribute('viewBox'); fit();
-    if (narrow.addEventListener) narrow.addEventListener('change', fit);
+    // on a phone the labels above are hidden and the map is cut to Italy, so that it is not drawn small: the labels of
+    // the phone are laid out again for its width (phone below), and a tap on a region shows all its forms above it
+    var narrow = matchMedia('(max-width: 40rem)'), wide = 0;
+    var fit = function () {
+      s.setAttribute('viewBox', narrow.matches ? PHONE.join(' ') : s.dataset.view);
+      phone(s, narrow.matches ? places : null);
+    };
+    s.dataset.view = s.getAttribute('viewBox'); fit(); wide = s.getBoundingClientRect().width;
+    if (narrow.addEventListener) narrow.addEventListener('change', function () { if (s.isConnected) fit(); });
+    if (window.ResizeObserver) new ResizeObserver(function () {
+      var w = s.getBoundingClientRect().width;
+      if (narrow.matches && Math.abs(w - wide) > 1) { wide = w; fit(); }
+    }).observe(s);
+  }
+
+  // the labels of the phone: the first form of each variety ("…" when it has more), at a size readable on the screen,
+  // each in the first free place around its region (the sea first) with a line from the region; a label that finds
+  // no place without covering another label, a line or the land of another variety is left out, and the tap shows it
+  var PHONE = [-8, -26, 316, 402], GRID = null, RES = 2;
+  function grid(s) {
+    // the map drawn once on a canvas, RES cells a unit: in each cell the index of the shape that covers it, or -1
+    if (GRID) return GRID;
+    var W = PHONE[2] * RES, H = PHONE[3] * RES, own = new Int16Array(W * H).fill(-1);
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var cx = cv.getContext('2d', { willReadFrequently: true });
+    s.querySelectorAll('path, circle').forEach(function (e, i) {
+      var b = e.getBBox(), x0 = Math.max(0, Math.floor((b.x - PHONE[0]) * RES) - 1), y0 = Math.max(0, Math.floor((b.y - PHONE[1]) * RES) - 1);
+      var x1 = Math.min(W, Math.ceil((b.x + b.width - PHONE[0]) * RES) + 1), y1 = Math.min(H, Math.ceil((b.y + b.height - PHONE[1]) * RES) + 1);
+      if (x1 <= x0 || y1 <= y0) return;
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(x0, y0, x1 - x0, y1 - y0);
+      cx.setTransform(RES, 0, 0, RES, -PHONE[0] * RES, -PHONE[1] * RES);
+      if (e.tagName === 'circle') { cx.beginPath(); cx.arc(+e.getAttribute('cx'), +e.getAttribute('cy'), +e.getAttribute('r'), 0, 7); cx.fill(); }
+      else cx.fill(new Path2D(e.getAttribute('d')));
+      var d = cx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+      for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++) if (d[((y - y0) * (x1 - x0) + x - x0) * 4 + 3] > 96) own[y * W + x] = i;
+    });
+    return (GRID = { own: own, W: W, H: H });
+  }
+  function phone(s, places) {
+    s.querySelectorAll('.plab').forEach(function (e) { e.remove(); });
+    var px = s.getBoundingClientRect().width / PHONE[2];
+    if (!places || !px) return;
+    var G = grid(s), shapes = s.querySelectorAll('path, circle'), fs = 9.6 / px, gap = 1.2, items = [];
+    var at = function (x, y) {
+      var i = Math.floor((x - PHONE[0]) * RES), j = Math.floor((y - PHONE[1]) * RES);
+      return i < 0 || j < 0 || i >= G.W || j >= G.H ? -2 : G.own[j * G.W + i];
+    };
+    var box = document.createElementNS(NS, 'g'), probe = document.createElementNS(NS, 'text');
+    box.setAttribute('class', 'plab'); box.style.fontSize = fs + 'px'; box.appendChild(probe); s.appendChild(box);
+    Object.keys(places).forEach(function (k) {
+      var v = k.split('|')[0], w = k.split('|')[1], pos = w ? CIT[w] : VAR[v] && VAR[v][2];
+      if (!pos || !pos[1]) return;
+      var mine = {}, p = pos[0].slice();
+      shapes.forEach(function (e, i) {
+        var t = e.querySelector('title');
+        if (e.dataset.v === v && (!w || t && t.textContent === w)) {
+          mine[i] = 1;
+          if (e.tagName === 'circle') p = [+e.getAttribute('cx'), +e.getAttribute('cy')];
+        }
+      });
+      var fs0 = places[k], seen = [];
+      fs0.forEach(function (f) { if (seen.indexOf(f[1]) < 0) seen.push(f[1]); });
+      var txt = fs0[0][1] + (fs0[0][2] ? '*' : '') + (seen.length > 1 ? '…' : '');
+      probe.textContent = txt;
+      items.push({ v: v, p: p, mine: mine, txt: txt, w: probe.getComputedTextLength() || txt.length * fs * .6 });
+    });
+    // the box of a line of text, from its top to its bottom, and the distance from its top to the baseline
+    probe.textContent = 'Àg'; var tb = probe.getBBox(), th = tb.height || fs * 1.2, top = tb.height ? -tb.y : fs * .9;
+    box.remove();
+    // the free places of each label against the map: the label on the sea (or on its own land, which costs more), the
+    // line from the region, which costs little on its own land, more on the sea and most where it crosses another variety
+    items.forEach(function (it) {
+      var c = [], a, r;
+      for (a = 0; a < 360; a += 15) for (r = 5; r <= 90; r += r < 20 ? 3 : 6) {
+        var ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180), ex = it.p[0] + r * ca, ey = it.p[1] + r * sa;
+        var x = ca > .35 ? ex + gap : ca < -.35 ? ex - gap - it.w : ex - it.w / 2;
+        var y = sa > .35 ? ey + gap : sa < -.35 ? ey - gap - th : ey - th / 2;
+        var R = [x - 1.2, y - .4, it.w + 2.4, th + .8];
+        if (R[0] < PHONE[0] + 1 || R[1] < PHONE[1] + 1 || R[0] + R[2] > PHONE[0] + PHONE[2] - 1 || R[1] + R[3] > PHONE[1] + PHONE[3] - 1) continue;
+        var cost = 4 * Math.abs(sa), ok = true, u, q, o;
+        for (u = R[0]; u <= R[0] + R[2] && ok; u += 1 / RES) for (q = R[1]; q <= R[1] + R[3]; q += 1 / RES) {
+          o = at(u, q);
+          if (o === -1) continue;
+          if (!it.mine[o]) { ok = false; break; }
+          cost += 3;
+        }
+        if (!ok) continue;
+        for (u = 0; u <= r; u += .5) { o = at(it.p[0] + u * ca, it.p[1] + u * sa); cost += it.mine[o] ? .15 : o === -1 ? .5 : 2; }
+        // the line ends at the letters, not at the empty top or bottom of the box of the text
+        var ly = sa > .35 ? y + top - fs * .72 - .6 : sa < -.35 ? y + top + .6 : y + top - fs * .33;
+        c.push({ R: R, L: [it.p[0], it.p[1], ex, ly], cost: cost, x: x, y: y + top });
+      }
+      it.c = c.sort(function (m, n) { return m.cost - n.cost; });
+    });
+    // the labels with the fewest places first, each in its cheapest place that clashes with no label put before;
+    // then a label left out may take the place of another one that can move elsewhere
+    var meet = function (A, B) { return A[0] < B[0] + B[2] && B[0] < A[0] + A[2] && A[1] < B[1] + B[3] && B[1] < A[1] + A[3]; };
+    var cross = function (L, M) {
+      var d = function (a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); };
+      var a = [L[0], L[1]], b = [L[2], L[3]], c = [M[0], M[1]], e = [M[2], M[3]];
+      return d(a, b, c) * d(a, b, e) < 0 && d(c, e, a) * d(c, e, b) < 0;
+    };
+    var hits = function (L, R) {
+      for (var t = 0; t <= 1; t += .04) { var x = L[0] + (L[2] - L[0]) * t, y = L[1] + (L[3] - L[1]) * t; if (x > R[0] && x < R[0] + R[2] && y > R[1] && y < R[1] + R[3]) return true; }
+      return false;
+    };
+    var clash = function (m, n) { return meet(m.R, n.R) || hits(m.L, n.R) || hits(n.L, m.R) || cross(m.L, n.L); };
+    var free = function (it, cand, skip) { return items.every(function (o) { return o === it || o === skip || !o.at || !clash(cand, o.at); }); };
+    items.sort(function (m, n) { return m.c.length - n.c.length; }).forEach(function (it) {
+      for (var i = 0; i < it.c.length; i++) if (free(it, it.c[i])) { it.at = it.c[i]; return; }
+    });
+    for (var round = 0, moved = true; moved && round < 3; round++) {
+      moved = false;
+      items.forEach(function (it) {
+        if (it.at) return;
+        it.c.some(function (cand) {
+          var them = items.filter(function (o) { return o !== it && o.at && clash(cand, o.at); });
+          if (them.length !== 1) return false;
+          var o = them[0], old = o.at;
+          o.at = null;
+          var to = o.c.filter(function (oc) { return !clash(oc, cand) && free(o, oc, it); })[0];
+          if (!to) { o.at = old; return false; }
+          o.at = to; it.at = cand; moved = true;
+          return true;
+        });
+      });
+    }
+    items.forEach(function (it) {
+      if (!it.at) return;
+      var g = document.createElementNS(NS, 'g'), tx = document.createElementNS(NS, 'text');
+      g.setAttribute('class', 'plab'); g.dataset.v = it.v; g.style.fontSize = fs + 'px'; g.style.strokeWidth = (fs * .3) + 'px';
+      // the line over a thin edge of the colour of the page, so that it shows on every colour of the land
+      [['h', 2.6], ['', 1]].forEach(function (k) {
+        var ln = document.createElementNS(NS, 'line');
+        ln.setAttribute('x1', it.at.L[0]); ln.setAttribute('y1', it.at.L[1]); ln.setAttribute('x2', it.at.L[2]); ln.setAttribute('y2', it.at.L[3]);
+        if (k[0]) ln.setAttribute('class', k[0]);
+        ln.style.strokeWidth = (k[1] / px) + 'px'; g.appendChild(ln);
+      });
+      tx.setAttribute('x', it.at.x); tx.setAttribute('y', it.at.y); tx.textContent = it.txt;
+      g.appendChild(tx); s.appendChild(g);
+      g.addEventListener('click', function () { mark(it.v); });
+    });
   }
   // a click on a variety of the map marks its row in the forms
   function mark(v) {

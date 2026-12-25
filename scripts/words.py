@@ -145,7 +145,11 @@ def base_map():
     svg = re.sub(r' class="d\d"', "", svg)
     svg = re.sub(r"<circle class=\"dot\"", "<circle", svg)
     dots = "".join(f'<circle data-v="{v}" cx="{x}" cy="{y}" r="5"><title>{t}</title></circle>' for v, (x, y, t) in DOTS.items())
-    corsica = "M" + "L".join(f"{25.2 * lo - 166.3:.1f},{33.9 * (47.09 - la):.1f}" for lo, la in CORSICA) + "Z"
+    # Corsica, drawn in the map of index.html too, is moved first (or drawn from CORSICA if missing)
+    m = re.search(r'<path data-v="cos"[^>]*?d="([^"]+)"[^>]*/>', svg)
+    if m:
+        svg = svg.replace(m.group(0), "", 1)
+    corsica = m.group(1) if m else "M" + "L".join(f"{25.2 * lo - 166.3:.1f},{33.9 * (47.09 - la):.1f}" for lo, la in CORSICA) + "Z"
     svg = svg.replace("<path ", f'<path data-v="cos" d="{corsica}"><title>Corsu</title></path><path ', 1)
     svg = svg.replace('viewBox="0 0 300 392.7"', f'viewBox="{VIEW}"', 1)
     return svg.replace("</svg>", dots + "</svg>")
