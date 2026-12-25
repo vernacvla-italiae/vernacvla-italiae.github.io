@@ -5,12 +5,14 @@
   var B = 'come-si-dice/', root = document.documentElement, out = document.getElementById('wout');
   var META = fetch(B + 'meta.json').then(function (r) { return r.json(); });
   var SVG = fetch(B + 'map.svg').then(function (r) { return r.text(); });
-  var cache = {}, VAR, CIT, SRC, MAIL, shown = null, asked = 0;
+  var cache = {}, VAR, CIT, SRC, MAIL, WHERE = {}, shown = null, last = null, asked = 0;
   var NS = 'http://www.w3.org/2000/svg', COLOURS = 7;
 
   function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function bi(it, en) { return '<span data-l="en">' + en + '</span><span data-l="it" lang="it">' + it + '</span>'; }
   function en() { return root.getAttribute('data-base') === 'en'; }
+  // the place of a form, in English when the data give it (Tuscany for Toscana)
+  function place(p) { return en() && WHERE[p] || p; }
   function fc(i) { return i >= 0 && i < COLOURS ? String(i + 1) : 'q'; }
   function src(r, x) { return typeof r === 'number' ? SRC[r] : x.src[r]; }
   function star(refs, x) { return refs.every(function (r) { var s = src(r, x); return s && s[6]; }); }
@@ -26,9 +28,10 @@
   }
   function srcLinks(refs, x, url) {
     return refs.map(function (r, i) {
-      var s = src(r, x), u = i === 0 && url ? url : s[3], t = s[0] + (s[6] ? '*' : '');
+      var s = src(r, x), u = i === 0 && url ? url : s[3], st = s[6] ? '*' : '';
+      var t = s[7] && s[7] !== s[0] ? bi(esc(s[0] + st), esc(s[7] + st)) : esc(s[0] + st);   // Petronella e / and Fiorenzo
       var title = (en() ? s[2] : s[1]) + (s[4] ? ' (' + (en() ? s[5] : s[4]) + ')' : '');
-      return u ? '<a href="' + esc(u) + '" title="' + esc(title) + '">' + esc(t) + '</a>' : '<span title="' + esc(title) + '">' + esc(t) + '</span>';
+      return u ? '<a href="' + esc(u) + '" title="' + esc(title) + '">' + t + '</a>' : '<span title="' + esc(title) + '">' + t + '</span>';
     }).join(', ');
   }
 
@@ -44,15 +47,20 @@
     // the key of the map
     if (hand) fams.forEach(function (f, i) {
       key += '<li><i class="sw f' + fc(i) + '"></i><a href="#fam-' + slug + '-' + i + '">' + bi(esc(f[0].it), esc(f[0].en)) + '</a>' +
-        (f[2].etymon ? ' <em>' + esc(f[2].etymon) + '</em>' : '') + ' <span class="small">' + f[1] + '</span></li>';
+        (f[2].etymon ? ' <em>' + bi(esc(f[2].etymon), esc(f[2].etymon_en || f[2].etymon)) + '</em>' : '') + ' <span class="small">' + f[1] + '</span></li>';
     });
     else {
       fams.slice(0, COLOURS).forEach(function (f, i) { key += '<li><i class="sw f' + (i + 1) + '"></i><i>' + esc(f[0]) + '</i> <span class="small">' + f[1] + '</span></li>'; });
       if (fams.length > COLOURS) key += '<li><i class="sw fq"></i>' + bi('altre forme (' + (fams.length - COLOURS) + ' gruppi)', 'other forms (' + (fams.length - COLOURS) + ' groups)') + '</li>';
     }
-    key += '<li><i class="sw mixsw"></i>' + bi(hand ? 'a righe: forme di due famiglie nella stessa varietà' : 'a righe: forme di due gruppi nella stessa varietà',
+    // the striped and the hatched shapes are in the key only when the map has them
+    var pl = {};
+    Object.keys(forms).forEach(function (c) { forms[c].forEach(function (f) { var k = c + (c === 'cit' && f[2] ? '|' + f[2] : ''); (pl[k] = pl[k] || {})[fc(f[3])] = 1; }); });
+    var striped = Object.keys(pl).some(function (k) { return Object.keys(pl[k]).length > 1; });
+    var hatched = Object.keys(VAR).some(function (c) { return c !== 'cit' && !forms[c]; }) || Object.keys(CIT).some(function (r) { return !pl['cit|' + r]; });
+    if (striped) key += '<li><i class="sw mixsw"></i>' + bi(hand ? 'a righe: forme di due famiglie nella stessa varietà' : 'a righe: forme di due gruppi nella stessa varietà',
       hand ? 'striped: forms of two families in the same variety' : 'striped: forms of two groups in the same variety') + '</li>';
-    key += '<li><i class="sw gap"></i>' + bi('nessuna forma nelle fonti che abbiamo', 'no form in the sources we have') + '</li>';
+    if (hatched) key += '<li><i class="sw gap"></i>' + bi('nessuna forma nelle fonti che abbiamo', 'no form in the sources we have') + '</li>';
     var anyStar = Object.keys(forms).some(function (c) { return forms[c].some(function (f) { return star(f[1], x); }); });
     if (anyStar) key += '<li><i class="sw f1 faint"></i>' + bi('* forma da una fonte che possiamo citare solo per la ricerca', '* form from a source we may cite for research only') + '</li>';
     h += '<figure class="wmap"></figure><ul class="keyl">' + key + '</ul><p class="small">' +
@@ -73,7 +81,7 @@
         });
         var one = members.length === 1 && members[0].indexOf(',') < 0;
         h += '<div class="fam" id="fam-' + slug + '-' + i + '" style="border-left-color: var(--c' + fc(i) + ')"><h5><i class="sw f' + fc(i) + '"></i>' +
-          bi(esc(f[0].it), esc(f[0].en)) + (g.etymon ? ' <span class="et">' + esc(g.etymon) + '</span>' : '') + '</h5>' +
+          bi(esc(f[0].it), esc(f[0].en)) + (g.etymon ? ' <span class="et">' + bi(esc(g.etymon), esc(g.etymon_en || g.etymon)) + '</span>' : '') + '</h5>' +
           (g.note && g.note.it ? '<p data-l="it" lang="it">' + g.note.it + '</p><p data-l="en">' + g.note.en + '</p>'
             : '<p class="small">' + (one ? bi('Non abbiamo trovato una fonte per l’origine di questa forma.', 'We found no source for the origin of this form.')
               : bi('Non abbiamo trovato una fonte per l’origine di queste forme.', 'We found no source for the origin of these forms.')) + '</p>') +
@@ -86,7 +94,8 @@
       });
     }
     // the forms, variety by variety
-    Object.keys(VAR).sort(function (a, b) { return VAR[a][0] < VAR[b][0] ? -1 : 1; }).forEach(function (c) {
+    var vn = en() ? 1 : 0;   // in the alphabetical order of the language of the page
+    Object.keys(VAR).sort(function (a, b) { return VAR[a][vn].localeCompare(VAR[b][vn], vn ? 'en' : 'it'); }).forEach(function (c) {
       var fs = forms[c];
       if (!fs) {
         if (!hand) { gaps.push(c); return; }
@@ -97,7 +106,7 @@
       rows += '<tr data-v="' + c + '"><td class="v">' + vlink(c) + '</td><td>' + fs.map(function (f) {
         var k = fc(f[3]), s = star(f[1], x), note = f[5];
         return '<div><i class="sw f' + k + '"></i><i class="f">' + esc(f[0]) + (s ? '*' : '') + '</i>' +
-          (f[2] ? ' <span class="small">(' + esc(f[2]) + ')</span>' : '') + ' <span class="src">' + srcLinks(f[1], x, f[4]) + '</span>' +
+          (f[2] ? ' <span class="small">(' + esc(place(f[2])) + ')</span>' : '') + ' <span class="src">' + srcLinks(f[1], x, f[4]) + '</span>' +
           (note ? ' <span class="small">' + bi(note.it, note.en) + '</span>' : '') + '</div>';
       }).join('') + '</td></tr>';
     });
@@ -128,7 +137,7 @@
       if (!fs) { e.setAttribute('class', 'gap'); return; }
       var fams = [], faint = fs[0][2];
       fs.forEach(function (f) { if (fams.indexOf(f[0]) < 0) { fams.push(f[0]); if (fams.length <= 2 && f[2]) faint = faint || fams.length === 2; } });
-      if (fams.length > 1 && fams[0] !== 'q' && fams[1] !== 'q') {
+      if (fams.length > 1) {
         var id = 'm' + fams[0] + fams[1];
         if (!s.getElementById(id)) {
           var p = document.createElementNS(NS, 'pattern');
@@ -181,8 +190,9 @@
     return Promise.all([META, shard(slug)]).then(function (r) {
       if (me !== asked) return;
       var m = r[0], d = r[1];
-      VAR = m.var; CIT = m.cit; SRC = m.src; MAIL = m.mail;
+      VAR = m.var; CIT = m.cit; SRC = m.src; MAIL = m.mail; WHERE = m.where || {};
       shown = slug;
+      last = d[slug] ? [slug, d[slug]] : null;
       if (d[slug]) draw(slug, d[slug]);
       else out.innerHTML = '<h3 class="wt">' + bi('Parola non trovata', 'Word not found') + '</h3><p>' +
         bi('Non è fra le parole della sezione: cercala qui sopra o sceglila dall’elenco qui sotto.', 'It is not among the words of the section: search it above or pick it from the list below.') + '</p>';
@@ -220,5 +230,7 @@
       }).join('');
     });
   });
+  // the titles of the sources and the label of the map are written in the language of the page: drawn again when it changes
+  new MutationObserver(function () { if (last && shown === last[0]) draw(last[0], last[1]); }).observe(root, { attributes: true, attributeFilter: ['data-base'] });
   window.CSD = { show: show };
 })();

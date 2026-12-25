@@ -185,6 +185,11 @@
    "title": "Mennonna, Un dialetto della Lucania, vol. 2 (Muro Lucano), 1977",
    "url": "https://archive.org/details/a.-r.-mennonna-un-dialetto-della-lucania-vol.-2-studi-su-muro-lucano-vocabolario-1977",
    "license": "research use only"
+  },
+  "treccani": {
+   "title": "Treccani, Vocabolario on line",
+   "url": "https://www.treccani.it/vocabolario/",
+   "license": "all rights reserved (research use only)"
   }
  },
  "words": [
@@ -2516,6 +2521,797 @@
     "sartagine",
     "frying pan",
     "skillet"
+   ]
+  },
+  {
+   "id": "cazzo",
+   "it": "cazzo",
+   "en": "penis (vulgar)",
+   "intro": {
+    "it": "Il nome volgare del pene cambia quasi da una varietà all’altra: <i>cazzo</i>, di etimo incerto, al Centro e in molte varietà; <i>minchia</i>, dal latino <i>mentula</i>, in Sicilia, Calabria, Salento e Sardegna; <i>belin</i> in Liguria, <i>pirla</i> a Milano, <i>piciu</i> in Piemonte, <i>ciola</i> a Taranto, e ovunque il nome dell’uccello. Il napoletano <i>uallera</i> non è il pene ma l’ernia o lo scroto.",
+    "en": "The vulgar name of the penis changes almost from one variety to the next: <i>cazzo</i>, of uncertain origin, in the Center and in many varieties; <i>minchia</i>, from Latin <i>mentula</i>, in Sicily, Calabria, Salento and Sardinia; <i>belin</i> in Liguria, <i>pirla</i> in Milan, <i>piciu</i> in Piedmont, <i>ciola</i> in Taranto, and everywhere the word for “bird”. Neapolitan <i>uallera</i> is not the penis but the hernia or the scrotum."
+   },
+   "families": [
+    {
+     "id": "cazzo",
+     "label": {
+      "it": "cazzo",
+      "en": "cazzo"
+     },
+     "etymon": "etimo incerto",
+     "note": {
+      "it": "Di etimo incerto per Treccani. L’ipotesi più seguita, di Prati e Sanga, lo fa venire dal lombardo <i>cazz</i>, «mestolo», dal latino <i>cattia</i>; un’altra, oggi respinta da più linguisti, da <i>ocazzo</i>, «maschio dell’oca».",
+      "en": "Of uncertain origin according to Treccani. The most followed hypothesis, by Prati and Sanga, derives it from Lombard <i>cazz</i>, “ladle”, from Latin <i>cattia</i>; another, now rejected by several linguists, from <i>ocazzo</i>, “gander”."
+     },
+     "sources": [
+      {
+       "title": "Treccani, cazzo",
+       "url": "https://www.treccani.it/vocabolario/cazzo/"
+      },
+      {
+       "title": "Wiktionary, cazzo",
+       "url": "https://en.wiktionary.org/wiki/cazzo#Italian"
+      },
+      {
+       "title": "Wikipedia, Cazzo (Etimologia)",
+       "url": "https://it.wikipedia.org/wiki/Cazzo"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "esperanto",
+       "lang_en": "Esperanto",
+       "form": "kaco",
+       "url": "https://en.wiktionary.org/wiki/kaco#Esperanto",
+       "gloss": "prestito dall’italiano / borrowed from Italian"
+      }
+     ]
+    },
+    {
+     "id": "mentula",
+     "label": {
+      "it": "minchia",
+      "en": "minchia"
+     },
+     "etymon": "lat. mentula",
+     "note": {
+      "it": "Dal latino <i>mentula</i>, attraverso il latino volgare <i>*mintula</i>: è la parola della Sicilia, della Calabria, del Salento e della Sardegna (<i>mincra</i>, <i>minca</i>). In Sicilia è anche un’esclamazione e un insulto («stupido»), e nel Ragusano si dice <i>mincia</i>.",
+      "en": "From Latin <i>mentula</i>, through Vulgar Latin <i>*mintula</i>: it is the word of Sicily, Calabria, Salento and Sardinia (<i>mincra</i>, <i>minca</i>). In Sicily it is also an interjection and an insult (“idiot”), and around Ragusa it is <i>mincia</i>."
+     },
+     "sources": [
+      {
+       "title": "Treccani, minchia",
+       "url": "https://www.treccani.it/vocabolario/minchia/"
+      },
+      {
+       "title": "Wiktionary, minchia",
+       "url": "https://en.wiktionary.org/wiki/minchia#Sicilian"
+      },
+      {
+       "title": "Wiktionary, mincra",
+       "url": "https://en.wiktionary.org/wiki/mincra#Sardinian"
+      },
+      {
+       "title": "Wikipedia, Minchia",
+       "url": "https://it.wikipedia.org/wiki/Minchia"
+      },
+      {
+       "title": "Rohlfs, VDS I, s.v. menchia",
+       "url": "https://publikationen.badw.de/de/000915996"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "latino",
+       "lang_en": "Latin",
+       "form": "mentula",
+       "url": "https://en.wiktionary.org/wiki/mentula#Latin"
+      }
+     ]
+    },
+    {
+     "id": "aucellus",
+     "label": {
+      "it": "uccello",
+      "en": "uccello"
+     },
+     "etymon": "lat. tardo aucellus",
+     "note": {
+      "it": "Lo stesso nome dell’uccello, dal latino tardo <i>aucellus</i>: <i>ozél</i> a Parma, <i>oxèƚo</i> nel Veneto, <i>cèlle</i> in Abruzzo, <i>aceddu</i> in Sicilia, <i>uscello</i> nel romanesco del Belli.",
+      "en": "The same word as “bird”, from Late Latin <i>aucellus</i>: <i>ozél</i> in Parma, <i>oxèƚo</i> in Veneto, <i>cèlle</i> in Abruzzo, <i>aceddu</i> in Sicily, <i>uscello</i> in Belli’s Roman."
+     },
+     "sources": [
+      {
+       "title": "Treccani, uccello",
+       "url": "https://www.treccani.it/vocabolario/uccello/"
+      },
+      {
+       "title": "Wiktionary, ozél",
+       "url": "https://en.wiktionary.org/wiki/oz%C3%A9l#Emilian"
+      },
+      {
+       "title": "Wiktionary, uṡèl",
+       "url": "https://en.wiktionary.org/wiki/u%E1%B9%A1%C3%A8l#Emilian"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "picio",
+     "label": {
+      "it": "picio, piciolla",
+      "en": "picio, piciolla"
+     },
+     "etymon": "etimo incerto",
+     "note": {
+      "it": "Di origine incerta: il piemontese e lombardo <i>piciu</i>, il calabrese <i>piciu</i> e <i>picia</i> (Rohlfs) e il siciliano <i>piciolla</i>, di cui <i>ciolla</i> è la forma senza la prima sillaba (Wiktionary). Anche <i>piciu</i> e <i>ciolla</i> vogliono dire pure «stupido».",
+      "en": "Of uncertain origin: Piedmontese and Lombard <i>piciu</i>, Calabrian <i>piciu</i> and <i>picia</i> (Rohlfs) and Sicilian <i>piciolla</i>, of which <i>ciolla</i> is the form without the first syllable (Wiktionary). <i>Piciu</i> and <i>ciolla</i> also mean “idiot”."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, piciolla",
+       "url": "https://en.wiktionary.org/wiki/piciolla#Sicilian"
+      },
+      {
+       "title": "Wiktionary, ciolla",
+       "url": "https://en.wiktionary.org/wiki/ciolla#Sicilian"
+      },
+      {
+       "title": "Wiktionary, piciu",
+       "url": "https://en.wiktionary.org/wiki/piciu#Piedmontese"
+      },
+      {
+       "title": "Wikipedia, Picio",
+       "url": "https://it.wikipedia.org/wiki/Picio"
+      },
+      {
+       "title": "Rohlfs, Vocabolario supplementare delle Tre Calabrie II, s.v. piciu",
+       "url": "https://publikationen.badw.de/de/003762957"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "picha",
+       "url": "https://en.wiktionary.org/wiki/picha#Spanish"
+      },
+      {
+       "lang_it": "portoghese",
+       "lang_en": "Portuguese",
+       "form": "picha",
+       "url": "https://en.wiktionary.org/wiki/picha#Portuguese"
+      }
+     ]
+    },
+    {
+     "id": "ciola",
+     "label": {
+      "it": "ciola, ciula",
+      "en": "ciola, ciula"
+     },
+     "etymon": "",
+     "note": {
+      "it": "Il tarantino <i>ciola</i> e il lombardo <i>ciula</i> (che vuol dire anche «sciocco»): Wiktionary non ne dà l’etimologia, e qui sono messi insieme solo per la forma. Nel Salento <i>ciòla</i> è invece una specie di corvo (Rohlfs).",
+      "en": "Tarantino <i>ciola</i> and Lombard <i>ciula</i> (which also means “fool”): Wiktionary gives no etymology, and they are grouped here by their form only. In Salento <i>ciòla</i> is instead a kind of crow (Rohlfs)."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, ciola",
+       "url": "https://en.wiktionary.org/wiki/ciola#Tarantino"
+      },
+      {
+       "title": "it.wiktionary, ciula",
+       "url": "https://it.wiktionary.org/wiki/ciula"
+      },
+      {
+       "title": "Rohlfs, VDS III, s.v. ciòla",
+       "url": "https://publikationen.badw.de/de/000916000"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "belin",
+     "label": {
+      "it": "belin",
+      "en": "belin"
+     },
+     "etymon": "etimo incerto",
+     "note": {
+      "it": "La parola ligure, usata anche come esclamazione e intercalare in tutta la Liguria, nell’Oltregiogo e a Carloforte; l’origine è incerta, e le ipotesi riportate da Wikipedia (un dio celtico, il «budello») non hanno conferme.",
+      "en": "The Ligurian word, also used as an interjection and filler all over Liguria, in the Oltregiogo and in Carloforte; its origin is uncertain, and the hypotheses reported by Wikipedia (a Celtic god, the “gut”) are not confirmed."
+     },
+     "sources": [
+      {
+       "title": "Wikipedia, Belin (esclamazione)",
+       "url": "https://it.wikipedia.org/wiki/Belin_(esclamazione)"
+      },
+      {
+       "title": "Wiktionary, belìn",
+       "url": "https://en.wiktionary.org/wiki/bel%C3%ACn#Ligurian"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "bigolo",
+     "label": {
+      "it": "bigolo",
+      "en": "bigolo"
+     },
+     "etymon": "",
+     "note": {
+      "it": "Il lombardo <i>bigol</i> e il ladino di Gherdëina <i>bigul</i>, che a Urtijëi vuol dire anche «caramella»; nell’istrioto <i>bìgolo</i> è lo spaghetto, come i <i>bigoli</i> veneti.",
+      "en": "Lombard <i>bigol</i> and Gherdëina Ladin <i>bigul</i>, which in Urtijëi also means “candy”; in Istriot <i>bìgolo</i> is spaghetti, like Venetian <i>bigoli</i>."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, bigul",
+       "url": "https://en.wiktionary.org/wiki/bigul#Ladin"
+      },
+      {
+       "title": "Wiktionary, bìgolo (istrioto)",
+       "url": "https://en.wiktionary.org/wiki/b%C3%ACgolo#Istriot"
+      },
+      {
+       "title": "Wiktionary, Thesaurus:pene",
+       "url": "https://en.wiktionary.org/wiki/Thesaurus:pene#Italian"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "pirla",
+     "label": {
+      "it": "pirla",
+      "en": "pirla"
+     },
+     "etymon": "milan. pirlare",
+     "note": {
+      "it": "Voce milanese, probabilmente da <i>pirlare</i>, variante di <i>prillare</i>, «girare su sé stesso» (in lombardo <i>pirla</i> è anche la trottola); nel senso di «stupido» è passata all’italiano di tutto il paese.",
+      "en": "A Milanese word, probably from <i>pirlare</i>, a variant of <i>prillare</i>, “to spin” (in Lombard <i>pirla</i> is also the spinning top); in the sense of “idiot” it has spread to the Italian of the whole country."
+     },
+     "sources": [
+      {
+       "title": "Treccani, pirla",
+       "url": "https://www.treccani.it/vocabolario/pirla/"
+      },
+      {
+       "title": "Wikipedia, Pirla",
+       "url": "https://it.wikipedia.org/wiki/Pirla"
+      },
+      {
+       "title": "Wiktionary, pirla",
+       "url": "https://en.wiktionary.org/wiki/pirla#Italian"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "bischero",
+     "label": {
+      "it": "bischero",
+      "en": "bischero"
+     },
+     "etymon": "etimo incerto",
+     "note": {
+      "it": "Nel toscano volgare, per Treccani, è il pene, e come insulto vuol dire «sciocco»; la parola è la stessa del <i>bischero</i> che tende le corde degli strumenti musicali.",
+      "en": "In vulgar Tuscan, according to Treccani, it is the penis, and as an insult it means “fool”; it is the same word as the <i>bischero</i>, the tuning peg of string instruments."
+     },
+     "sources": [
+      {
+       "title": "Treccani, bischero",
+       "url": "https://www.treccani.it/vocabolario/bischero/"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "pesce",
+     "label": {
+      "it": "pesce",
+      "en": "pesce"
+     },
+     "etymon": "",
+     "note": {
+      "it": "Nomi di pesci: a Napoli <i>’o pesce</i> (Andreoli: «per membro virile, Uccello»), nel Veneto <i>bixato</i>, «anguilla».",
+      "en": "Names of fish: in Naples <i>’o pesce</i> (Andreoli: “for the male member, Uccello”), in Veneto <i>bixato</i>, “eel”."
+     },
+     "sources": [
+      {
+       "title": "Andreoli, Vocabolario napoletano-italiano (1887), s.v. pesce",
+       "url": "https://archive.org/details/Vocabolario-napoletano-italiano-PHAIDRA_o_84154"
+      },
+      {
+       "title": "Wiktionary, bixato",
+       "url": "https://en.wiktionary.org/wiki/bixato#Venetan"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "zubb",
+     "label": {
+      "it": "zubbu",
+      "en": "zubbu"
+     },
+     "etymon": "ar. zubb",
+     "note": {
+      "it": "Nella zona di Reggio Calabria <i>zubbu</i>, che Rohlfs dice «voce piuttosto siciliana», dall’arabo <i>zubb</i>, «pene».",
+      "en": "Around Reggio Calabria <i>zubbu</i>, which Rohlfs calls “rather a Sicilian word”, from Arabic <i>zubb</i>, “penis”."
+     },
+     "sources": [
+      {
+       "title": "Rohlfs, Vocabolario supplementare delle Tre Calabrie II, s.v. zubbu",
+       "url": "https://publikationen.badw.de/de/003762957"
+      }
+     ],
+     "cognates": []
+    },
+    {
+     "id": "altri",
+     "label": {
+      "it": "altri nomi",
+      "en": "other names"
+     },
+     "etymon": "",
+     "note": {
+      "it": "Nomi di una sola varietà, spesso metafore (la gazza, la salsiccia, il bastone, il batacchio), senza un etimo comune.",
+      "en": "Names of a single variety, often metaphors (the magpie, the sausage, the stick, the bell clapper), with no common etymon."
+     },
+     "sources": [],
+     "cognates": []
+    }
+   ],
+   "forms": {
+    "scn": [
+     {
+      "form": "minchia",
+      "family": "mentula",
+      "src": [
+       76,
+       79
+      ],
+      "url": "https://en.wiktionary.org/wiki/minchia#Sicilian"
+     },
+     {
+      "form": "mincia",
+      "family": "mentula",
+      "src": 79,
+      "where": "Ragusa",
+      "url": "https://it.wikipedia.org/wiki/Minchia"
+     },
+     {
+      "form": "minghia",
+      "family": "mentula",
+      "src": 79
+     },
+     {
+      "form": "cazzu",
+      "family": "cazzo",
+      "src": [
+       76,
+       79
+      ]
+     },
+     {
+      "form": "piciolla",
+      "family": "picio",
+      "src": 80,
+      "url": "https://en.wiktionary.org/wiki/piciolla#Sicilian"
+     },
+     {
+      "form": "ciolla",
+      "family": "picio",
+      "src": 80,
+      "url": "https://en.wiktionary.org/wiki/ciolla#Sicilian"
+     },
+     {
+      "form": "aceddu",
+      "family": "aucellus",
+      "src": 79
+     },
+     {
+      "form": "zonna",
+      "family": "altri",
+      "src": 80,
+      "where": "Modica, Ispica",
+      "url": "https://en.wiktionary.org/wiki/zonna#Sicilian"
+     },
+     {
+      "form": "marruggiu",
+      "family": "altri",
+      "src": 80,
+      "url": "https://en.wiktionary.org/wiki/marruggiu#Sicilian"
+     }
+    ],
+    "cal": [
+     {
+      "form": "minchia",
+      "family": "mentula",
+      "src": 4
+     },
+     {
+      "form": "piciu",
+      "family": "picio",
+      "src": "rohlfs-cal-2",
+      "where": "Reggio Calabria"
+     },
+     {
+      "form": "picia",
+      "family": "picio",
+      "src": "rohlfs-cal-2",
+      "where": "Reggio Calabria"
+     },
+     {
+      "form": "zubbu",
+      "family": "zubb",
+      "src": "rohlfs-cal-2",
+      "where": "Reggio Calabria"
+     }
+    ],
+    "sal": [
+     {
+      "form": "cazzu",
+      "family": "cazzo",
+      "src": "rohlfs-vds-1",
+      "where": "Brindisi"
+     },
+     {
+      "form": "menchia",
+      "family": "mentula",
+      "src": "rohlfs-vds-1",
+      "where": "Brindisi"
+     },
+     {
+      "form": "mèndula",
+      "family": "mentula",
+      "src": "rohlfs-vds-1",
+      "where": "Brindisi"
+     },
+     {
+      "form": "pica",
+      "family": "altri",
+      "src": "rohlfs-vds-2",
+      "where": "Lecce",
+      "note": {
+       "it": "anche «gazza»",
+       "en": "also “magpie”"
+      }
+     },
+     {
+      "form": "pizza",
+      "family": "altri",
+      "src": "rohlfs-vds-2"
+     }
+    ],
+    "apu": [
+     {
+      "form": "ciola",
+      "family": "ciola",
+      "src": 68,
+      "where": "Taranto",
+      "url": "https://en.wiktionary.org/wiki/ciola#Tarantino"
+     }
+    ],
+    "alt": [
+     {
+      "form": "cazzə",
+      "family": "cazzo",
+      "src": "petronella"
+     },
+     {
+      "form": "aciddə",
+      "family": "aucellus",
+      "src": "petronella"
+     },
+     {
+      "form": "pizzə",
+      "family": "altri",
+      "src": "petronella"
+     },
+     {
+      "form": "dəndìnghələ",
+      "family": "altri",
+      "src": "petronella",
+      "note": {
+       "it": "anche «batacchio»",
+       "en": "also “bell clapper”"
+      }
+     }
+    ],
+    "luc": [
+     {
+      "form": "cazzé",
+      "family": "cazzo",
+      "src": "rizza",
+      "where": "Pignola"
+     }
+    ],
+    "nap": [
+     {
+      "form": "pesce",
+      "family": "pesce",
+      "src": [
+       "andreoli",
+       12
+      ],
+      "url": "https://en.wikibooks.org/wiki/Neapolitan/parts_of_the_body"
+     },
+     {
+      "form": "saciccio",
+      "family": "altri",
+      "src": 60,
+      "url": "https://en.wiktionary.org/wiki/saciccio#Neapolitan",
+      "note": {
+       "it": "«salsiccia», in senso figurato",
+       "en": "“sausage”, figuratively"
+      }
+     }
+    ],
+    "mol": [
+     {
+      "form": "cazzə",
+      "family": "cazzo",
+      "src": "meo",
+      "where": "Agnone"
+     },
+     {
+      "form": "cèlla",
+      "family": "aucellus",
+      "src": "meo",
+      "where": "Agnone"
+     },
+     {
+      "form": "pəsciòtta",
+      "family": "altri",
+      "src": "meo",
+      "where": "Agnone"
+     }
+    ],
+    "abr": [
+     {
+      "form": "cèlle",
+      "family": "aucellus",
+      "src": "finamore",
+      "url": "https://archive.org/details/vocabolariodell03finagoog",
+      "note": {
+       "it": "«uccello», volgare per Finamore",
+       "en": "“bird”, vulgar for Finamore"
+      }
+     }
+    ],
+    "cit": [
+     {
+      "form": "cazzo",
+      "family": "cazzo",
+      "src": 9,
+      "where": "Lazio",
+      "url": "https://it.wikisource.org/wiki/Sonetti_romaneschi_(1998)/Le_confidenze_de_le_regazze_II"
+     },
+     {
+      "form": "uscello",
+      "family": "aucellus",
+      "src": 9,
+      "where": "Lazio",
+      "url": "https://it.wikisource.org/wiki/Sonetti_romaneschi_(1998)/Le_confidenze_de_le_regazze_II"
+     },
+     {
+      "form": "bischero",
+      "family": "bischero",
+      "src": "treccani",
+      "where": "Toscana",
+      "url": "https://www.treccani.it/vocabolario/bischero/"
+     }
+    ],
+    "cos": [
+     {
+      "form": "cazzu",
+      "family": "cazzo",
+      "src": [
+       13,
+       14
+      ]
+     },
+     {
+      "form": "zira",
+      "family": "altri",
+      "src": "infcor",
+      "url": "https://adecec.net/infcor/"
+     }
+    ],
+    "srd": [
+     {
+      "form": "mincra",
+      "family": "mentula",
+      "src": 73,
+      "url": "https://en.wiktionary.org/wiki/mincra#Sardinian"
+     },
+     {
+      "form": "minca",
+      "family": "mentula",
+      "src": 73,
+      "where": "logudorese, campidanese",
+      "url": "https://en.wiktionary.org/wiki/mincra#Sardinian"
+     }
+    ],
+    "grk": [
+     {
+      "form": "víḍḍo",
+      "family": "altri",
+      "src": "karanastasis",
+      "where": "Bova"
+     }
+    ],
+    "vec": [
+     {
+      "form": "cazzo",
+      "family": "cazzo",
+      "src": 83,
+      "url": "https://archive.org/details/dizionariodeldi00boergoog/page/n160/mode/1up"
+     },
+     {
+      "form": "oxèƚo",
+      "family": "aucellus",
+      "src": 90,
+      "url": "https://vec.wiktionary.org/wiki/ox%C3%A8%C6%9Ao"
+     },
+     {
+      "form": "bixato",
+      "family": "pesce",
+      "src": 90,
+      "url": "https://en.wiktionary.org/wiki/bixato#Venetan"
+     },
+     {
+      "form": "téga",
+      "family": "altri",
+      "src": 90,
+      "url": "https://en.wiktionary.org/wiki/t%C3%A9ga#Venetan"
+     }
+    ],
+    "lmo": [
+     {
+      "form": "pirla",
+      "family": "pirla",
+      "src": "treccani",
+      "where": "Milano",
+      "url": "https://www.treccani.it/vocabolario/pirla/"
+     },
+     {
+      "form": "ciula",
+      "family": "ciola",
+      "src": 40,
+      "url": "https://it.wiktionary.org/wiki/ciula"
+     },
+     {
+      "form": "piciu",
+      "family": "picio",
+      "src": 40,
+      "url": "https://it.wiktionary.org/wiki/piciu"
+     },
+     {
+      "form": "bigol",
+      "family": "bigolo",
+      "src": 37
+     },
+     {
+      "form": "ulcell",
+      "family": "aucellus",
+      "src": 40,
+      "url": "https://it.wiktionary.org/wiki/ulcell"
+     },
+     {
+      "form": "bura",
+      "family": "altri",
+      "src": 40,
+      "url": "https://it.wiktionary.org/wiki/bura"
+     }
+    ],
+    "lij": [
+     {
+      "form": "belin",
+      "family": "belin",
+      "src": 32
+     },
+     {
+      "form": "belìn",
+      "family": "belin",
+      "src": 33,
+      "url": "https://en.wiktionary.org/wiki/bel%C3%ACn#Ligurian"
+     },
+     {
+      "form": "zóbbo",
+      "family": "altri",
+      "src": 32
+     }
+    ],
+    "pms": [
+     {
+      "form": "piciu",
+      "family": "picio",
+      "src": [
+       64
+      ],
+      "url": "https://en.wiktionary.org/wiki/piciu#Piedmontese"
+     }
+    ],
+    "eml": [
+     {
+      "form": "ozél",
+      "family": "aucellus",
+      "src": 16,
+      "where": "Parma",
+      "url": "https://en.wiktionary.org/wiki/oz%C3%A9l#Emilian"
+     },
+     {
+      "form": "uṡèl",
+      "family": "aucellus",
+      "src": 16,
+      "where": "Bologna",
+      "url": "https://en.wiktionary.org/wiki/u%E1%B9%A1%C3%A8l#Emilian"
+     },
+     {
+      "form": "ôca",
+      "family": "altri",
+      "src": 16,
+      "where": "Bologna",
+      "url": "https://en.wiktionary.org/wiki/%C3%B4ca#Emilian",
+      "note": {
+       "it": "anche «oca»",
+       "en": "also “goose”"
+      }
+     }
+    ],
+    "lld": [
+     {
+      "form": "cazo",
+      "family": "cazzo",
+      "src": [
+       25,
+       26
+      ]
+     },
+     {
+      "form": "bigul",
+      "family": "bigolo",
+      "src": [
+       25,
+       28
+      ],
+      "where": "Gherdëina",
+      "url": "https://en.wiktionary.org/wiki/bigul#Ladin"
+     },
+     {
+      "form": "vicel",
+      "family": "aucellus",
+      "src": 25
+     }
+    ]
+   },
+   "gaps": {
+    "fur": {
+     "it": "cercato in PanLex, nel Wiktionary friulano, in Scala e nella tabella «penis» di Wiktionary: nessuna voce volgare con questo senso.",
+     "en": "searched in PanLex, the Friulian Wiktionary, Scala and the “penis” table of Wiktionary: no vulgar word with this sense."
+    },
+    "oci": {
+     "it": "cercato nel fr.wiktionary occitano: <i>vit</i> vi è solo francese e francese antico.",
+     "en": "searched in the Occitan fr.wiktionary: <i>vit</i> is there only French and Old French."
+    },
+    "cim": {
+     "it": "nessuna forma nelle fonti del sito; non abbiamo ancora cercato nei dizionari cimbri.",
+     "en": "no form in the sources of the site; we have not yet searched the Cimbrian dictionaries."
+    },
+    "mhn": {
+     "it": "nessuna forma nelle fonti del sito; non abbiamo ancora cercato nei dizionari mòcheni.",
+     "en": "no form in the sources of the site; we have not yet searched the Mòcheno dictionaries."
+    }
+   },
+   "also": [
+    "pene",
+    "membro virile",
+    "penis",
+    "dick"
    ]
   }
  ]

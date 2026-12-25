@@ -60,6 +60,9 @@ VARIETIES = {
 # the four regions of the Central Italian dialects, by the title of their path in the map
 CIT = {"Toscana": ((106, 128), (92, 122, "end")), "Umbria": ((150, 140), (192, 135, "start")),
        "Marche": ((166, 124), (198, 112, "start")), "Lazio": ((150, 178), (162, 212, "end"))}
+# the places of the forms that are not the same in English (the others, names of towns and valleys, are)
+WHERE_EN = {"Toscana": "Tuscany", "occitano standard": "standard Occitan", "Lucania, punto P a": "Lucania, point P a",
+            "Bologna, «voce rimasta ai contadini»": "Bologna, “a word left to the peasants”"}
 # varieties that the map of index.html has no shape for: a dot where they are spoken
 DOTS = {"mhn": (119, 32, "Bersntolerisch"), "cim": (123, 42, "Zimbar")}
 # the coast of Corsica, which the map of index.html leaves out (longitude, latitude), drawn with the
@@ -195,6 +198,26 @@ LICENSE = {"public domain": ("pubblico dominio", "public domain"),
            "public domain; transcription CC BY-SA 4.0": ("pubblico dominio, trascrizione CC BY-SA 4.0", "public domain; transcription CC BY-SA 4.0")}
 
 
+# the Italian abbreviations of the languages of the etymons, in English (longest first)
+ETYMON_EN = [("m. alto ted.", "Middle High Ger."), ("lat. mediev.", "Medieval Lat."), ("lat. tardo", "Late Lat."), ("gr. tardo", "Late Gk."),
+             ("lat.", "Lat."), ("gr.", "Gk."), ("ted.", "Ger."), ("ar.", "Ar.")]
+
+
+def etymon_en(et):
+    """lat. tardo thīus, gr. theîos -> Late Lat. thīus, Gk. theîos"""
+    for a, b in ETYMON_EN:
+        et = re.sub(r"(^|, )" + re.escape(a) + " ", lambda m: m[1] + b + " ", et)
+    return et
+
+
+def family_extra(f):
+    """What the page shows of a family besides its label and its forms, with the etymon in English too."""
+    out = {k: f[k] for k in ("etymon", "note", "sources", "cognates") if f.get(k)}
+    if out.get("etymon"):
+        out["etymon_en"] = etymon_en(out["etymon"])
+    return out
+
+
 def title_it(title):
     for a, b in TITLE_IT:
         title = re.sub(a, b, title)
@@ -283,7 +306,7 @@ def short_source(title):
     if "Wiktionary" in name:
         return "Wiktionary"
     name = SHORT.get(name, name.split()[0] if name.startswith(("Apertium", "PanLex")) else name)
-    year = re.search(r"\((\d{4})", title)
+    year = re.search(r"\b(1[5-9]\d\d|20\d\d)\b", title)      # the first year: Rohlfs 1956 and Rohlfs 1959 are two books
     return f"{name} {year.group(1)}" if year and name not in ("Wiktionary", "PanLex") else name
 
 
@@ -325,11 +348,17 @@ def shards(d, words):
     return out
 
 
+def short_en(short):
+    """The short name in English: Petronella and Fiorenzo for Petronella e Fiorenzo."""
+    return short.replace(" e ", " and ")
+
+
 def source_row(d, s, ref):
-    """[short name, title in Italian, title in English, address, license in Italian and in English, research only]"""
+    """[short name, title in Italian, title in English, address, license in Italian and in English, research only, short name in English]"""
     lic = s.get("license") or ""
     li = LICENSE.get(lic, (lic, lic))
-    return [short_source(s["title"]), title_it(s["title"]), s["title"], (s.get("url") or "").strip("<>"), li[0], li[1], int(d.restricted(ref))]
+    short = short_source(s["title"])
+    return [short, title_it(s["title"]), s["title"], (s.get("url") or "").strip("<>"), li[0], li[1], int(d.restricted(ref)), short_en(short)]
 
 
 def hand_entry(d, w):
@@ -354,7 +383,7 @@ def hand_entry(d, w):
     flist = []
     for f in fams:
         n = sum(1 for c in VARIETIES if any(x.get("family") == f["id"] for x in d.forms(w, c)))
-        flist.append([f["label"], n, {k: f[k] for k in ("etymon", "note", "sources", "cognates") if f.get(k)}])
+        flist.append([f["label"], n, family_extra(f)])
     extra = {"en": w["en"], "intro": w["intro"], "gaps": w.get("gaps", {}), "src": local}
     if w.get("ais"):
         extra["ais"] = w["ais"]
@@ -404,7 +433,7 @@ def merge_research(d, w, r):
     for i, f in enumerate(fams):
         n = sum(1 for c in rows if any(x[3] == i for x in rows[c]))
         lab = f.get("label") or {"it": f.get("id", ""), "en": f.get("id", "")}
-        flist.append([lab, n, {k: f[k] for k in ("etymon", "note", "sources", "cognates") if f.get(k)}])
+        flist.append([lab, n, family_extra(f)])
     extra = {"en": r.get("en", ""), "intro": r.get("intro") or {"it": "", "en": ""}, "gaps": r.get("gaps", {}), "src": local}
     return [w["it"], len(rows), flist, rows, extra]
 
@@ -442,7 +471,7 @@ def letter_lists(d, words):
 
 def meta(d, words, letters):
     var = {c: [v[1], v[2], [v[3], v[4]], v[0]] for c, v in VARIETIES.items()}
-    return {"var": var, "cit": {r: list(x) for r, x in CIT.items()}, "mail": MAIL,
+    return {"var": var, "cit": {r: list(x) for r, x in CIT.items()}, "where": WHERE_EN, "mail": MAIL,
             "src": [source_row(d, s, i) for i, s in enumerate(d.dsources)], "hand": [w["id"] for w in d.words],
             "count": {t: sum(1 for w in words.values() if w["nvar"] >= t) for t in (AUTO_PAGE, 5, 10)}, "letters": sorted(letters)}
 
