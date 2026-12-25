@@ -53,7 +53,8 @@ a:hover, a:focus-visible { border-bottom-color: var(--link); }
 .lang button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--gold); }
 .lang span { color: var(--rule); align-self: center; }
 .lang .more { position: relative; }
-.lang .more-btn { display: flex; align-items: center; gap: var(--f5); text-transform: uppercase; }
+.lang .more-btn { display: flex; align-items: center; gap: var(--f5); text-transform: uppercase; color: var(--ink) !important; }
+@media (pointer: coarse) { .lang button { min-height: 44px; min-width: 36px; } }
 .lang .more-btn svg { width: .7em; height: .45em; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform .15s; }
 .lang .more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .lang .more.on .more-btn { color: var(--accent); border-bottom-color: var(--gold); }
@@ -95,14 +96,107 @@ h2 { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter
   display: block; width: 100%; }
 .translate output { color: var(--ink-soft); white-space: pre-wrap; }
 .translate output[contenteditable="true"] { color: var(--ink); border-color: var(--accent); outline: none; }
-.translate .bar { display: flex; gap: var(--f13); align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: var(--s-05); }
+.translate .bar { display: flex; gap: var(--f8); align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: var(--s-05); }
+.translate .bar select { flex: 1 1 9em; min-width: 0; }
+.translate output:empty ~ .tools #copy, .translate output:empty ~ .tools #share, .translate output:empty ~ .tools #fix { display: none; }
+.translate output .retry { margin-left: var(--f8); font-family: var(--mono); font-size: var(--s-075); }
 .translate select, .translate button { font: inherit; color: var(--ink); background: var(--tone-2);
   border: 1px solid var(--rule); border-radius: var(--f5); padding: var(--f5) var(--f8); }
 .translate button { cursor: pointer; color: var(--accent); }
 .translate button:hover { border-color: var(--accent); }
 .translate .seems { font-size: var(--s-075); color: var(--ink-faint); border-style: dashed; }
+.words form { position: relative; max-width: 33em; margin-bottom: var(--f13); }
+.words input { display: block; width: 100%; font: inherit; color: var(--ink); background: var(--tone-2); border: 1px solid var(--rule);
+  border-radius: var(--f5); padding: var(--f8) var(--f13); }
+.words input:focus { border-color: var(--accent); outline: 2px solid color-mix(in oklch, var(--accent) 35%, transparent); outline-offset: 1px; }
+.words .picks { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + var(--f3)); display: grid; max-height: 70vh; overflow-y: auto;
+  padding: var(--f5) 0; background: var(--ground); border: 1px solid var(--rule); border-radius: var(--f5);
+  box-shadow: 0 var(--f8) var(--f21) rgba(0, 0, 0, .25); font-size: var(--s0); }
+.words .picks:empty { display: none; }
+.words .picks .h { margin: var(--f5) var(--f13) var(--f3); font-family: var(--mono); font-size: var(--s-075); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.words .picks .none { margin: var(--f5) var(--f13); color: var(--ink-faint); }
+.words .picks .h { margin: var(--f5) var(--f13) var(--f3); font-family: var(--mono); font-size: var(--s-075); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.words .picks .none { margin: var(--f5) var(--f13); color: var(--ink-faint); }
+.words .picks button { font: inherit; color: var(--ink); background: none; border: 0; padding: var(--f5) var(--f13); cursor: pointer; text-align: left; line-height: 1.4; }
+.words .picks button:hover, .words .picks button:focus { background: var(--tone-2); color: var(--accent); outline: none; }
+.words .picks .n { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); margin-left: var(--f5); }
+.words .wtools { display: flex; gap: var(--f8); align-items: center; margin: calc(-1 * var(--f21)) 0 var(--f21); font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
+.words .wtools button { font: inherit; color: var(--ink); background: var(--tone-2); border: 1px solid var(--rule); border-radius: var(--f5); padding: var(--f3) var(--f8); cursor: pointer; }
+.words .wtools button:hover { border-color: var(--accent); color: var(--accent); }
+.words .wkeys { display: flex; flex-wrap: wrap; gap: var(--f8) var(--f13); max-width: 33em; margin: 0 0 var(--f34); }
+.words .wkeys span { display: flex; gap: var(--f3); }
+.words .wkeys button { font-family: var(--serif); font-size: var(--s0); line-height: 1; min-width: 2em; padding: var(--f5) var(--f8);
+  color: var(--ink); background: var(--tone-2); border: 1px solid var(--rule); border-radius: var(--f5); cursor: pointer; }
+.words .wkeys button:hover { border-color: var(--accent); color: var(--accent); }
+#words { --c1: #7338a8; --c2: #a8741a; --c3: #1d8a7e; --c4: #c0502d; --c5: #3d6fb6; --c6: #5b8c2a; --c7: #b5487d; --cq: #8c8496; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #words {
+  --c1: #c39ef0; --c2: #dcb04f; --c3: #5cc8ba; --c4: #f08a66; --c5: #8badea; --c6: #a2cc70; --c7: #ec8dba; --cq: #a39cad; } }
+:root[data-theme="dark"] #words { --c1: #c39ef0; --c2: #dcb04f; --c3: #5cc8ba; --c4: #f08a66; --c5: #8badea; --c6: #a2cc70; --c7: #ec8dba; --cq: #a39cad; }
+#words .entry { margin-bottom: var(--f34); }
+#words .entry:empty { min-height: 40rem; }
+#words .wt { font-size: var(--s2); margin: 0 0 var(--f8); color: var(--title); }
+#words .wt small { display: block; font-size: var(--s-05); font-family: var(--mono); font-weight: 400; color: var(--ink-faint); margin-top: var(--f5); }
+#words .story { max-width: 40em; margin: 0 0 var(--f21); }
+#words h4 { font-size: var(--s025); margin: var(--f34) 0 var(--f13); color: var(--title); }
+#words .wmap { margin: 0 0 var(--f13); }
+#words .wmap svg { width: 100%; max-width: 46rem; height: auto; display: block; }
+#words .map path, #words .map circle { stroke: var(--ground); stroke-width: .9; stroke-linejoin: round; }
+#words .map path:not([data-v]) { fill: color-mix(in srgb, var(--ink) 7%, var(--ground)); }
+#words .map .gap { fill: url(#hatch); }
+#words .map .hb { fill: color-mix(in srgb, var(--ink) 5%, var(--ground)); }
+#words .map .hl { stroke: color-mix(in srgb, var(--ink) 30%, var(--ground)); stroke-width: 1.2; }
+#words .map .star { fill-opacity: .55; }
+#words .map .lab text { font-family: var(--mono); font-size: 6.4px; fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 2.2px; stroke-linejoin: round; }
+#words .map .lab line { stroke: var(--ink-faint); stroke-width: .5; }
+#words .map [data-v] { cursor: pointer; }
+#words .map .sel { stroke: var(--ink); stroke-width: 1.4; }
+#words .f1 { fill: var(--c1); background: var(--c1); } #words .f2 { fill: var(--c2); background: var(--c2); }
+#words .f3 { fill: var(--c3); background: var(--c3); } #words .f4 { fill: var(--c4); background: var(--c4); }
+#words .f5 { fill: var(--c5); background: var(--c5); } #words .f6 { fill: var(--c6); background: var(--c6); }
+#words .f7 { fill: var(--c7); background: var(--c7); } #words .fq { fill: var(--cq); background: var(--cq); }
+#words .sw { display: inline-block; width: .8em; height: .8em; margin-right: .5em; vertical-align: -.05em; border-radius: 2px; }
+#words .sw.faint { opacity: .55; }
+#words .sw.mixsw { background: repeating-linear-gradient(45deg, var(--c1) 0 3px, var(--c2) 3px 6px); }
+#words .sw.gap { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink) 30%, var(--ground)) 0 1px, transparent 1px 4px); border: 1px solid var(--rule); }
+#words .keyl { list-style: none; padding: 0; margin: 0 0 var(--f8); display: grid; gap: var(--f5); font-size: var(--s-05); }
+#words .keyl em { color: var(--ink); }
+#words .small, #words .src { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
+#words .fam { max-width: 40em; border-left: 3px solid var(--rule); padding: var(--f3) 0 var(--f3) var(--f13); margin-bottom: var(--f21); }
+#words .fam h5 { margin: 0 0 var(--f3); font-size: var(--s0); font-weight: 600; color: var(--title); }
+#words .fam .et { font-weight: 400; font-style: italic; color: var(--ink-soft); }
+#words .fam p { margin: 0 0 var(--f5); max-width: none; }
+#words .fam .cog, #words .fam .members { font-size: var(--s-05); }
+#words .fam .members { color: var(--ink-soft); }
+#words .forms { width: 100%; max-width: 46em; border-collapse: collapse; table-layout: auto; }
+#words .forms th { text-align: left; font-family: var(--mono); font-size: var(--s-075); font-weight: 400; color: var(--ink-faint); padding: var(--f5) var(--f8); border-bottom: 1px solid var(--rule); }
+#words .forms td { vertical-align: top; font-size: var(--s-05); padding: var(--f5) var(--f8); border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+#words .forms td.v { white-space: nowrap; }
+#words .forms tr.gap td { color: var(--ink-faint); }
+#words .forms tr.sel td { background: var(--tone-2); }
+#words .forms i.f { font-style: normal; font-weight: 500; }
+#words .gaps { font-size: var(--s-05); max-width: 46em; }
+#words .wall { border-top: 1px solid var(--rule); padding-top: var(--f21); }
+#words .wall h3 { font-size: var(--s025); margin: 0 0 var(--f8); }
+#words .abc { display: flex; flex-wrap: wrap; gap: var(--f3); margin: var(--f13) 0; }
+#words .abc button { font-family: var(--mono); font-size: var(--s-05); text-transform: uppercase; min-width: 2.2em; padding: var(--f3) var(--f5);
+  color: var(--accent); background: var(--tone-2); border: 1px solid var(--rule); border-radius: var(--f5); cursor: pointer; }
+#words .abc button[aria-pressed="true"] { border-color: var(--accent); }
+#words .wlist { font-size: var(--s-05); line-height: 1.8; max-width: none; }
+#words .wlist:empty { display: none; }
+#words .wlist a { margin-right: var(--f8); white-space: nowrap; }
+#words .wlist .many { font-weight: 600; }
+#words details summary { cursor: pointer; font-family: var(--mono); font-size: var(--s-075); color: var(--accent); }
+#words details ol { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); padding-left: 2em; overflow-wrap: anywhere; }
+@media (max-width: 40rem) {
+  #words .map .lab { display: none; }
+  #words .forms, #words .forms tbody, #words .forms tr { display: block; }
+  #words .forms tr { border-bottom: 1px solid var(--rule); padding: var(--f5) 0; }
+  #words .forms th { display: none; }
+  #words .forms td { display: block; border: 0; padding: var(--f3) 0; }
+}
 .translate .swap { padding-left: var(--f8); padding-right: var(--f8); }
-.translate .go { margin-left: auto; }
+.translate .go { margin-left: 0; }
+@media (max-width: 40em) { .translate .go { flex: 1 0 100%; padding: var(--f8); } }
 .translate .tools { display: flex; gap: var(--f8); align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
 .translate .tools button { font-size: var(--s-075); padding: var(--f3) var(--f8); }
 .translate .tools .count { margin-left: auto; }
@@ -131,8 +225,6 @@ td, th { text-align: left; padding: var(--f5) var(--f8) var(--f5) 0; border-bott
 th { font-family: var(--mono); font-size: var(--s-075); font-weight: 500; letter-spacing: .1em;
   text-transform: uppercase; color: var(--heading); }
 td:nth-child(2) { font-family: var(--mono); font-size: var(--s-05); font-variant-numeric: tabular-nums; }
-td:nth-child(3) { font-family: var(--mono); font-size: var(--s-075); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
-td.on { color: var(--accent); }
 footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top: var(--f13); font-family: var(--mono);
   font-size: var(--s-075); color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: var(--f8) var(--f21); }
 .varieties { display: grid; grid-template-columns: minmax(0, 1fr) 12rem; gap: var(--f21); align-items: start; }
@@ -206,8 +298,8 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 <header>
   <p class="eyebrow"><span data-l="en">the native tongues of Italy</span><span data-l="it" lang="it">le lingue native d'Italia</span></p>
   <h1><svg class="wordmark" role="img" aria-label="Vernacvla Italiæ" viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg"><g transform="translate(6,10)"><path d="M10.42,11.12 L10.67,11.34 L11.19,11.56 L12.62,11.25 L13.50,10.95 L14.12,10.62 L14.51,10.68 L15.90,11.16 L16.37,10.92 L17.37,10.26 L17.52,9.91 L18.32,8.86 L18.33,8.61 L18.00,7.95 L18.11,7.80 L19.08,7.13 L19.56,6.53 L20.07,6.13 L20.44,6.12 L20.54,6.26 L20.59,6.54 L20.56,7.69 L20.70,8.05 L21.46,8.87 L22.01,9.34 L23.27,9.67 L23.33,9.82 L22.98,10.45 L23.75,11.19 L23.89,11.74 L24.24,12.05 L24.74,11.90 L24.90,11.61 L24.71,11.10 L24.56,10.57 L24.59,10.27 L24.73,9.92 L25.08,9.43 L26.02,8.30 L26.37,7.65 L26.43,6.65 L26.43,5.84 L26.75,5.64 L27.43,5.79 L27.63,5.77 L27.72,6.27 L28.01,7.06 L28.35,7.46 L28.71,7.56 L29.14,7.56 L30.20,7.08 L30.89,6.87 L31.29,6.93 L31.52,7.26 L32.01,8.12 L32.30,8.22 L32.64,8.12 L32.76,7.97 L32.65,7.64 L32.50,6.92 L32.31,6.36 L32.05,6.10 L31.99,5.76 L32.16,5.15 L32.34,4.64 L32.70,4.50 L33.12,4.44 L33.67,4.98 L34.32,5.15 L34.80,5.12 L34.88,4.80 L34.85,4.46 L34.57,4.01 L34.62,3.34 L34.96,2.09 L35.15,2.18 L35.87,2.20 L36.65,2.27 L37.15,2.78 L37.65,2.95 L38.35,3.01 L38.82,2.94 L39.05,2.74 L39.32,2.15 L39.83,1.40 L40.62,1.02 L41.97,0.95 L42.64,0.82 L43.34,0.82 L43.87,0.94 L44.42,0.92 L45.80,0.41 L47.23,-0.00 L47.43,0.07 L47.46,0.20 L47.20,0.52 L46.95,0.94 L47.12,1.41 L47.94,2.37 L48.38,3.10 L48.80,3.65 L49.45,3.94 L50.30,4.12 L51.02,4.18 L51.78,4.39 L54.38,4.90 L55.68,5.04 L56.67,5.07 L58.17,5.41 L58.03,5.96 L57.72,6.10 L57.20,6.42 L56.59,6.86 L56.03,7.36 L55.87,7.89 L56.03,8.25 L56.18,8.37 L56.38,8.26 L56.68,8.33 L57.06,8.52 L57.69,8.71 L57.71,8.89 L57.58,9.13 L57.09,9.55 L56.65,10.03 L56.60,10.32 L56.66,10.53 L56.81,10.66 L57.46,10.61 L57.56,10.78 L57.24,12.01 L57.34,12.22 L57.91,12.41 L58.33,12.71 L59.11,13.49 L59.42,14.12 L59.21,14.33 L58.72,14.43 L58.32,14.38 L58.77,14.00 L57.66,12.61 L57.16,12.62 L56.49,13.20 L54.64,12.61 L54.29,12.85 L54.03,13.32 L53.39,13.90 L52.48,14.16 L51.46,14.80 L50.39,15.25 L49.58,15.59 L49.11,15.53 L49.85,14.79 L49.54,14.78 L48.55,15.30 L47.98,15.74 L47.80,16.48 L47.63,17.71 L48.07,18.03 L48.83,19.65 L49.76,20.34 L49.58,21.00 L49.33,21.52 L48.77,21.97 L48.30,21.64 L48.01,21.65 L47.79,22.70 L48.20,25.52 L48.85,27.50 L49.50,28.36 L50.96,29.70 L52.50,30.41 L55.28,32.67 L56.80,33.39 L57.20,33.78 L58.13,35.52 L58.92,37.54 L59.78,40.70 L60.39,42.26 L61.62,44.02 L64.18,46.54 L66.51,48.39 L68.67,49.53 L70.36,49.73 L74.36,49.48 L75.06,49.58 L75.79,49.89 L75.97,50.68 L75.70,51.22 L74.86,51.77 L74.00,52.54 L73.91,53.59 L74.71,54.33 L78.56,56.28 L82.51,57.92 L83.73,58.75 L85.16,60.05 L88.59,61.83 L89.17,62.70 L91.26,64.57 L92.21,66.01 L92.39,67.13 L91.94,68.26 L91.73,69.06 L91.37,69.85 L90.48,69.55 L89.47,68.74 L87.95,65.44 L85.17,65.10 L84.60,64.86 L83.61,64.30 L83.55,63.92 L83.31,63.46 L83.05,63.30 L81.99,63.19 L81.25,63.73 L80.39,64.99 L79.40,66.81 L78.41,69.48 L78.35,70.56 L78.89,71.61 L80.51,72.19 L81.76,73.12 L82.59,74.09 L82.65,76.44 L83.02,77.77 L82.47,78.53 L81.42,78.33 L80.02,78.82 L79.03,79.68 L78.61,80.50 L78.72,82.63 L78.52,83.44 L76.64,84.98 L75.65,86.55 L75.40,87.20 L75.02,87.94 L72.65,87.96 L72.09,87.05 L72.07,85.69 L72.47,84.85 L73.35,84.46 L73.94,82.72 L73.75,81.47 L74.10,80.91 L74.42,80.52 L75.09,80.29 L76.02,80.07 L76.12,78.32 L75.39,77.53 L75.13,76.41 L74.79,74.35 L73.58,71.73 L72.93,69.38 L72.42,68.23 L71.65,67.63 L70.26,67.63 L69.57,67.46 L67.12,65.84 L66.95,65.59 L66.96,65.16 L67.37,64.50 L67.09,63.62 L66.80,62.79 L66.32,62.07 L65.79,61.70 L64.69,61.93 L64.30,62.11 L63.60,62.05 L63.05,62.36 L62.75,62.37 L63.61,61.12 L63.38,60.83 L62.53,60.32 L61.37,60.24 L61.05,60.18 L60.86,60.50 L60.64,60.32 L60.66,59.76 L59.32,57.26 L58.41,56.25 L57.96,56.07 L57.14,56.28 L55.76,55.83 L54.93,55.74 L54.48,55.84 L53.80,56.17 L53.46,55.95 L53.34,55.62 L52.09,54.58 L50.53,54.00 L47.49,50.70 L46.56,49.46 L44.64,48.10 L43.43,46.13 L42.43,45.40 L40.99,44.82 L40.65,44.89 L40.22,45.11 L39.88,45.14 L39.61,44.89 L39.88,44.62 L40.19,44.50 L40.07,43.74 L38.42,41.79 L37.46,41.16 L37.19,40.77 L36.99,40.24 L36.78,39.89 L36.33,39.68 L35.94,39.72 L35.40,39.59 L35.42,38.65 L35.53,37.92 L35.44,37.31 L34.92,35.70 L34.01,34.34 L33.48,31.08 L33.06,30.16 L32.06,29.46 L29.80,28.68 L26.64,26.58 L25.97,26.54 L24.07,25.73 L22.90,25.59 L21.37,26.32 L19.51,28.34 L18.00,30.43 L17.46,30.84 L15.51,31.55 L13.80,31.89 L13.78,31.36 L13.72,30.95 L14.01,30.51 L14.49,29.98 L14.93,29.33 L15.11,28.85 L15.03,28.54 L14.83,28.07 L14.56,28.03 L12.92,28.43 L12.55,28.32 L11.34,27.71 L10.04,26.96 L9.56,26.42 L9.38,25.88 L9.51,25.53 L9.40,25.20 L9.15,24.74 L9.38,24.22 L9.78,23.58 L9.99,23.14 L10.33,23.02 L10.49,22.76 L10.22,21.69 L10.08,21.52 L9.84,21.39 L9.48,21.38 L8.85,21.16 L8.40,20.79 L8.30,20.29 L8.07,19.81 L7.66,19.38 L7.61,18.90 L8.07,18.64 L8.70,18.63 L9.14,18.73 L10.14,17.96 L10.50,17.89 L10.83,17.72 L11.11,16.67 L11.32,16.36 L11.37,16.17 L11.17,15.96 L10.37,15.22 L10.00,14.45 L9.42,13.58 L8.89,13.20 L8.78,12.90 L8.76,12.53 L8.87,12.19 L9.85,11.68 L10.42,11.12Z M71.59,85.26 L71.11,86.35 L70.87,86.77 L69.14,89.45 L68.95,90.06 L68.83,90.74 L68.65,91.32 L68.40,91.88 L68.18,92.58 L68.22,93.38 L68.30,93.78 L68.51,94.03 L68.85,94.28 L69.11,94.65 L68.71,94.98 L69.16,95.66 L69.53,96.06 L69.58,96.47 L69.57,96.87 L68.79,97.62 L68.49,98.04 L68.30,98.54 L68.21,99.06 L68.30,99.53 L68.27,100.00 L67.49,99.94 L66.68,99.66 L65.87,99.78 L64.71,99.24 L64.29,99.14 L63.91,98.93 L62.94,97.26 L62.17,96.55 L61.34,96.00 L60.49,95.97 L59.64,96.03 L58.89,95.69 L57.37,94.55 L55.75,93.64 L55.06,93.05 L54.75,92.65 L54.38,92.39 L53.46,92.12 L52.63,91.51 L52.25,91.46 L51.43,91.54 L51.02,91.50 L50.60,91.28 L49.79,90.56 L49.27,89.55 L49.13,89.11 L49.50,87.97 L49.93,86.87 L50.32,86.56 L50.77,86.34 L51.04,86.01 L51.27,85.62 L52.10,86.76 L52.47,87.04 L52.85,86.98 L53.52,86.57 L53.58,86.12 L54.31,85.55 L55.25,85.53 L55.68,85.64 L55.91,86.16 L56.27,86.32 L56.68,86.38 L58.04,87.37 L58.42,87.53 L58.81,87.56 L59.87,87.14 L60.68,86.99 L62.38,87.21 L63.29,86.97 L63.94,86.94 L64.87,86.56 L65.59,85.93 L65.96,85.77 L66.37,85.72 L67.34,85.76 L68.32,85.91 L68.73,85.76 L69.07,85.35 L69.47,85.16 L69.90,85.29 L71.03,84.58 L71.53,84.53 L72.01,84.80 L71.59,85.26Z M29.09,59.65 L29.45,60.26 L30.25,62.78 L30.33,63.33 L30.17,63.89 L29.96,64.28 L29.17,65.55 L29.29,66.60 L29.58,67.25 L29.62,67.97 L29.48,68.86 L28.98,74.35 L28.74,75.32 L28.59,76.16 L28.05,76.41 L27.35,76.14 L26.46,75.67 L26.05,75.70 L25.64,75.86 L25.30,75.72 L24.97,75.45 L24.73,77.34 L24.33,78.10 L23.72,78.59 L23.15,78.62 L22.56,78.46 L22.06,78.46 L21.68,78.10 L21.38,77.46 L20.90,76.69 L20.41,75.78 L20.36,74.95 L20.27,73.12 L20.41,72.72 L20.62,72.34 L20.72,71.52 L20.65,70.81 L20.79,70.56 L21.07,70.81 L21.29,70.72 L21.27,70.35 L21.34,69.68 L20.97,69.12 L20.34,68.93 L20.28,68.34 L20.34,67.77 L20.67,67.39 L20.79,66.88 L20.79,65.32 L20.35,64.75 L20.18,63.88 L19.95,63.32 L19.53,62.76 L19.07,62.31 L18.78,61.87 L18.71,60.72 L18.88,59.76 L19.02,59.35 L19.17,59.41 L19.64,59.88 L20.02,59.99 L20.77,60.11 L21.51,59.96 L22.42,59.52 L23.29,59.00 L24.56,57.45 L25.34,57.14 L25.74,56.73 L25.87,56.18 L26.20,56.04 L26.59,56.57 L27.08,56.63 L27.82,57.07 L28.15,57.49 L28.42,58.00 L28.69,58.22 L28.97,58.35 L29.01,58.47 L28.79,58.59 L28.53,59.17 L28.67,59.33 L29.09,59.65Z" fill="var(--accent)" /></g><path d="m 136.24,58.2 -10.4,-24.48 -2.8,-1.48 V 31.6 h 11.44 v 0.64 l -3.36,1.52 7.28,17.28 h 0.24 l 7.28,-17.32 -3.32,-1.48 V 31.6 h 8.52 v 0.64 l -2.28,1.24 -10.64,24.72 z m 24.04002,0.2 q -4.04,0 -6.36,-2.36 -2.32,-2.36 -2.32,-6.28 0,-3.04 1.24,-5.36 1.28,-2.32 3.4,-3.64 2.12,-1.32 4.68,-1.32 3.2,0 5,2.2 1.8,2.2 1.84,6.2 l -0.16,0.2 h -11.52 q 0,1.76 0.64,3.28 0.64,1.48 2.04,2.4 1.44,0.92 3.84,0.92 1.12,0 2.4,-0.32 1.28,-0.36 2.68,-1.08 h 0.12 v 0.56 q -0.96,1.96 -2.92,3.28 -1.96,1.32 -4.6,1.32 z m -0.16,-17.16 q -1.6,0 -2.64,1.32 -1,1.28 -1.28,3.68 h 7.68 q -0.36,-2.76 -1.32,-3.88 -0.92,-1.12 -2.44,-1.12 z M 171.15999,58 v -0.64 l 2.6,-1.28 V 44.16 l -2.48,-1.96 v -0.4 l 6.32,-2.36 h 0.36 l 0.4,3.72 h 0.16 q 1.4,-2 2.6,-2.8 1.2,-0.84 2.4,-0.84 1,0 1.56,0.48 0.6,0.44 0.6,1.28 0,0.24 -0.16,0.84 l -0.48,1.88 -3.92,-0.88 q -1.6,0.56 -2.76,2.04 v 10.92 l 3.08,1.28 V 58 Z m 16.4,0 v -0.64 l 2.6,-1.28 V 44 l -2.48,-1.8 v -0.4 l 6.32,-2.36 h 0.4 l 0.36,2.96 h 0.2 q 1.48,-1.44 2.84,-2.2 1.4,-0.76 3.16,-0.76 2.4,0 3.92,1.24 1.56,1.2 1.56,3.6 v 11.8 l 2.6,1.28 V 58 h -9.6 v -0.64 l 2.36,-1.28 V 46 q 0,-1.52 -0.96,-2.32 -0.92,-0.84 -2.36,-0.84 -0.92,0 -1.96,0.32 -1.04,0.32 -1.72,0.88 v 12.04 l 2.36,1.28 V 58 Z m 28.60002,0.4 q -2.04,0 -3.32,-1.2 -1.24,-1.2 -1.24,-3.2 0,-2.08 1.36,-3.4 1.36,-1.36 4.96,-2.24 l 3.88,-0.96 v -2.64 q 0,-1.48 -0.96,-2.4 -0.92,-0.92 -2.32,-0.92 -0.56,0 -1.12,0.12 -0.56,0.12 -1.24,0.44 v 3.92 h -2.92 q -0.68,0 -0.96,-0.32 -0.24,-0.32 -0.24,-1.12 0,-1.16 1.08,-2.32 1.08,-1.16 2.84,-1.92 1.8,-0.8 3.92,-0.8 3.12,0 4.84,1.28 1.72,1.24 1.72,3.52 v 10.92 q 0.28,0.28 0.76,0.48 0.52,0.16 1.28,0.16 h 1.32 l 0.12,0.12 v 0.36 q -0.48,0.8 -1.48,1.48 -1,0.64 -2.56,0.64 -1.48,0 -2.44,-0.68 -0.92,-0.72 -1.36,-1.92 h -0.28 q -1.08,1.2 -2.56,1.92 -1.44,0.68 -3.08,0.68 z m -0.16,-5.44 q 0,1.24 0.72,1.88 0.76,0.64 2.08,0.64 1.4,0 3,-0.68 v -5.88 q -2.52,0.52 -3.76,1.12 -1.24,0.56 -1.64,1.28 -0.4,0.72 -0.4,1.64 z M 240.44,58.4 q -2.56,0 -4.48,-1.08 -1.92,-1.08 -3,-3 -1.04,-1.96 -1.04,-4.56 0,-3.04 1.32,-5.36 1.36,-2.32 3.68,-3.64 2.32,-1.32 5.2,-1.32 1.92,0 3.2,0.6 1.28,0.6 1.92,1.36 0.68,0.76 0.68,1.32 0,0.64 -0.76,1.2 l -1.52,1.24 -3.4,-4 q -0.28,-0.04 -0.52,-0.04 -1.64,0 -2.88,0.92 -1.2,0.92 -1.84,2.44 -0.64,1.52 -0.64,3.4 0,3.2 1.64,5 1.68,1.76 4.68,1.76 1.16,0 2.4,-0.32 1.28,-0.36 2.72,-1.08 h 0.12 v 0.56 q -0.96,1.92 -2.92,3.28 -1.92,1.32 -4.56,1.32 z m 18.16001,-0.4 -7.48,-16.36 -2.56,-1.16 v -0.64 h 10.56 v 0.64 l -2.96,1.2 v 0.16 l 4.56,9.84 h 0.16 l 4.04,-9.64 v -0.2 l -2.68,-1.36 v -0.64 h 7.84 v 0.64 l -2.88,1.4 -7.36,16.12 z m 11.68003,0 v -0.64 l 2.64,-1.28 V 32.56 l -2.52,-1.96 v -0.4 l 6.76,-2.2 h 0.36 v 28.08 l 2.44,1.28 V 58 Z m 17.23998,0.4 q -2.04,0 -3.32,-1.2 -1.24,-1.2 -1.24,-3.2 0,-2.08 1.36,-3.4 1.36,-1.36 4.96,-2.24 l 3.88,-0.96 v -2.64 q 0,-1.48 -0.96,-2.4 -0.92,-0.92 -2.32,-0.92 -0.56,0 -1.12,0.12 -0.56,0.12 -1.24,0.44 v 3.92 h -2.92 q -0.68,0 -0.96,-0.32 -0.24,-0.32 -0.24,-1.12 0,-1.16 1.08,-2.32 1.08,-1.16 2.84,-1.92 1.8,-0.8 3.92,-0.8 3.12,0 4.84,1.28 1.72,1.24 1.72,3.52 v 10.92 q 0.28,0.28 0.76,0.48 0.52,0.16 1.28,0.16 h 1.32 l 0.12,0.12 v 0.36 q -0.48,0.8 -1.48,1.48 -1,0.64 -2.56,0.64 -1.48,0 -2.44,-0.68 -0.92,-0.72 -1.36,-1.92 h -0.28 q -1.08,1.2 -2.56,1.92 -1.44,0.68 -3.08,0.68 z m -0.16,-5.44 q 0,1.24 0.72,1.88 0.76,0.64 2.08,0.64 1.4,0 3,-0.68 v -5.88 q -2.52,0.52 -3.76,1.12 -1.24,0.56 -1.64,1.28 -0.4,0.72 -0.4,1.64 z" style="font-weight:600;font-size:40px;font-family:Spectral;fill:var(--title)" aria-label="Vernacvla" /><path d="m 122.4,100 0.12,-0.64 3.04,-1.6 3.88,-21.92 -2.88,-1.6 0.12,-0.64 h 9.52 l -0.12,0.64 -3.24,1.6 -3.88,21.92 3.08,1.6 -0.12,0.64 z m 18.63997,0.4 q -1.32,0 -2,-0.84 -0.68,-0.88 -0.68,-2.36 0,-0.32 0.04,-0.72 0.08,-0.4 0.12,-0.8 l 2.12,-11.92 h -2.96 v -0.24 l 3.4,-1.52 3.44,-4.4 h 0.24 l -0.76,4.4 h 5 v 1.76 h -5.32 l -1.8,10.16 q -0.08,0.52 -0.12,0.96 -0.04,0.4 -0.04,0.72 0,0.96 0.32,1.36 0.32,0.4 0.84,0.4 0.92,0 1.96,-1.04 1.08,-1.04 1.96,-3 l 0.52,0.24 q -1.32,3.76 -2.96,5.32 -1.6,1.52 -3.32,1.52 z m 12.75997,0 q -1.6,0 -2.6,-1.36 -0.96,-1.4 -0.96,-4.16 0,-2.48 0.76,-4.84 0.8,-2.36 2.16,-4.28 1.4,-1.92 3.2,-3.04 1.8,-1.12 3.84,-1.12 1,0 1.92,0.24 0.92,0.24 1.64,0.64 l 1.4,-0.88 h 1 l -2.44,13.64 q -0.2,1.2 -0.08,1.72 0.16,0.52 0.68,0.52 0.68,0 1.48,-0.72 0.8,-0.76 1.52,-2.28 l 0.52,0.24 q -1.16,3 -2.52,4.36 -1.32,1.32 -2.72,1.32 -1.4,0 -1.92,-1.08 -0.52,-1.08 -0.2,-2.88 l 0.2,-1.04 h -0.16 q -1.48,2.32 -3.2,3.68 -1.68,1.32 -3.52,1.32 z m -0.52,-7.08 q 0,2.24 0.48,3.36 0.52,1.08 1.92,1.08 0.96,0 1.92,-0.64 0.96,-0.64 1.84,-1.64 0.88,-1 1.56,-2.04 l 1.48,-8.24 q -0.76,-1 -1.56,-1.52 -0.76,-0.52 -1.88,-0.52 -1.72,0 -3.04,1.48 -1.28,1.48 -2,3.8 -0.72,2.32 -0.72,4.88 z m 19.4,7.08 q -1.4,0 -1.92,-1.08 -0.48,-1.08 -0.2,-2.88 l 4.12,-23.64 -3.48,-1.36 V 71.2 l 6.92,-1.2 h 0.12 l -4.44,25.24 q -0.2,1.2 -0.08,1.72 0.16,0.52 0.68,0.52 0.68,0 1.48,-0.72 0.8,-0.76 1.52,-2.28 l 0.52,0.24 q -1.16,3 -2.52,4.36 -1.32,1.32 -2.72,1.32 z m 14.11998,-23.8 q -0.92,0 -1.6,-0.68 -0.68,-0.68 -0.68,-1.6 0,-0.92 0.68,-1.6 0.68,-0.68 1.6,-0.68 0.92,0 1.6,0.68 0.68,0.68 0.68,1.6 0,0.92 -0.68,1.6 -0.68,0.68 -1.6,0.68 z m -2.84,23.8 q -1.4,0 -1.92,-1.08 -0.52,-1.08 -0.2,-2.88 l 2.12,-12.04 -3.48,-1.36 V 82.8 l 6.92,-1.2 h 0.12 l -2.44,13.64 q -0.2,1.2 -0.08,1.72 0.16,0.52 0.68,0.52 0.68,0 1.48,-0.72 0.8,-0.76 1.52,-2.28 l 0.52,0.24 q -1.16,3 -2.52,4.36 -1.32,1.32 -2.72,1.32 z m 11.96,0 q -1.6,0 -2.6,-1.36 -0.96,-1.4 -0.96,-4.16 0,-2.48 0.76,-4.84 0.8,-2.36 2.16,-4.28 1.4,-1.92 3.2,-3.04 1.8,-1.12 3.84,-1.12 1.76,0 3.08,0.52 1.36,0.52 2.64,1.44 1.12,-0.92 2.44,-1.44 1.36,-0.52 2.84,-0.52 2.04,0 3.04,0.96 1,0.96 1,2.12 0,1.36 -0.96,2.52 -0.96,1.12 -3.36,2.08 -2.36,0.92 -6.68,1.64 -0.08,0.8 -0.08,1.68 0,1.44 0.36,2.64 0.4,1.2 1.36,1.96 0.96,0.72 2.6,0.72 1.32,0 2.6,-0.72 1.28,-0.76 2.64,-2.36 h 0.08 l 0.4,0.32 q -0.8,1.4 -1.96,2.6 -1.12,1.2 -2.44,1.92 -1.32,0.72 -2.72,0.72 -2.84,0 -4.32,-1.44 -1.44,-1.48 -1.6,-4.04 h -0.2 q -1.88,2.84 -3.6,4.16 -1.72,1.32 -3.56,1.32 z m 16.32,-17.4 q -2.28,0 -3.72,1.88 -1.44,1.84 -1.96,4.6 3,-0.52 4.68,-1.12 1.68,-0.6 2.36,-1.4 0.68,-0.84 0.68,-2.08 0,-0.8 -0.52,-1.32 -0.52,-0.56 -1.52,-0.56 z m -14.44,14.76 q 1.32,0 2.68,-1.24 1.36,-1.24 2.76,-3.28 0.04,-1.8 0.76,-3.8 0.76,-2 1.88,-3.56 -1.24,-1.52 -2.44,-2.12 -1.2,-0.6 -2.28,-0.6 -1.72,0 -3.04,1.48 -1.28,1.48 -2,3.8 -0.72,2.32 -0.72,4.88 0,2.24 0.48,3.36 0.52,1.08 1.92,1.08 z" style="font-style:italic;font-size:40px;font-family:Spectral;fill:var(--accent)" aria-label="Italiæ" /><line x1="122" y1="70" x2="300" y2="70" stroke="var(--gold)" stroke-width="1" /></svg></h1>
-<p class="standfirst" data-l="en">Vernacvla Italiae is an open organization that preserves and promotes the regional languages and dialects of Italian culture: it collects texts written in each variety together with their translation, and trains on them neural translators between each variety, Italian and English, which are released openly with their data.</p>
-<p class="standfirst" data-l="it" lang="it">Vernacvla Italiae è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti della cultura italiana: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra traduttori neurali fra ciascuna varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati.</p>
+<p class="standfirst" data-l="en">Vernacvla Italiæ is an open organization that preserves and promotes the regional languages and dialects of Italy: it collects texts written in each variety together with their translation, and trains on them one neural translator between all the varieties, Italian and English, which is released openly together with the data whose license allows it.</p>
+<p class="standfirst" data-l="it" lang="it">Vernacvla Italiæ è un'organizzazione aperta che tutela e diffonde le lingue regionali e i dialetti d'Italia: raccoglie testi scritti in ciascuna varietà insieme alla loro traduzione, e su questi addestra un solo traduttore neurale fra tutte le varietà, l'italiano e l'inglese, che rilascia apertamente insieme ai dati la cui licenza lo consente.</p>
 <p class="mt" data-l="it" lang="it">Questa pagina è tradotta dal nostro traduttore automatico e cambia insieme al modello.</p>
 </header>
 <main>
@@ -217,17 +309,17 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     <div class="body">
 <p class="pintro" data-l="en">Free machine translation from Calabrian into Italian and English, and back. A click on a word of the translation opens the dictionary, with the source of each entry.</p>
 <p class="pintro" data-l="it" lang="it">Traduttore automatico gratuito dal calabrese all’italiano e all’inglese, e viceversa. Cliccando una parola della traduzione si apre il dizionario, con la fonte di ogni voce.</p>
-<p data-l="en">One model translates between any two of the varieties in the table, Italian and English: NLLB-200 3.3B adapted to the parallel texts collected so far (at most 12,000 pairs per variety and direction, drawn across its sources), as <a href="https://arxiv.org/abs/2610.30374">Climbing the Ladder</a> did for Sicilian; the model, its scores and its known limits are on <a href="https://huggingface.co/vernacvla-italiae/nllb-200-3.3B-varieties-of-italy">Hugging Face</a>. For Sicilian, the official translator, kept up to date, is <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl">Napizia Translate</a>. The service sleeps when nobody uses it, so the first translation can take up to a minute.</p>
-<p data-l="it" lang="it">Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12.000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come <a href="https://arxiv.org/abs/2610.30374">Climbing the Ladder</a> ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su <a href="https://huggingface.co/vernacvla-italiae/nllb-200-3.3B-varieties-of-italy">Hugging Face</a>. Per il siciliano, il traduttore ufficiale, tenuto aggiornato, è <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl">Napizia Translate</a>. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.</p>
+<p data-l="en">One model translates between any two of the varieties in the table, Italian and English: NLLB-200 3.3B adapted to the parallel texts collected so far (at most 12,000 pairs per variety and direction, drawn across its sources), as <a href="https://arxiv.org/abs/2610.30374">Climbing the Ladder</a> did for Sicilian; the model, its scores and its known limits are on <a href="https://huggingface.co/vernacvla-italiae/nllb-200-3.3B-varieties-of-italy">Hugging Face</a>. For Sicilian, the reference translator is <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl">Napizia Translate</a>, which Eryk Wdowiak keeps up to date. The service sleeps when nobody uses it, so the first translation can take up to a minute.</p>
+<p data-l="it" lang="it">Un solo modello traduce fra due qualsiasi delle varietà della tabella, l'italiano e l'inglese: NLLB-200 3.3B adattato ai testi paralleli raccolti finora (al più 12.000 coppie per varietà e direzione, estratte fra tutte le sue fonti), come <a href="https://arxiv.org/abs/2610.30374">Climbing the Ladder</a> ha fatto per il siciliano; il modello, i suoi punteggi e i suoi limiti noti sono su <a href="https://huggingface.co/vernacvla-italiae/nllb-200-3.3B-varieties-of-italy">Hugging Face</a>. Per il siciliano, il traduttore di riferimento è <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl">Napizia Translate</a>, che Eryk Wdowiak tiene aggiornato. Il servizio si addormenta quando nessuno lo usa, quindi la prima traduzione può richiedere fino a un minuto.</p>
 <form id="tr">
   <div class="bar">
-    <select id="src" aria-label="From"></select>
+    <select id="src" aria-label="From" data-aria-it="Da"></select>
     <button type="button" class="seems" id="seems" hidden></button>
-    <button class="swap" type="button" id="swap" aria-label="Swap" title="&#8644;">&#8644;</button>
-    <select id="tgt" aria-label="To"></select>
+    <button class="swap" type="button" id="swap" aria-label="Swap" data-aria-it="Scambia" title="&#8644;">&#8644;</button>
+    <select id="tgt" aria-label="To" data-aria-it="A"></select>
     <button class="go" type="submit"><span data-l="en">Translate</span><span data-l="it" lang="it">Traduci</span></button>
   </div>
-  <textarea id="in" aria-label="Text"></textarea>
+  <textarea id="in" aria-label="Text" data-aria-it="Testo"></textarea>
   <div class="keys" id="keys" hidden></div>
   <output id="out" aria-live="polite"></output>
   <div class="tools"><button type="button" id="clear"><span data-l="en">clear</span><span data-l="it" lang="it">svuota</span></button><button type="button" id="listen" hidden><span data-l="en">listen</span><span data-l="it" lang="it">ascolta</span></button><button type="button" id="copy"><span data-l="en">copy</span><span data-l="it" lang="it">copia</span></button><button type="button" id="share"><span data-l="en">link</span><span data-l="it" lang="it">link</span></button><button type="button" id="fix"><span data-l="en">correct</span><span data-l="it" lang="it">correggi</span></button><button type="button" id="send" hidden><span data-l="en">send the correction</span><span data-l="it" lang="it">invia la correzione</span></button><span class="note" id="note"></span><span class="count" id="count"></span></div>
@@ -238,6 +330,197 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     </div>
   </div>
 </section>
+<section id="words" class="words">
+  <div class="grid">
+    <h2><span data-l="en">How to say it</span><span data-l="it" lang="it">Come si dice</span></h2>
+    <div class="body">
+<p data-l="en">The forms of a word in the varieties that record it, on one map and grouped in families by their origin: write a word in Italian, in English or in one of the varieties to see them.</p>
+<p data-l="it" lang="it">Le forme di una parola nelle varietà che la registrano, su una sola carta e divise in famiglie secondo la loro origine: scrivi una parola in italiano, in inglese o in una delle varietà per vederle.</p>
+<form id="wform" onsubmit="return false"><input id="wq" type="search" autocomplete="off" value="padella" aria-label="Word" data-aria-it="Parola"><div class="picks" id="wpicks" aria-live="polite"></div></form>
+<div class="wkeys" id="wkeys" aria-label="Special characters" data-aria-it="Caratteri speciali"><span><button type="button" tabindex="-1">à</button><button type="button" tabindex="-1">á</button><button type="button" tabindex="-1">â</button><button type="button" tabindex="-1">ã</button><button type="button" tabindex="-1">ä</button><button type="button" tabindex="-1">å</button><button type="button" tabindex="-1">æ</button></span><span><button type="button" tabindex="-1">ç</button><button type="button" tabindex="-1">ć</button><button type="button" tabindex="-1">č</button></span><span><button type="button" tabindex="-1">è</button><button type="button" tabindex="-1">é</button><button type="button" tabindex="-1">ê</button><button type="button" tabindex="-1">ë</button></span><span><button type="button" tabindex="-1">ə</button></span><span><button type="button" tabindex="-1">ì</button><button type="button" tabindex="-1">í</button><button type="button" tabindex="-1">î</button><button type="button" tabindex="-1">ï</button></span><span><button type="button" tabindex="-1">ł</button></span><span><button type="button" tabindex="-1">ñ</button></span><span><button type="button" tabindex="-1">ò</button><button type="button" tabindex="-1">ó</button><button type="button" tabindex="-1">ô</button><button type="button" tabindex="-1">õ</button><button type="button" tabindex="-1">ö</button></span><span><button type="button" tabindex="-1">ś</button><button type="button" tabindex="-1">š</button></span><span><button type="button" tabindex="-1">ù</button><button type="button" tabindex="-1">ú</button><button type="button" tabindex="-1">û</button><button type="button" tabindex="-1">ü</button></span><span><button type="button" tabindex="-1">ż</button></span></div>
+<div class="wtools"><button type="button" id="wshare"><span data-l="en">link to this word</span><span data-l="it" lang="it">link a questa parola</span></button><span class="note" id="wnote" aria-live="polite"></span></div>
+<div class="entry" id="wout" aria-live="polite"></div>
+<div class="wall">
+<h3><span data-l="en">All the words</span><span data-l="it" lang="it">Tutte le parole</span></h3>
+<p class="small" id="wcount"></p>
+<div class="abc" id="wabc"></div>
+<p class="wlist" id="wlist"></p>
+<details id="wsrcs"><summary><span data-l="en">Sources of the dictionaries</span><span data-l="it" lang="it">Fonti dei dizionari</span></summary>
+<p class="small"><span data-l="en">The sources of the forms, with their license; the sources of the etymologies are cited in the families of each word.</span><span data-l="it" lang="it">Le fonti delle forme, con la loro licenza; le fonti delle etimologie sono citate nelle famiglie di ogni parola.</span></p>
+<ol></ol></details>
+</div>
+<script>
+  var PRESET = 'cal';   // made by scripts/pages.py: the translator starts from Italian into this variety
+(function () {
+  var root = document.documentElement, q = document.getElementById('wq'), picks = document.getElementById('wpicks'),
+      out = document.getElementById('wout'), sec = document.getElementById('words'), cache = {}, asked = 0, B = 'come-si-dice/';
+  function en() { return root.getAttribute('data-base') === 'en'; }
+  function ph() { q.placeholder = en() ? 'a word in Italian, English or a dialect' : 'una parola in italiano, in inglese o in dialetto'; }
+  function norm(t) {
+    return t.toLowerCase().replace(/[əә]/g, 'e').replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/ø/g, 'o').replace(/[łƚ]/g, 'l')
+      .replace(/ß/g, 'ss').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[’']/g, ' ').replace(/[^a-z0-9 ]+/g, '').replace(/\s+/g, ' ').trim();
+  }
+  // as the search of come-si-dice: the same word, a word in it, its beginning, the same consonants, one letter off
+  function skel(x) { return norm(x).replace(/[aeiouyjh ]/g, '').replace(/(.)\1+/g, '$1'); }
+  function dist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var p = [], i, j;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var c = [i];
+      for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      p = c;
+    }
+    return p[b.length];
+  }
+  function score(t, x) {
+    var n = norm(x), k = skel(x), ts = skel(t);
+    if (n === t) return 4;
+    if (t.length >= 3 && n.split(' ').indexOf(t) >= 0) return 3;
+    if (t.length >= 3 && n.indexOf(t) === 0) return 2.5;
+    if (ts.length >= 3 && k === ts) return 2;
+    if (t.length >= 5 && dist(n, t) <= 1) return 1.5;
+    return 0;
+  }
+  function shard(k) {
+    var p = k.length === 1 ? k + '_' : k.slice(0, 2);
+    if (!cache[p]) cache[p] = fetch(B + 'q/' + p + '.json').then(function (r) { return r.ok ? r.json() : { w: [], f: [] }; })
+      .catch(function () { return { w: [], f: [] }; });
+    return cache[p];
+  }
+  // the drawing of a word (come-si-dice/csd.js) is loaded only when the section is near or a link asks for a word
+  var loaded = null;
+  function load() {
+    if (!loaded) loaded = new Promise(function (ok) {
+      var s = document.createElement('script'); s.src = B + 'csd.js'; s.onload = ok; document.head.appendChild(s);
+    });
+    return loaded;
+  }
+  function show(slug, go) {
+    load().then(function () { return window.CSD.show(slug); }).then(function (found) {
+      if (found) { cur = slug; if (typeof found === 'string') q.value = found; picks.innerHTML = ''; }
+      if (go && found && location.hash !== '#w=' + slug) history.replaceState(null, '', '#w=' + slug);
+      if (go === 2 || go && out.getBoundingClientRect().top < 0) out.scrollIntoView({ block: 'start' });
+    });
+  }
+  // the address of the word on screen (#w=<word>), through the system's share menu on phones, else copied
+  var cur = 'padella', wnote = document.getElementById('wnote');
+  document.getElementById('wshare').addEventListener('click', function () {
+    var url = location.origin + location.pathname + '#w=' + encodeURIComponent(cur);
+    function done() { wnote.textContent = en() ? 'link copied' : 'link copiato'; setTimeout(function () { wnote.textContent = ''; }, 3000); }
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: cur + ' · Vernacvla Italiæ', url: url }).catch(function () {}); return; }
+    function old() { var a = document.createElement('textarea'); a.value = url; document.body.appendChild(a); a.select();
+                     try { if (document.execCommand('copy')) done(); } finally { a.remove(); } }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, old); else old();
+  });
+  function fromHash() { var m = /^#w=(.+)$/.exec(location.hash); return m ? decodeURIComponent(m[1]) : null; }
+  function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function vname(c) { var v = window.PAGES && (PAGES[c] || PAGES[c.split('_')[0]]); return v ? (en() ? v[2] : v[1].replace(/^dei /, '')) : c; }
+  // a word that is neither Italian nor of a variety in our dictionaries may be English: the translator gives its Italian
+  var enT = null, enAsked = '', API = 'https://tradutturi-372868569544.europe-west1.run.app/translate';
+  function english(v, me) {
+    if (v.length < 3 || /\s/.test(v.trim())) return;
+    clearTimeout(enT);
+    enT = setTimeout(function () {
+      if (me !== asked) return;
+      enAsked = v;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: v, src: 'en', tgt: 'it' }) })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          var it = j && j.translation && norm(j.translation);
+          if (me === asked && !picks.querySelector('button') && (!it || it === norm(v) || it.split(' ').length > 2)) picks.innerHTML = '<p class="none">' + (en() ? 'not among the words of our dictionaries yet' : 'non è ancora fra le parole dei nostri dizionari') + '</p>';
+          if (!it || it === norm(v) || it.split(' ').length > 2 || me !== asked) return;
+          shard(it.replace(/ /g, '')).then(function (d) {
+            if (me !== asked) return;
+            var w = d.w.filter(function (w) { return norm(w[0]) === it && w[1]; })[0];
+            if (!w && !picks.querySelector('button')) picks.innerHTML = '<p class="none">' + (en() ? 'not among the words of our dictionaries yet' : 'non è ancora fra le parole dei nostri dizionari') + '</p>';
+            if (!w || picks.querySelector('[data-u="' + esc(w[1]) + '"]')) return;
+            if (!picks.querySelector('button')) picks.innerHTML = '';
+            picks.insertAdjacentHTML('afterbegin', '<p class="h">' + (en() ? 'English word' : 'parola inglese') + '</p><button type="button" data-u="' + esc(w[1]) + '"><i>' + esc(v) + '</i> <span class="n">' +
+              (en() ? 'English' : 'inglese') + '</span> → <b>' + esc(w[0]) + '</b> <span class="n">' + w[2] + (en() ? ' varieties' : ' varietà') + '</span></button>');
+          });
+        }, function () { if (me === asked && !picks.querySelector('button')) picks.innerHTML = '<p class="none">' + (en() ? 'not among the words of our dictionaries yet' : 'non è ancora fra le parole dei nostri dizionari') + '</p>'; });
+    }, 700);
+  }
+  function find(go) {
+    var t = norm(q.value), k = t.replace(/ /g, ''), me = ++asked;
+    if (k.length < 2) { picks.innerHTML = ''; return; }
+    shard(k).then(function (d) {
+      if (me !== asked) return;
+      var out = [], seen = {};
+      function add(r, url, html, kind) { if (url && !seen[url + html]) { seen[url + html] = 1; out.push([r, url, html, kind]); } }
+      // the Italian words that begin with what is typed come first, from the one with forms in most varieties
+      d.w.forEach(function (w) {
+        var n = norm(w[0]), r = n === t ? 9 : n.indexOf(t) === 0 ? 5 : score(t, w[0]);
+        if (r) add(r + w[2] / 100, w[1], (n === t ? '<b>' + esc(w[0]) + '</b>' : esc(w[0])) +
+          ' <span class="n">' + w[2] + (en() ? (w[2] > 1 ? ' varieties' : ' variety') : ' varietà') + '</span>', 'w');
+      });
+      // the forms of the varieties, one line for each Italian word they mean, with the varieties that have them
+      var by = {};
+      d.f.forEach(function (f) {
+        var n = norm(f[0]), r = n === t ? 6 : t.length >= 2 && n.indexOf(t) === 0 ? 1 : score(t, f[0]);
+        if (!r || !f[3]) return;
+        var g = by[f[3]] || (by[f[3]] = { r: 0, it: f[2], forms: {} });
+        g.r = Math.max(g.r, r);
+        (g.forms[f[0]] = g.forms[f[0]] || []).push(vname(f[1]));
+      });
+      Object.keys(by).forEach(function (u) {
+        var g = by[u], fs = Object.keys(g.forms).sort(function (a, b) { return (norm(b) === t) - (norm(a) === t) || g.forms[b].length - g.forms[a].length; });
+        add(g.r + fs.length / 1000 + Object.values(g.forms).flat().length / 100, u, fs.slice(0, 3).map(function (x) {
+          return '<i>' + esc(x) + '</i> <span class="n">' + g.forms[x].join(', ') + '</span>';
+        }).join(' · ') + ' → ' + esc(g.it), 'f');
+      });
+      out.sort(function (a, b) { return b[0] - a[0]; });
+      out = out.slice(0, 10);
+      var kinds = [];
+      out.forEach(function (o) { if (kinds.indexOf(o[3]) < 0) kinds.push(o[3]); });
+      var eng = !out.length || out[0][0] < 9 ? q.value.trim() : '', wait = eng.length >= 3 && !/\s/.test(eng);
+      picks.innerHTML = out.length ? kinds.map(function (k) {
+        return '<p class="h">' + (k === 'w' ? (en() ? 'Italian words' : 'parole italiane') : (en() ? 'forms of the varieties' : 'forme delle varietà')) + '</p>' +
+          out.filter(function (o) { return o[3] === k; }).map(function (o) { return '<button type="button" data-u="' + esc(o[1]) + '">' + o[2] + '</button>'; }).join('');
+      }).join('') : wait ? '<p class="none">…</p>' : '<p class="none">' + (en() ? 'not among the words of our dictionaries yet' : 'non è ancora fra le parole dei nostri dizionari') + '</p>';
+      if (go && out.length) { show(out[0][1], 1); picks.innerHTML = ''; }
+      else if (!out.length || out[0][0] < 9) english(q.value.trim(), me);
+    });
+  }
+  // the letters of every variety, since one does not know in which the word will be written
+  document.getElementById('wkeys').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var i = q.selectionStart == null ? q.value.length : q.selectionStart, j = q.selectionEnd == null ? i : q.selectionEnd;
+    q.value = q.value.slice(0, i) + b.textContent + q.value.slice(j);
+    q.focus(); q.setSelectionRange(i + 1, i + 1); find(false);
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#wform') && !e.target.closest('#wkeys')) picks.innerHTML = ''; });
+  function move(d) {
+    var bs = [].slice.call(picks.querySelectorAll('button')), i = bs.indexOf(document.activeElement) + d;
+    if (!bs.length) return; if (i < 0) { q.focus(); return; } bs[Math.min(i, bs.length - 1)].focus();
+  }
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') picks.innerHTML = '';
+    else if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+  });
+  picks.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (e.key === 'Escape') { picks.innerHTML = ''; q.focus(); }
+  });
+  picks.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { show(b.dataset.u, 1); picks.innerHTML = ''; } });
+  q.addEventListener('input', function () { find(false); });
+  document.getElementById('wform').addEventListener('submit', function () { find(true); });
+  addEventListener('hashchange', function () { var w = fromHash(); if (w) show(w, 2); });
+  if (fromHash()) show(fromHash(), 2);
+  else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); if (!out.innerHTML) show(q.value.trim() || 'padella'); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(sec);
+  } else show('padella');
+  new MutationObserver(ph).observe(root, { attributes: true, attributeFilter: ['data-base'] });
+  ph();
+})();
+</script>
+    </div>
+  </div>
+</section>
 <section id="varieties">
   <div class="grid">
     <h2><span data-l="en">Varieties</span><span data-l="it" lang="it">Varietà</span></h2>
@@ -245,30 +528,30 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 <div class="varieties">
 <div>
 <table>
-  <tr><th><span data-l="en">variety</span><span data-l="it" lang="it">varietà</span></th><th><span data-l="en">parallel pairs</span><span data-l="it" lang="it">coppie parallele</span></th><th><span data-l="en">translator</span><span data-l="it" lang="it">traduttore</span></th><th><span data-l="en">maintainer</span><span data-l="it" lang="it">manutentore</span></th></tr>
-  <tr data-v="srd" tabindex="0"><td>Sardu</td><td>345,680</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Sardu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>190,200</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a href="https://github.com/edoardosignoroni">Edoardo Signoroni</a></td></tr>
-  <tr data-v="vec" tabindex="0"><td>Vèneto</td><td>167,055</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20V%C3%A8neto"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="lij" tabindex="0"><td>Ligure</td><td>148,948</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Ligure"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="nap" tabindex="0"><td>Napulitano</td><td>139,597</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Napulitano"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="fur" tabindex="0"><td>Furlan</td><td>131,644</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Furlan"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="scn" tabindex="0"><td>Sicilianu</td><td>124,809</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a href="https://www.wdowiak.me">Eryk Wdowiak</a></td></tr>
-  <tr data-v="lld" tabindex="0"><td>Ladin</td><td>118,006</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Ladin"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>101,160</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Piemont%C3%A8is"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="cos" tabindex="0"><td>Corsu</td><td>65,864</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Corsu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="eml" tabindex="0"><td>Emiliân-Rumagnòl</td><td>61,182</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Emili%C3%A2n-Rumagn%C3%B2l"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="apu" tabindex="0"><td>Pugliese</td><td>37,652</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a href="https://dmeoli.github.io">Donato Meoli</a></td></tr>
-  <tr data-v="cit" tabindex="0"><td><span data-l="en">Central Italian dialects</span><span data-l="it" lang="it">Dialetti mediani</span></td><td>29,139</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Dialetti%20mediani"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="grk" tabindex="0"><td>Griko</td><td>20,805</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Griko"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="mol" tabindex="0"><td>Molisano</td><td>17,168</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Molisano"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="cim" tabindex="0"><td>Zimbar</td><td>16,826</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Zimbar"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="luc" tabindex="0"><td>Lucano</td><td>14,100</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Lucano"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="cal" tabindex="0"><td>Calabrisi</td><td>12,195</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Calabrisi"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="sal" tabindex="0"><td>Salentinu</td><td>11,003</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Salentinu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="abr" tabindex="0"><td>Abruzzese</td><td>5,869</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Abruzzese"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="oci" tabindex="0"><td>Occitan</td><td>2,998</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Occitan"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="alt" tabindex="0"><td>Altamuràne</td><td>2,345</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a href="https://dmeoli.github.io">Donato Meoli</a></td></tr>
-  <tr data-v="mhn" tabindex="0"><td>Bersntolerisch</td><td>1,977</td><td class="on"><span data-l="en">online</span><span data-l="it" lang="it">in linea</span></td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Bersntolerisch"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr><th><span data-l="en">variety</span><span data-l="it" lang="it">varietà</span></th><th><span data-l="en">parallel pairs</span><span data-l="it" lang="it">coppie parallele</span></th><th><span data-l="en">maintainer</span><span data-l="it" lang="it">manutentore</span></th></tr>
+  <tr data-v="srd" tabindex="0"><td>Sardu</td><td>345,680</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Sardu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="lmo" tabindex="0"><td>Lombard</td><td>190,200</td><td class="who"><a href="https://github.com/edoardosignoroni">Edoardo Signoroni</a></td></tr>
+  <tr data-v="vec" tabindex="0"><td>Vèneto</td><td>167,055</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20V%C3%A8neto"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="lij" tabindex="0"><td>Ligure</td><td>148,948</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Ligure"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="nap" tabindex="0"><td>Napulitano</td><td>139,597</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Napulitano"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="fur" tabindex="0"><td>Furlan</td><td>131,644</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Furlan"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="scn" tabindex="0"><td>Sicilianu</td><td>124,809</td><td class="who"><a href="https://www.wdowiak.me">Eryk Wdowiak</a></td></tr>
+  <tr data-v="lld" tabindex="0"><td>Ladin</td><td>118,006</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Ladin"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="pms" tabindex="0"><td>Piemontèis</td><td>101,160</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Piemont%C3%A8is"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="cos" tabindex="0"><td>Corsu</td><td>65,864</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Corsu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="eml" tabindex="0"><td>Emiliân-Rumagnòl</td><td>61,182</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Emili%C3%A2n-Rumagn%C3%B2l"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="apu" tabindex="0"><td>Pugliese</td><td>37,652</td><td class="who"><a href="https://dmeoli.github.io">Donato Meoli</a></td></tr>
+  <tr data-v="cit" tabindex="0"><td><span data-l="en">Central Italian dialects</span><span data-l="it" lang="it">Dialetti mediani</span></td><td>29,139</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Dialetti%20mediani"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="grk" tabindex="0"><td>Griko</td><td>20,805</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Griko"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="mol" tabindex="0"><td>Molisano</td><td>17,168</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Molisano"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="cim" tabindex="0"><td>Zimbar</td><td>16,826</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Zimbar"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="luc" tabindex="0"><td>Lucano</td><td>14,100</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Lucano"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="cal" tabindex="0"><td>Calabrisi</td><td>12,195</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Calabrisi"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="sal" tabindex="0"><td>Salentinu</td><td>11,003</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Salentinu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="abr" tabindex="0"><td>Abruzzese</td><td>5,869</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Abruzzese"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="oci" tabindex="0"><td>Occitan</td><td>2,998</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Occitan"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
+  <tr data-v="alt" tabindex="0"><td>Altamuràne</td><td>2,345</td><td class="who"><a href="https://dmeoli.github.io">Donato Meoli</a></td></tr>
+  <tr data-v="mhn" tabindex="0"><td>Bersntolerisch</td><td>1,977</td><td class="who"><a class="join" href="mailto:donato.meoli@outlook.com?subject=Vernacvla%20Itali%C3%A6%3A%20Bersntolerisch"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
 </table>
 <div class="vcard" id="vcard" aria-live="polite"></div>
 </div>
@@ -281,10 +564,10 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <div class="grid">
     <h2><span data-l="en">Join</span><span data-l="it" lang="it">Partecipa</span></h2>
     <div class="body">
-<p data-l="en">Vernacvla Italiæ looks for a maintainer for each variety, a speaker or a scholar who takes care of its data: finding its texts, normalising their spelling, collecting its sayings and proverbs, the etymology of its words and its dictionaries. If you would like to do it for yours, write with <i>join</i>, next to it in the table, or to <a href="mailto:donato.meoli@outlook.com">donato.meoli@outlook.com</a>.</p>
-<p data-l="it" lang="it">Vernacvla Italiæ cerca un manutentore per ogni varietà, chi la parla o chi la studia, che ne curi i dati: trovarne i testi, normalizzarne la grafia, raccoglierne i detti e i proverbi, l’etimologia delle parole e i dizionari. Se vuoi farlo per la tua, scrivici con <i>unisciti</i>, accanto alla varietà nella tabella, o a <a href="mailto:donato.meoli@outlook.com">donato.meoli@outlook.com</a>.</p>
-<p data-l="en">If you hold texts in a regional language or dialect of Italy with their translation (books, magazines, theatre, proverbs), write to us: every source is credited in the data and the models.</p>
-<p data-l="it" lang="it">Se avete testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scriveteci: ogni fonte è citata nei dati e nei modelli.</p>
+<p data-l="en">Vernacvla Italiæ looks for a maintainer for each variety, a speaker or a scholar who takes care of its data: finding its texts, normalizing their spelling, collecting its sayings and proverbs, the etymology of its words and its dictionaries. If you would like to do it for yours, write from the link <i>join</i> next to it in the table, or to <a href="mailto:donato.meoli@outlook.com">donato.meoli@outlook.com</a>.</p>
+<p data-l="it" lang="it">Vernacvla Italiæ cerca un manutentore per ogni varietà, chi la parla o chi la studia, che ne curi i dati: trovarne i testi, normalizzarne la grafia, raccoglierne i detti e i proverbi, l’etimologia delle parole e i dizionari. Se vuoi farlo per la tua, scrivici dal link <i>unisciti</i> accanto alla varietà nella tabella, o a <a href="mailto:donato.meoli@outlook.com">donato.meoli@outlook.com</a>.</p>
+<p data-l="en">If you hold texts in a regional language or dialect of Italy with their translation (books, magazines, theater, proverbs), write to us: every source is credited in the data and the models.</p>
+<p data-l="it" lang="it">Se hai testi in una lingua regionale o in un dialetto d'Italia con la loro traduzione (libri, riviste, teatro, proverbi), scrivici: ogni fonte è citata nei dati e nei modelli.</p>
     </div>
   </div>
 </section>
@@ -292,8 +575,8 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <div class="grid">
     <h2><span data-l="en">Sponsor</span><span data-l="it" lang="it">Sostieni</span></h2>
     <div class="body">
-<p data-l="en">Vernacvla Italiæ is run by volunteers, and the translator runs on a paid server: to help keep it online and free, you can support the project on <a href="https://github.com/sponsors/vernacvla-italiae">GitHub Sponsors</a>.</p>
-<p data-l="it" lang="it">Vernacvla Italiæ è fatta da volontari, e il traduttore gira su un server a pagamento: per aiutarci a tenerlo in linea e gratuito, potete sostenere il progetto su <a href="https://github.com/sponsors/vernacvla-italiae">GitHub Sponsors</a>.</p>
+<p data-l="en">Vernacvla Italiæ is made by volunteers, while the translator needs a paid server: to help keep it online and free, you can support the project on <a href="https://github.com/sponsors/vernacvla-italiae">GitHub Sponsors</a>.</p>
+<p data-l="it" lang="it">Vernacvla Italiæ è fatta da volontari, e il traduttore gira su un server a pagamento: per aiutarci a tenerlo in linea e gratuito, puoi sostenere il progetto su <a href="https://github.com/sponsors/vernacvla-italiae">GitHub Sponsors</a>.</p>
     </div>
   </div>
 </section>
@@ -301,7 +584,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   <div class="grid">
     <h2><span data-l="en">Credits</span><span data-l="it" lang="it">Riconoscimenti</span></h2>
     <div class="body">
-<p data-l="en">The data come from the texts listed, with source and licence, in the code of the pipeline (<a href="https://github.com/vernacvla-italiae/vernacvla/blob/main/vernacvla/sources.py">sources.py</a>): thanks to their authors and publishers, and for Sicilian to <a href="https://arbasicula.org/">Arba Sicula</a>, <a href="https://en.wikipedia.org/wiki/Gaetano_Cipolla">Gaetano Cipolla</a> and <a href="http://www.dieli.net/">Arthur Dieli</a>.</p>
+<p data-l="en">The data come from the texts listed, with source and license, in the code of the pipeline (<a href="https://github.com/vernacvla-italiae/vernacvla/blob/main/vernacvla/sources.py">sources.py</a>): thanks to their authors and publishers, and for Sicilian to <a href="https://arbasicula.org/">Arba Sicula</a>, <a href="https://en.wikipedia.org/wiki/Gaetano_Cipolla">Gaetano Cipolla</a> and <a href="http://www.dieli.net/">Arthur Dieli</a>.</p>
 <p data-l="it" lang="it">I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (<a href="https://github.com/vernacvla-italiae/vernacvla/blob/main/vernacvla/sources.py">sources.py</a>): grazie ai loro autori ed editori, e per il siciliano ad <a href="https://arbasicula.org/">Arba Sicula</a>, <a href="https://en.wikipedia.org/wiki/Gaetano_Cipolla">Gaetano Cipolla</a> e <a href="http://www.dieli.net/">Arthur Dieli</a>.</p>
     </div>
   </div>
@@ -338,25 +621,25 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 </footer>
 </div>
 <script>
-  var PRESET = 'cal';   // made by scripts/pages.py: the translator starts from Italian into this variety
 (function () {
   var root = document.documentElement, API = 'https://tradutturi-372868569544.europe-west1.run.app/translate';
   var samples = { en: 'As my grandmother used to say, when the devil caresses you, he wants your soul.', it: 'Come diceva mia nonna, quando il diavolo ti accarezza vuole l’anima.' };
+  var DONE = {"it>scn":"Comu dicìa me nonna, quannu lu diavulu t'accarizza voli l'anima.","it>srd":"Comente naraiat sa nonna mia, cando su diaulu t'accarezat cheret s'ànima.","it>lmo":"Come diceva la mia nonna, quando il diavolo ti accarezza vuole l'anima.","it>fur":"Come che diseve mê none, cuant che il diaul ti acareze al vûl la anime.","it>lij":"Comme diva mæ madonnâ, quande o diao o t'accarezza o veu l'anima.","it>nap":"Comme diceva nonna mia, quanno 'o diavolo t'accarezza vò ll'anima.","it>vec":"Come diseva mia nona, quando el diavolo te carezza el vol l'anima.","it>lld":"Sciöche mia nona dijô, canche le malan t'acarijëia ó l'anima.","it>pms":"Coma ch'a disìa mia nona, quand ël diav a t'acarezza a veul l'ànima.","it>cos":"Cum'ella dicia a mo nonna, quandu u diavule t'accarezza vole l'anima.","it>eml":"Cm'al diva la me nona, quand al diavel al t'acareza al vōl l'anima.","it>apu":"Come diceva la nonna, quanne lu diavule t'accarezza vole l'anema.","it>cit":"Come diceva la nonna, quando il diavolo t'accarezza vuole l'anima.","it>grk":"Ipe e nonnamu, motti to demòni t'accarezza teli i ' nnema.","it>mol":"Come diceva la nonna mia, quanno lu diavole t'accarezza vò l'anima.","it>sal":"Comu diceva nonna mia, quandu lu diavulu t'accarezza vole l'anima.","it>cal":"Comu dicìa me nonna, quannu u diavulu t'accarizza voli l'anima.","it>cim":"Bia dar hatt khött moina nono, bénne dar taüvel schützet, bill dar seel.","it>luc":"Comme diceva nonna, quanno lu diavulu t'accarezza vò l'anima.","it>abr":"Come diceva la nonna, quanno lu diavele t'accarezza vò l'anema.","it>oci":"Coma disiá ma maire, quand lo diable t'acariça vòl l'anima.","it>alt":"Comə discə la nonnəmə, quannə u diàulə t'accarezzə volə l'anəmə.","it>mhn":"As's sai' gahòlt moi nona, benje der taüvel dorhòlt der taüvel vil de seele.","en>scn":"Comu dicìa me nonna, quannu lu diavulu t'accarizza, ti voli l'anima.","en>srd":"Comente naraiat sa nonna mia, cando su diaulu t'accarezat, ti cheret s'ànima.","en>lmo":"Come la mia nona la diseva, quand el diavol el te carezza, el te voeur l'anema.","en>fur":"Come che e diseve la mê nonne, cuant che il diaul ti cjale, al vûl la tô anime.","en>lij":"Comme diva mæ madonnâ, quande o diao o te caressa, o te veu l'anima.","en>nap":"Comme diceva 'a nonna mia, quanno 'o diavolo t'accarezza, te vò l'anema.","en>vec":"Come diseva mia nona, quando el diavolo te carezza, el te vol l'anima.","en>lld":"Sciöche mia nene dijô, canche le malan te acaria, óra l'anima.","en>pms":"Coma ch'a disìa mia nona, cand che 'l diav a t'acaras, a veul toa ànima.","en>cos":"Cum'ella diceva a mo nonna, quandu u diavule ti accarezza, vole a to ànima.","en>eml":"Cme la nònna la diva, quand al diàul al t'acareš, al vōl la tò ànma.","en>apu":"Come diceva la nonna, quanne lu diavule t'accarezza, te vole l'anema.","en>cit":"Come diceva la nonna, quando il diavolo t'accarezza, ti vuole l'anima.","en>grk":"Ipe e nonna, motti to demòni t'accarezza, tèlise i ànima.","en>mol":"Comme diceva la nonna, quanno 'o diavele t'accarezza, te vò l'anema.","en>sal":"Comu diceva la nonna mia, quannu lu diavulu te careca, te vole l'anima.","en>cal":"Comu dicìa me nonna, quannu u diavulu t'accarezza, ti vò l'anima.","en>cim":"Bia de nona hat gabéelt, bénne dar taüval dorbékhet, bèlltar de seele.","en>luc":"Comme diceva la nonna, quanno lu diavulu t'accarezza, te vò l'anema.","en>abr":"Come diceva la nonna, quanne lu diavele t'accarezza, te vò l'anema.","en>oci":"Coma disiá ma maire, quand lo diable t'acaricia, vòl ton ànima.","en>alt":"Comə la nonnəmə dicia, quannə u diàulə t'accarezzə, volə l'ànema.","en>mhn":"Bia de nona hòt gabéelt, bénne der taüvel hèlfet, der hòt de seele."};   // the sample translated by the model, one per direction
   // The languages of the translator, each written in itself. The service lists the ones its model
   // knows (GET /languages) and translates between any two of them; until the service answers, the menus
-  // offer Sicilian and the two pivots only.
-  var PIVOTS = { it: 'Italiano', en: 'English' }, VARIETIES = { scn: 'Sicilianu' }, ANY = false;
+  // offer the varieties of the site.
+  var PIVOTS = { it: 'Italiano', en: 'English' }, VARIETIES = {}, ANY = true;
   var SELF = { scn: 'Sicilianu', lij: 'Ligure', lmo: 'Lombard', lmo_east: 'Lombard (oriental)', vec: 'Vèneto',
     fur: 'Furlan', srd: 'Sardu', lld: 'Ladin (Val Badia)', lld_gherd: 'Ladin (Gherdëina)', lld_fassan: 'Ladin (Fascia)',
     lld_misc: 'Ladin', pms: 'Piemontèis', nap: 'Napulitano', eml: 'Emiliân-Rumagnòl',
     alt: 'Altamuràne', apu: 'Pugliese', sal: 'Salentinu', cal: 'Calabrisi', luc: 'Lucano', abr: 'Abruzzese',
-    mol: 'Molisano', cit: 'Mediano', cos: 'Corsu', grk: 'Griko', oci: 'Occitan (lengadocian)', oci_alp: 'Occitan (alpin)',
+    mol: 'Molisano', cit: 'Dialetti mediani', cos: 'Corsu', grk: 'Griko', oci: 'Occitan (lengadocian)', oci_alp: 'Occitan (alpin)',
     cim: 'Zimbar', mhn: 'Bersntolerisch' };
   // the languages of the page itself: a variety here has its translation of the site in i18n/
   var SITE = {};
   ['scn', 'srd', 'lmo', 'fur', 'lij', 'nap', 'vec', 'lld', 'pms', 'cos', 'eml', 'apu', 'cit', 'grk', 'mol', 'sal', 'cal',
    'cim', 'luc', 'abr', 'oci', 'alt', 'mhn'].sort(function (a, b) { return SELF[a].localeCompare(SELF[b]); })
-    .forEach(function (c) { SITE[c] = SELF[c]; });
+    .forEach(function (c) { SITE[c] = SELF[c]; VARIETIES[c] = SELF[c]; });
   var src = document.getElementById('src'), tgt = document.getElementById('tgt'),
       txt = document.getElementById('in'), out = document.getElementById('out'), touched = false, typed = false;
   function opts(sel, names, keep) {
@@ -393,7 +676,8 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   // the variety on screen (the one of the two languages that is not Italian or English) gives the page:
   // its address (siciliano, napoletano, ... made by scripts/pages.py), title and heading, and its card
   // in the table, so that the link shared is the page of that variety
-  var PAGES = {"scn": ["siciliano", "siciliano", "Sicilian"], "nap": ["napoletano", "napoletano", "Neapolitan"], "vec": ["veneto", "veneto", "Venetian"], "srd": ["sardo", "sardo", "Sardinian"], "lmo": ["lombardo", "lombardo", "Lombard"], "lij": ["ligure", "ligure", "Ligurian"], "pms": ["piemontese", "piemontese", "Piedmontese"], "fur": ["friulano", "friulano", "Friulian"], "eml": ["emiliano-romagnolo", "emiliano-romagnolo", "Emilian-Romagnol"], "lld": ["ladino", "ladino", "Ladin"], "apu": ["pugliese", "pugliese", "Apulian"], "sal": ["salentino", "salentino", "Salentino"], "cal": ["calabrese", "calabrese", "Calabrian"], "luc": ["lucano", "lucano", "Lucanian"], "abr": ["abruzzese", "abruzzese", "Abruzzese"], "mol": ["molisano", "molisano", "Molisan"], "cit": ["romanesco", "romanesco", "Romanesco"], "cos": ["corso", "corso", "Corsican"], "grk": ["grico", "grico", "Griko"], "oci": ["occitano", "occitano", "Occitan"], "cim": ["cimbro", "cimbro", "Cimbrian"], "mhn": ["mocheno", "mòcheno", "Mòcheno"], "alt": ["altamurano", "altamurano", "Altamurano"]};   // pages: written by scripts/pages.py
+  var PAGES = {"scn": ["siciliano", "siciliano", "Sicilian"], "nap": ["napoletano", "napoletano", "Neapolitan"], "vec": ["veneto", "veneto", "Venetian"], "srd": ["sardo", "sardo", "Sardinian"], "lmo": ["lombardo", "lombardo", "Lombard"], "lij": ["ligure", "ligure", "Ligurian"], "pms": ["piemontese", "piemontese", "Piedmontese"], "fur": ["friulano", "friulano", "Friulian"], "eml": ["emiliano-romagnolo", "emiliano-romagnolo", "Emilian-Romagnol"], "lld": ["ladino", "ladino", "Ladin"], "apu": ["pugliese", "pugliese", "Apulian"], "sal": ["salentino", "salentino", "Salentino"], "cal": ["calabrese", "calabrese", "Calabrian"], "luc": ["lucano", "lucano", "Lucanian"], "abr": ["abruzzese", "abruzzese", "Abruzzese"], "mol": ["molisano", "molisano", "Molisan"], "cit": ["dialetti-mediani", "dei dialetti mediani", "Central Italian dialects"], "cos": ["corso", "corso", "Corsican"], "grk": ["grico", "grico", "Griko"], "oci": ["occitano", "occitano", "Occitan"], "cim": ["cimbro", "cimbro", "Cimbrian"], "mhn": ["mocheno", "mòcheno", "Mòcheno"], "alt": ["altamurano", "altamurano", "Altamurano"]};   // pages: written by scripts/pages.py
+  window.PAGES = PAGES;   // read by the search of the section How to say it
   var home = location.pathname.replace(/[^/]*$/, ''), heading = document.querySelector('#translate h2');
   function page() {
     var v = PIVOTS[tgt.value] ? src.value : tgt.value, p = PIVOTS[v] ? null : PAGES[v.split('_')[0]];
@@ -411,7 +695,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   // into it, and the example sentence in Italian unless a text was written
   window.pickVariety = function (v) {
     touched = true; pick('it', v);
-    if (!typed && txt.value !== samples.it) { txt.value = samples.it; out.textContent = ''; counted(); }
+    if (!typed) { txt.value = samples.it; out.textContent = DONE['it>' + v] || ''; stale(); counted(); }
   };
   // A variety shows the Italian text replaced by its translation, made by our translator
   // (scripts/i18n.py, i18n/<lang>.json) and corrected by a reader (i18n/overrides/<lang>.json).
@@ -460,13 +744,15 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     more.classList.toggle('on', variety); fit(l); openMenu(false);
     root.setAttribute('data-lang', l); root.lang = l;
     root.setAttribute('data-base', l === 'en' ? 'en' : 'it');
+    document.querySelectorAll('[data-aria-it]').forEach(function (e) { if (!e.dataset.ariaEn) e.dataset.ariaEn = e.getAttribute('aria-label'); e.setAttribute('aria-label', l === 'en' ? e.dataset.ariaEn : e.dataset.ariaIt); });
+    document.querySelectorAll('[data-aria-it]').forEach(function (e) { if (!e.dataset.ariaEn) e.dataset.ariaEn = e.getAttribute('aria-label'); e.setAttribute('aria-label', l === 'en' ? e.dataset.ariaEn : e.dataset.ariaIt); });
     root.toggleAttribute('data-variety', variety);
     document.querySelectorAll('.lang button[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
     try { localStorage.setItem('lang', l); } catch (e) {}
     (variety ? load(l) : Promise.resolve(null)).then(function (d) {
       if (root.getAttribute('data-lang') !== l) return;
       dict = d; window.vtr(document.body);
-      if (!touched) { pick(l, variety ? 'it' : window.PRESET || 'scn'); txt.value = variety ? T(samples.it) : samples[l]; out.textContent = ''; }
+      if (!touched) { pick(l, variety ? 'it' : window.PRESET || 'scn'); txt.value = variety ? T(samples.it) : samples[l]; out.textContent = variety ? samples.it : DONE[l + '>' + tgt.value] || ''; stale(); }
     });
   }
   document.querySelectorAll('.lang button[data-set]').forEach(function (b) {
@@ -479,11 +765,11 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     touched = true;
     if (PIVOTS[tgt.value] || PIVOTS[src.value]) remember(); else pick('it', tgt.value);
   });
-  txt.addEventListener('input', function () { touched = true; typed = true; remember(); });
+  txt.addEventListener('input', function () { touched = true; typed = true; remember(); stale(); });
   document.getElementById('swap').addEventListener('click', function () {
     touched = true;
     var s = src.value, t = tgt.value, o = out.textContent;
-    pick(t, s);
+    pick(t, s); stale();
     if (o && o !== '…') { txt.value = o; out.textContent = ''; }
   });
   function dark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
@@ -505,11 +791,21 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     e.preventDefault();
     var en = root.getAttribute('data-base') === 'en';
     out.textContent = '…';
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    // the server sleeps when nobody uses it, and the first translation after a pause waits for it to wake up
+    var slow = setTimeout(function () { if (out.textContent === '…') out.textContent = '… ' + (en ? 'the service is waking up and may take a minute' : T('il servizio si sta svegliando, può volerci un minuto')); }, 4000);
+    var ctl = window.AbortController ? new AbortController() : null, stop = setTimeout(function () { if (ctl) ctl.abort(); }, 90000);
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl && ctl.signal,
                  body: JSON.stringify({ text: txt.value, src: src.value, tgt: tgt.value }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { out.textContent = j.translation; showAlts(j.alternatives || []); sayings(txt.value, j.translation); },
-            function () { out.textContent = en ? 'The service does not answer.' : T('Il servizio non risponde.'); });
+      .then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (j) { clearTimeout(slow); clearTimeout(stop); out.textContent = j.translation; showAlts(j.alternatives || []); sayings(txt.value, j.translation); },
+            function () {
+              clearTimeout(slow); clearTimeout(stop);
+              out.textContent = (en ? 'The service does not answer. ' : T('Il servizio non risponde.') + ' ');
+              var b = document.createElement('button'); b.type = 'button'; b.className = 'retry';
+              b.textContent = en ? 'try again' : T('riprova');
+              b.addEventListener('click', function () { document.getElementById('tr').requestSubmit(); });
+              out.appendChild(b);
+            });
   });
   // Ctrl+Enter (or Cmd+Enter) translates; the counter shows how much of the 5000 characters is used
   var count = document.getElementById('count'), note = document.getElementById('note'), MAX = 5000;
@@ -603,7 +899,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
     if (!p || !c || c === p.model.trim()) { unfix(); return; }
     p.correction = c;
     fetch(API.replace(/translate$/, 'suggest'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
-      .then(function (r) { flash(r.ok ? ['thank you, it will be reviewed and used to train the next model', 'grazie, la rivediamo e la usiamo per addestrare il prossimo modello'] : ['not sent', 'non inviata']); },
+      .then(function (r) { flash(r.ok ? ['thank you: it will be reviewed and, if right, used to train the next model', 'grazie: la rivediamo e, se è giusta, la usiamo per addestrare il prossimo modello'] : ['not sent', 'non inviata']); },
             function () { flash(['not sent', 'non inviata']); });
     unfix();
   });
@@ -622,13 +918,16 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       }, function () {});
   }
   txt.addEventListener('input', function () { clearTimeout(seemsT); seemsT = setTimeout(guessLang, 900); });
-  src.addEventListener('change', function () { seems.hidden = true; });
+  src.addEventListener('change', function () { seems.hidden = true; stale(); out.textContent = ''; });
+  tgt.addEventListener('change', function () { stale(); out.textContent = ''; });
   seems.addEventListener('click', function () {
     var l = seems.dataset.l; touched = true;
-    pick(l, tgt.value === l ? (l === 'it' ? 'en' : 'it') : tgt.value); seems.hidden = true;
+    pick(l, tgt.value === l ? (l === 'it' ? 'en' : 'it') : tgt.value); seems.hidden = true; stale(); out.textContent = ''; stale(); out.textContent = '';
   });
   // the next best translations of a sentence, a click puts one in place of the first
   var altsBox = document.getElementById('alts');
+  function stale() { if (altsBox) showAlts([]); if (idiomBox) idiomBox.hidden = true; }
+  function stale() { if (altsBox) showAlts([]); if (idiomBox) idiomBox.hidden = true; }
   function showAlts(a) {
     altsBox.innerHTML = ''; altsBox.hidden = !a.length;
     a.forEach(function (t) {
@@ -639,28 +938,56 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   }
   document.getElementById('tr').addEventListener('submit', function () { showAlts([]); idiomBox.hidden = true; });
   // the sayings of a variety (dict/<lang>.idioms.json, written by scripts/idioms.py): one found in the text
-  // or in its translation, or whose literal Italian is in the Italian text, is shown under the translation
-  // with its literal translation, its meaning and its source, since the model translates them word by word
+  // or in its translation, or whose literal Italian or Italian equivalent is in the Italian text, is shown under
+  // the translation with its literal translation, its meaning, its Italian equivalent and its sources, since the
+  // model translates them word by word
   var idiomBox = document.getElementById('idioms'), IDIOMS = {}, ISRC = null;
   function flat(t) { return ' ' + bare(t).replace(/[’`]/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim() + ' '; }
+  // an Italian equivalent is recognised only whole: a sentence of the Italian text that is the proverb (up to
+  // case, accents, punctuation, apostrophes and the old j), or that contains it when it has 6 words or more, so
+  // that a short common phrase inside an ordinary sentence does not call up a saying; a literal translation of
+  // one or two words is recognised only whole too, and an Italian text inside a literal translation only when it
+  // is most of it
+  function plain(t) { return flat(t).replace(/'/g, ' ').replace(/j/g, 'i').replace(/ +/g, ' '); }
+  function sentences(t) { return t.split(/[.!?…\n]+/).map(plain).filter(function (s) { return s.trim(); }); }
+  function whole(sents, p) {
+    var q = plain(p), n = q.trim().split(' ').length;
+    return sents.some(function (s) { return s === q || n >= 6 && s.indexOf(q) >= 0; });
+  }
+  // the sources of a saying: a Wikiquote page, or a collection with the volume and the page (or the entry) of
+  // its scan, as dict/idioms-sources.json describes them
+  function cite(s, S, en) {
+    return s.split(';').map(function (c) {
+      var p = c.split('|'), w = S[p[0]];
+      if (!w) return '<p class="src">' + esc(c) + '</p>';
+      if (typeof w === 'string') return '<p class="src"><a href="' + esc(w) + '">Wikiquote, ' + esc(c) + '</a> · CC BY-SA 4.0</p>';
+      var v = p.length > 2 ? +p[1] : 1, n = p.length > 1 ? p[p.length - 1] : '', u = w.u[v - 1] || w.u[0], at = [];
+      if (p.length > 2) at.push('vol. ' + v);
+      if (n) at.push((w.n === 'no' ? 'no. ' : 'p. ') + n);
+      if (n && w.n === 'p') u += /\/$/.test(u) ? n : '/page/' + n;
+      return '<p class="src">' + esc(w.c) + ', <a href="' + esc(u) + '">' + (at.length ? esc(at.join(', ')) : en ? 'scan' : T('scansione')) +
+        '</a> · ' + esc(w.l === 'pd' ? (en ? 'public domain' : T('pubblico dominio')) : w.l) + '</p>';
+    }).join('');
+  }
   function sayings(text, tr) {
     var v = !PIVOTS[src.value] ? src.value : !PIVOTS[tgt.value] ? tgt.value : null;
     idiomBox.hidden = true;
     if (!v) return;
-    var mine = flat(v === src.value ? text : tr), it = src.value === 'it' ? flat(text) : tgt.value === 'it' ? flat(tr) : '',
-        en = root.getAttribute('data-base') === 'en';
+    var mine = flat(v === src.value ? text : tr), raw = src.value === 'it' ? text : tgt.value === 'it' ? tr : '',
+        it = raw ? flat(raw) : '', sents = sentences(raw), en = root.getAttribute('data-base') === 'en';
     if (!IDIOMS[v]) IDIOMS[v] = getJSON('dict/' + v + '.idioms.json');
     Promise.all([IDIOMS[v], ISRC || (ISRC = getJSON('dict/idioms-sources.json'))]).then(function (d) {
       var hits = (d[0] || []).filter(function (r) {
-        var f = flat(r[0]), l = flat(r[1]);
-        return mine.indexOf(f) >= 0 || mine.split(' ').length > 5 && f.indexOf(mine) >= 0 || it && (it.indexOf(l) >= 0 || it.split(' ').length > 5 && l.indexOf(it) >= 0);
+        var f = flat(r[0]), l = r[1] && flat(r[1]), lw = l ? l.split(' ').length - 2 : 0, iw = it.split(' ').length - 2;
+        return mine.indexOf(f) >= 0 || mine.split(' ').length > 5 && f.indexOf(mine) >= 0 ||
+          it && (l && ((lw >= 3 ? it.indexOf(l) >= 0 : whole(sents, r[1])) || iw > 3 && iw >= 0.6 * lw && l.indexOf(it) >= 0) ||
+            r[4] && whole(sents, r[4]));
       }).slice(0, 3);
       if (!hits.length) return;
       idiomBox.innerHTML = hits.map(function (r) {
-        var u = (d[1] || {})[r[3]];
         return '<p><b>' + esc(r[0]) + '</b> <span class="src">' + (en ? 'saying' : T('detto')) + '</span></p>' +
-          '<p>' + (en ? 'literally: ' : T('letteralmente') + ': ') + esc(r[1]) + '</p>' + (r[2] ? '<p>' + (en ? 'meaning: ' : T('significato') + ': ') + esc(r[2]) + '</p>' : '') +
-          '<p class="src">' + (u ? '<a href="' + esc(u) + '">Wikiquote, ' + esc(r[3]) + '</a>' : esc(r[3])) + ' · CC BY-SA 4.0</p>';
+          (r[1] ? '<p>' + (en ? 'literally: ' : T('letteralmente') + ': ') + esc(r[1]) + '</p>' : '') + (r[2] && !(r[4] && r[2].length < r[4].length + 40) ? '<p>' + (en ? 'meaning: ' : T('significato') + ': ') + esc(r[2]) + '</p>' : '') +
+          (r[4] ? '<p>' + (en ? 'in Italian: ' : T('in italiano') + ': ') + '«' + esc(r[4]) + '»</p>' : '') + cite(r[3], d[1] || {}, en);
       }).join('');
       idiomBox.hidden = false;
     });
@@ -791,7 +1118,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       var l = tgt.value, u = new SpeechSynthesisUtterance(spoken(said(), l));
       u.voice = voice(l); u.lang = u.voice.lang; u.rate = .95;
       synth.speak(u);
-      if (l !== 'en' && l !== 'it') flash(['read by an Italian voice, the pronunciation is approximate', 'letto da una voce italiana, la pronuncia è approssimata']);
+      if (l !== 'en' && l !== 'it') flash(['read by an Italian voice, so the pronunciation is approximate', 'letto da una voce italiana, la pronuncia è approssimata']);
     });
   }
 })();
@@ -808,8 +1135,8 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   var V = {
     scn: { name: L('Sicilian', 'Siciliano'), area: L('Sicily', 'Sicilia'), code: 'scn',
       status: L('online', 'in linea'),
-      note: L('The service keeps the words that only Corsican writes out of the Sicilian translations, since the model tends to drift into Corsican; the scores below are without that filter.',
-              'Il servizio tiene fuori dalle traduzioni in siciliano le parole che scrive solo il corso, perché il modello tende a scivolare nel corso; i punteggi qui sotto sono senza quel filtro.'),
+      note: L('The service removes from the Sicilian translations the words that exist only in Corsican spelling, since the model tends to drift into Corsican (as NLLB-200 already does without the adaptation); the scores below are without that filter.',
+              'Il servizio toglie dalle traduzioni in siciliano le parole che esistono solo nella grafia del corso, perché il modello tende a scivolare nel corso (come già fa NLLB-200 senza adattamento); i punteggi qui sotto sono senza quel filtro.'),
       people: a('https://www.wdowiak.me', 'Eryk Wdowiak') + ', Arba Sicula',
       more: a('https://arxiv.org/abs/2610.30374', 'Climbing the Ladder') + ' &middot; ' + a('https://translate.napizia.com/cgi-bin/nllb-sicula.pl', 'Napizia Translate') },
     lij: { name: L('Ligurian', 'Ligure'), area: L('Liguria', 'Liguria'), code: 'lij',
@@ -842,8 +1169,8 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       people: 'Edoardo Federici, ' + CODETP + ', translatewiki.net' },
     alt: { name: L('Altamurano', 'Altamurano'), area: L('Altamura, Apulia', 'Altamura, Puglia'), code: 'alt',
       status: L('online', 'in linea'),
-      note: L('Altamura is the home town of ' + a('#people', 'Donato Meoli') + ', who started Vernacvla Italiæ; Altamurano is the first single-town variety the project collects.',
-              'Altamura è la città di ' + a('#people', 'Donato Meoli') + ', che ha fondato Vernacvla Italiæ: l\'altamurano è la prima parlata di una sola città che il progetto raccoglie.'),
+      note: L('Altamura is the home town of ' + a('#people', 'Donato Meoli') + ', one of the founders of Vernacvla Italiæ; Altamurano is the first variety of a single town that the project collects.',
+              'Altamura è la città di ' + a('#people', 'Donato Meoli') + ', uno dei fondatori di Vernacvla Italiæ; l\'altamurano è la prima parlata di una sola città che il progetto raccoglie.'),
       people: 'Vito e Giuseppe Ciccimarra (' + a('https://www.altamuraieri.it', 'Altamura Ieri') + '), ' + a('https://www.vitobarone.it', 'Vito Barone') },
     grk: { name: 'Griko', area: L('Grecìa Salentina, Apulia', 'Grecìa Salentina, Puglia'), code: 'grk',
       status: L('online', 'in linea'),
@@ -856,7 +1183,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
       people: CODETP + ', Wikipedia, OPUS' },
     sal: only(L('Salentino', 'Salentino'), L('Salento, Apulia', 'Salento, Puglia'), 'sal'),
     apu: only(L('Apulian', 'Pugliese'), L('Apulia', 'Puglia'), 'apu'),
-    cit: only(L('Central Italian', 'Mediano'), L('Lazio, Umbria, Marche, Tuscany', 'Lazio, Umbria, Marche, Toscana'), 'cit'),
+    cit: only(L('Central Italian dialects', 'Dialetti mediani'), L('Lazio, Umbria, Marche, Tuscany', 'Lazio, Umbria, Marche, Toscana'), 'cit'),
     cal: only(L('Calabrian', 'Calabrese'), 'Calabria', 'cal'),
     abr: only(L('Abruzzese', 'Abruzzese'), 'Abruzzo', 'abr'),
     oci: only(L('Occitan', 'Occitano'), L('Occitan valleys of Piedmont', 'valli occitane del Piemonte'), 'oci_alp'),
@@ -879,16 +1206,15 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
   function show(v) {
     var d = V[v]; if (!d) return;
     document.querySelectorAll('[data-v]').forEach(function (e) { e.classList.toggle('sel', e.dataset.v === v); });
-    var native = document.querySelector('tr[data-v="' + v + '"] td').textContent;
+    var native = document.querySelector('tr[data-v="' + v + '"] td').innerHTML;
     var h = '<h3>' + native + '</h3><div class="sub">' + d.name + ' &middot; ' + d.area + ' &middot; ' + d.code + '</div>' + (d.note ? '<p class="note">' + d.note + '</p>' : '') + '<dl>';
-    h += '<dt>' + L('translator', 'traduttore') + '</dt><dd>' + d.status + '</dd>';
     h += '<dt>' + L('pairs', 'coppie') + '</dt><dd class="num">' + document.querySelector('tr[data-v="' + v + '"] td:nth-child(2)').textContent + '</dd>';
     h += '<dt>' + L('maintainer', 'manutentore') + '</dt><dd>' + document.querySelector('tr[data-v="' + v + '"] td.who').innerHTML + '</dd>';
     var src = SRC[v] || [];
     h += '<dt>' + L('main sources', 'fonti principali') + '</dt><dd><ul>' + src.map(function (s) {
       var lic = s[2] === 'research use only, not redistributed' ? L('research use only', 'solo per la ricerca') : s[2] === 'public domain' ? L('public domain', 'pubblico dominio') : s[2];
       return '<li>' + (s[1] ? a(s[1], s[0]) : s[0]) + ' <span class="lic">' + s[3].toLocaleString('en') + (lic ? ' &middot; ' + lic : '') + '</span></li>';
-    }).join('') + '<li>' + a('https://github.com/vernacvla-italiae/vernacvla/blob/main/vernacvla/sources.py', L('all the sources, with their licences', 'tutte le fonti, con le licenze') + (src.length ? ' (' + src[0][4] + ')' : '')) + '</li></ul></dd>';
+    }).join('') + '<li>' + a('https://github.com/vernacvla-italiae/vernacvla/blob/main/vernacvla/sources.py', L('all the sources, with their licenses', 'tutte le fonti, con le licenze') + (src.length ? ' (' + src[0][4] + ')' : '')) + '</li></ul></dd>';
     h += '<dt>' + L('credits', 'crediti') + '</dt><dd>' + d.people + '</dd>';
     if (d.more) h += '<dt>' + L('read', 'leggi') + '</dt><dd>' + d.more + '</dd>';
     if (d.scores) h += '<dt>chrF++</dt><dd><table><tr><th></th><th>' + L('before', 'prima') + '</th><th>' + L('after', 'dopo') + '</th><th>n</th></tr>' +

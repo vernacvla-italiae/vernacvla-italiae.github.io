@@ -1,0 +1,2522 @@
+{
+ "_note": "Hand-curated data of come-si-dice; read by scripts/words.py. src: index of dict/sources.json or a key of sources below.",
+ "sources": {
+  "rohlfs-vds-1": {
+   "title": "Rohlfs, Vocabolario dei dialetti salentini, vol. I (A-M), 1956",
+   "url": "https://publikationen.badw.de/de/000915996",
+   "license": "CC BY (BAdW)"
+  },
+  "rohlfs-vds-2": {
+   "title": "Rohlfs, Vocabolario dei dialetti salentini, vol. II (N-Z), 1959",
+   "url": "https://publikationen.badw.de/de/006209134",
+   "license": "CC BY (BAdW)"
+  },
+  "rohlfs-vds-3": {
+   "title": "Rohlfs, Vocabolario dei dialetti salentini, vol. III (supplemento e repertorio italiano-salentino), 1961",
+   "url": "https://publikationen.badw.de/de/000916000",
+   "license": "CC BY (BAdW)"
+  },
+  "rohlfs-cal-1": {
+   "title": "Rohlfs, Vocabolario supplementare dei dialetti delle Tre Calabrie, vol. I (A-R), 1966",
+   "url": "https://publikationen.badw.de/de/003762955",
+   "license": "CC BY (BAdW)"
+  },
+  "rohlfs-cal-2": {
+   "title": "Rohlfs, Vocabolario supplementare dei dialetti delle Tre Calabrie, vol. II (S-Z e repertorio), 1967",
+   "url": "https://publikationen.badw.de/de/003762957",
+   "license": "CC BY (BAdW)"
+  },
+  "meschieri": {
+   "title": "Meschieri, Vocabolario mirandolese-italiano (1876)",
+   "url": "https://archive.org/details/vocabulariomira00mescgoog",
+   "license": "public domain"
+  },
+  "coronedi": {
+   "title": "Coronedi Berti, Vocabolario bolognese italiano (1869-1874)",
+   "url": "https://archive.org/details/vocabolariobolo01bertgoog",
+   "license": "public domain"
+  },
+  "tatoeba-eml": {
+   "title": "Tatoeba, frase 4416142 (Dmân a piōv.)",
+   "url": "https://tatoeba.org/it/sentences/show/4416142",
+   "license": "CC BY 2.0 FR"
+  },
+  "finamore-ws": {
+   "title": "Finamore, Vocabolario dell'uso abruzzese (1893), it.wikisource",
+   "url": "https://it.wikisource.org/wiki/Vocabolario_dell%27uso_abruzzese_(1893)",
+   "license": "public domain"
+  },
+  "petronella": {
+   "title": "Petronella e Fiorenzo, Vocabolario del dialetto altamurano (dialettoaltamura.altervista.org, copia della Wayback Machine)",
+   "url": "https://web.archive.org/web/2020/http://dialettoaltamura.altervista.org/",
+   "license": "not stated (research use only)"
+  },
+  "mennonna": {
+   "title": "Mennonna, I dialetti gallitalici della Lucania, vol. 2, Vocabolario (1987)",
+   "url": "https://archive.org/details/a.-r.-mennonna-i-dialetti-gallitalici-della-lucania-vol.-2-1987",
+   "license": "research use only"
+  },
+  "rizza": {
+   "title": "Rizza, Vocabolario del dialetto di Pignola (2007)",
+   "url": "https://archive.org/details/s.rizza-voc.dial.pign",
+   "license": "research use only"
+  },
+  "pescarapost": {
+   "title": "PescaraPost, Dizionario abruzzese-italiano-inglese",
+   "url": "https://www.pescarapost.it/categoria/rubriche/dizionario-abruzzese-italiano-inglese/",
+   "license": "research use only"
+  },
+  "karanastasis": {
+   "title": "Karanastasis, Lemmario greco-calabro/italiano (Casile)",
+   "url": "https://www.uni-trier.de/fileadmin/forschung/ITZ/IZT_GREKO_Lemmario_Karanastasis.pdf",
+   "license": "research use only"
+  },
+  "meo": {
+   "title": "Meo, Vocabolario del dialetto di Agnone (2003)",
+   "url": "https://archive.org/details/dialetto-agnone",
+   "license": "research use only"
+  },
+  "nostre-parole": {
+   "title": "Le nostre parole / Unsere Wörter (isolelinguistiche.it)",
+   "url": "https://www.isolelinguistiche.it/",
+   "license": "research use only"
+  },
+  "lenguamedra": {
+   "title": "Léngua Mêdra, Vocabolario della Valle del Tassobio (Rabotti)",
+   "url": "https://lenguamedra.it/",
+   "license": "research use only"
+  },
+  "guastalla": {
+   "title": "Guastalla, Dal dialetto guastallese alla lingua nazionale (1929)",
+   "url": "https://archive.org/details/GuastallaDialettoGuastallese",
+   "license": "rights not verified (research use only)"
+  },
+  "petroselli": {
+   "title": "Petroselli, Vocabolario del dialetto di Blera (2010)",
+   "url": "https://gupea.ub.gu.se/handle/2077/24944",
+   "license": "research use only"
+  },
+  "amerine": {
+   "title": "Chierichini e Cerasi, Amerine loqui (Amelia, 1983)",
+   "url": "https://archive.org/details/amerine-loqui",
+   "license": "research use only"
+  },
+  "fiorentino": {
+   "title": "Rosi Galli e Paterno, Vohabolario del vernaholo fiorentino (2008)",
+   "url": "https://archive.org/details/vohabolariofiorentino",
+   "license": "free distribution, no derivatives: rights not verified (research use only)"
+  },
+  "ferrari": {
+   "title": "Ferrari, Vocabolario bolognese-italiano (1853)",
+   "url": "https://archive.org/details/vocabolariobolo02ferrgoog",
+   "license": "public domain"
+  },
+  "morri": {
+   "title": "Morri, Vocabolario romagnolo-italiano (1840)",
+   "url": "https://archive.org/details/vocabolarioromag00morruoft",
+   "license": "public domain"
+  },
+  "foresti": {
+   "title": "Foresti, Vocabolario piacentino-italiano (1836)",
+   "url": "https://archive.org/details/vocabolariopiac00foregoog",
+   "license": "public domain"
+  },
+  "pariset": {
+   "title": "Pariset, Vocabolario parmigiano-italiano (1885)",
+   "url": "https://archive.org/details/vocabolarioparm00parigoog",
+   "license": "public domain"
+  },
+  "infcor": {
+   "title": "INFCOR, Banca di dati di a lingua corsa (ADECEC)",
+   "url": "https://adecec.net/infcor/",
+   "license": "all rights reserved (research use only)"
+  },
+  "wk-mhn": {
+   "title": "Wiktionary, voci mòchene",
+   "url": "https://en.wiktionary.org/wiki/Category:Mocheno_lemmas",
+   "license": "CC BY-SA 4.0"
+  },
+  "frwk-oc": {
+   "title": "fr.wiktionary, voci occitane",
+   "url": "https://fr.wiktionary.org/wiki/Cat%C3%A9gorie:occitan",
+   "license": "CC BY-SA 4.0"
+  },
+  "ald": {
+   "title": "ALD-I e ALD-II, Atlante linguistico del ladino dolomitico (Goebl)",
+   "url": "https://www.ald.gwi.uni-muenchen.de/",
+   "license": "CC BY-SA 4.0"
+  },
+  "devincentiis": {
+   "title": "De Vincentiis, Vocabolario del dialetto tarantino (1872)",
+   "url": "https://archive.org/details/bub_gb_SrUYXFxbIlMC",
+   "license": "public domain"
+  },
+  "nittidivito": {
+   "title": "Nitti di Vito, Il dialetto di Bari, parte prima (1896)",
+   "url": "https://archive.org/details/NittiDiVitoDialettoDiBariPartePrima",
+   "license": "public domain"
+  },
+  "finamore": {
+   "title": "Finamore, Vocabolario dell'uso abruzzese (2ª ed., 1893)",
+   "url": "https://archive.org/details/vocabolariodell03finagoog",
+   "license": "public domain"
+  },
+  "cremonese": {
+   "title": "Cremonese, Vocabolario del dialetto agnonese (1893)",
+   "url": "https://archive.org/details/vocabolariodeldi00crem",
+   "license": "public domain"
+  },
+  "morosi": {
+   "title": "Morosi, Studi sui dialetti greci della Terra d'Otranto (1870)",
+   "url": "https://archive.org/details/studisuidialett00morogoog",
+   "license": "public domain"
+  },
+  "traina": {
+   "title": "Traina, Nuovo vocabolario siciliano-italiano (1868), it.wikisource",
+   "url": "https://it.wikisource.org/wiki/Nuovo_vocabolario_siciliano-italiano",
+   "license": "public domain; transcription CC BY-SA 4.0"
+  },
+  "andreoli": {
+   "title": "Andreoli, Vocabolario napoletano-italiano (1887)",
+   "url": "https://archive.org/details/Vocabolario-napoletano-italiano-PHAIDRA_o_84154",
+   "license": "public domain"
+  },
+  "mennonna-muro": {
+   "title": "Mennonna, Un dialetto della Lucania, vol. 2 (Muro Lucano), 1977",
+   "url": "https://archive.org/details/a.-r.-mennonna-un-dialetto-della-lucania-vol.-2-studi-su-muro-lucano-vocabolario-1977",
+   "license": "research use only"
+  }
+ },
+ "words": [
+  {
+   "id": "anguria",
+   "it": "anguria",
+   "en": "watermelon",
+   "intro": {
+    "it": "L’anguria ha in Italia almeno cinque nomi, che vengono dal greco, dal latino e dall’arabo: il greco <i>angoúrion</i> al Nord, il latino <i>cucumis</i> al Centro, in Sicilia e in parte dell’Emilia-Romagna, il «mellone d’acqua» al Sud, e due parole arabe, la <i>pateca</i> ligure e corsa e la <i>síndria</i> sarda, presa dal catalano.",
+    "en": "The watermelon has at least five names in Italy, from Greek, Latin and Arabic: Greek <i>angoúrion</i> in the North, Latin <i>cucumis</i> in the Center, Sicily and part of Emilia-Romagna, the “water melon” in the South, and two Arabic words, Ligurian and Corsican <i>pateca</i> and Sardinian <i>síndria</i>, taken from Catalan."
+   },
+   "families": [
+    {
+     "id": "angurion",
+     "label": {
+      "it": "anguria",
+      "en": "anguria"
+     },
+     "etymon": "gr. tardo angoúrion",
+     "note": {
+      "it": "Dal greco tardo <i>angoúrion</i>, che probabilmente voleva dire «cetriolo»: nel Nord la parola è passata dal cetriolo all’anguria, mentre nelle lingue slave e germaniche è rimasta al cetriolo, ed è la stessa del tedesco <i>Gurke</i> e dell’inglese <i>gherkin</i>.",
+      "en": "From Late Greek <i>angoúrion</i>, probably “cucumber”: in the North of Italy the word moved from the cucumber to the watermelon, while in the Slavic and Germanic languages it stayed with the cucumber, and it is the same word as German <i>Gurke</i> and English <i>gherkin</i>."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, anguria",
+       "url": "https://en.wiktionary.org/wiki/anguria#Italian"
+      },
+      {
+       "title": "Treccani, anguria",
+       "url": "https://www.treccani.it/vocabolario/anguria/"
+      },
+      {
+       "title": "Wiktionary, ἀγγούριον",
+       "url": "https://en.wiktionary.org/wiki/ἀγγούριον#Ancient_Greek"
+      },
+      {
+       "title": "REW 466 angūrium",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "greco",
+       "lang_en": "Greek",
+       "form": "αγγούρι",
+       "url": "https://en.wiktionary.org/wiki/αγγούρι#Greek",
+       "gloss": "«cetriolo» / “cucumber”"
+      },
+      {
+       "lang_it": "tedesco",
+       "lang_en": "German",
+       "form": "Gurke",
+       "url": "https://en.wiktionary.org/wiki/Gurke#German",
+       "gloss": "«cetriolo» / “cucumber”"
+      },
+      {
+       "lang_it": "inglese",
+       "lang_en": "English",
+       "form": "gherkin",
+       "url": "https://en.wiktionary.org/wiki/gherkin#English"
+      },
+      {
+       "lang_it": "polacco",
+       "lang_en": "Polish",
+       "form": "ogórek",
+       "url": "https://en.wiktionary.org/wiki/ogórek#Polish"
+      },
+      {
+       "lang_it": "spagnolo (antico)",
+       "lang_en": "Spanish (old)",
+       "form": "angurria",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ]
+    },
+    {
+     "id": "cucumis",
+     "label": {
+      "it": "cocomero",
+      "en": "cocomero"
+     },
+     "etymon": "lat. cucumis",
+     "note": {
+      "it": "Dal latino <i>cucumis, cucumeris</i>, che indicava cetrioli e meloni; al Centro e in Sicilia è rimasto all’anguria, mentre nel francese, nello spagnolo e nell’inglese è diventato il cetriolo.",
+      "en": "From Latin <i>cucumis, cucumeris</i>, a name for cucumbers and melons; in Central Italy and Sicily it stayed with the watermelon, while in French, Spanish and English it became the cucumber."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, cucumis",
+       "url": "https://en.wiktionary.org/wiki/cucumis#Latin"
+      },
+      {
+       "title": "Treccani, cocomero",
+       "url": "https://www.treccani.it/vocabolario/cocomero/"
+      },
+      {
+       "title": "REW 2364 cŭcŭmis",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "francese",
+       "lang_en": "French",
+       "form": "concombre",
+       "url": "https://en.wiktionary.org/wiki/concombre#French",
+       "gloss": "«cetriolo» / “cucumber”"
+      },
+      {
+       "lang_it": "inglese",
+       "lang_en": "English",
+       "form": "cucumber",
+       "url": "https://en.wiktionary.org/wiki/cucumber#English"
+      },
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "cohombro",
+       "url": "https://en.wiktionary.org/wiki/cohombro#Spanish"
+      },
+      {
+       "lang_it": "portoghese",
+       "lang_en": "Portuguese",
+       "form": "cogombro",
+       "url": "https://en.wiktionary.org/wiki/cogombro#Portuguese"
+      },
+      {
+       "lang_it": "catalano",
+       "lang_en": "Catalan",
+       "form": "cogombre",
+       "url": "https://en.wiktionary.org/wiki/cogombre#Catalan"
+      }
+     ]
+    },
+    {
+     "id": "melo",
+     "label": {
+      "it": "mellone (d'acqua)",
+      "en": "mellone (d'acqua)"
+     },
+     "etymon": "lat. tardo melo",
+     "note": {
+      "it": "Dal latino tardo <i>melo</i>, accorciamento di <i>melopepo</i>, dal greco <i>mēlopépōn</i>, «mela matura»: al Sud l’anguria è il «mellone d’acqua» o, nel Salento, il <i>melune sargeniscu</i>, «saracinesco» (Rohlfs).",
+      "en": "From Late Latin <i>melo</i>, short for <i>melopepo</i>, from Greek <i>mēlopépōn</i>, “ripe apple”: in the South the watermelon is the “water melon” or, in Salento, the <i>melune sargeniscu</i>, “Saracen” melon (Rohlfs)."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, melo",
+       "url": "https://en.wiktionary.org/wiki/melo#Latin"
+      },
+      {
+       "title": "Wiktionary, melopepo",
+       "url": "https://en.wiktionary.org/wiki/melopepo#Latin"
+      },
+      {
+       "title": "CNRTL, melon",
+       "url": "https://www.cnrtl.fr/etymologie/melon"
+      },
+      {
+       "title": "Rohlfs, VDS II, s.v. sargeniscu",
+       "url": "https://publikationen.badw.de/de/006209134"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "francese",
+       "lang_en": "French",
+       "form": "melon",
+       "url": "https://en.wiktionary.org/wiki/melon#French"
+      },
+      {
+       "lang_it": "inglese",
+       "lang_en": "English",
+       "form": "melon",
+       "url": "https://en.wiktionary.org/wiki/melon#English"
+      },
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "melón",
+       "url": "https://en.wiktionary.org/wiki/melón#Spanish"
+      },
+      {
+       "lang_it": "portoghese",
+       "lang_en": "Portuguese",
+       "form": "melão",
+       "url": "https://en.wiktionary.org/wiki/melão#Portuguese"
+      },
+      {
+       "lang_it": "catalano",
+       "lang_en": "Catalan",
+       "form": "meló",
+       "url": "https://en.wiktionary.org/wiki/meló#Catalan"
+      }
+     ]
+    },
+    {
+     "id": "pateca",
+     "label": {
+      "it": "pateca",
+      "en": "pateca"
+     },
+     "etymon": "ar. biṭṭīkha",
+     "note": {
+      "it": "Dall’arabo <i>biṭṭīkha</i>, «anguria», come il portoghese <i>pateca</i> e il francese <i>pastèque</i>.",
+      "en": "From Arabic <i>biṭṭīkha</i>, “watermelon”, like Portuguese <i>pateca</i> and French <i>pastèque</i>."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, pateca (portoghese)",
+       "url": "https://en.wiktionary.org/wiki/pateca#Portuguese"
+      },
+      {
+       "title": "Wiktionary, pastèque",
+       "url": "https://en.wiktionary.org/wiki/pastèque#French"
+      },
+      {
+       "title": "CNRTL, pastèque",
+       "url": "https://www.cnrtl.fr/etymologie/past%C3%A8que"
+      },
+      {
+       "title": "fr.wiktionary, pastèca",
+       "url": "https://fr.wiktionary.org/wiki/past%C3%A8ca"
+      },
+      {
+       "title": "REW 1136 bitihah",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "portoghese",
+       "lang_en": "Portuguese",
+       "form": "pateca",
+       "url": "https://en.wiktionary.org/wiki/pateca#Portuguese"
+      },
+      {
+       "lang_it": "francese",
+       "lang_en": "French",
+       "form": "pastèque",
+       "url": "https://en.wiktionary.org/wiki/pastèque#French"
+      },
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "albudeca",
+       "url": "https://en.wiktionary.org/wiki/albudeca#Spanish",
+       "gloss": "«melone insipido» / “insipid melon”"
+      },
+      {
+       "lang_it": "catalano",
+       "lang_en": "Catalan",
+       "form": "albudeca",
+       "url": "https://en.wiktionary.org/wiki/albudeca#Catalan"
+      }
+     ]
+    },
+    {
+     "id": "sindria",
+     "label": {
+      "it": "síndria",
+      "en": "síndria"
+     },
+     "etymon": "ar. sindiyya",
+     "note": {
+      "it": "Dal catalano <i>síndria</i>, a sua volta dall’arabo <i>sindiyya</i>, «(melone) del Sind», la regione dell’Indo, da cui viene anche lo spagnolo <i>sandía</i>.",
+      "en": "From Catalan <i>síndria</i>, in turn from Arabic <i>sindiyya</i>, “(melon) of Sindh”, the region of the Indus, which is also the source of Spanish <i>sandía</i>."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, sindria",
+       "url": "https://en.wiktionary.org/wiki/sindria#Sardinian"
+      },
+      {
+       "title": "Wiktionary, síndria",
+       "url": "https://en.wiktionary.org/wiki/síndria#Catalan"
+      },
+      {
+       "title": "Wiktionary, sandía",
+       "url": "https://en.wiktionary.org/wiki/sandía#Spanish"
+      },
+      {
+       "title": "REW 7934a sindija",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "catalano",
+       "lang_en": "Catalan",
+       "form": "síndria",
+       "url": "https://en.wiktionary.org/wiki/síndria#Catalan"
+      },
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "sandía",
+       "url": "https://en.wiktionary.org/wiki/sandía#Spanish"
+      }
+     ]
+    },
+    {
+     "id": "citrone",
+     "label": {
+      "it": "cetrone",
+      "en": "cetrone"
+     },
+     "etymon": "",
+     "note": {},
+     "sources": [],
+     "cognates": []
+    }
+   ],
+   "forms": {
+    "pms": [
+     {
+      "form": "angüria",
+      "family": "angurion",
+      "src": 64
+     }
+    ],
+    "lmo": [
+     {
+      "form": "inguria",
+      "family": "angurion",
+      "src": 37
+     }
+    ],
+    "lij": [
+     {
+      "form": "pateca",
+      "family": "pateca",
+      "src": 32
+     }
+    ],
+    "vec": [
+     {
+      "form": "anguria",
+      "family": "angurion",
+      "src": [
+       81,
+       91
+      ]
+     },
+     {
+      "form": "inguria",
+      "family": "angurion",
+      "src": 91
+     }
+    ],
+    "fur": [
+     {
+      "form": "angurie",
+      "family": "angurion",
+      "src": [
+       19,
+       22
+      ]
+     }
+    ],
+    "lld": [
+     {
+      "form": "anguria",
+      "family": "angurion",
+      "src": 25
+     },
+     {
+      "form": "angúria",
+      "family": "angurion",
+      "src": 26,
+      "where": "Fascia"
+     }
+    ],
+    "eml": [
+     {
+      "form": "languria",
+      "family": "angurion",
+      "src": "ferrari",
+      "where": "Bologna",
+      "url": "https://archive.org/details/vocabolariobolo02ferrgoog/page/n275/mode/1up"
+     },
+     {
+      "form": "cucomra",
+      "family": "cucumis",
+      "src": "ferrari",
+      "where": "Bologna",
+      "url": "https://archive.org/details/vocabolariobolo02ferrgoog/page/n275/mode/1up"
+     },
+     {
+      "form": "gòmbar",
+      "family": "cucumis",
+      "src": "morri",
+      "where": "Romagna",
+      "url": "https://archive.org/details/vocabolarioromag00morruoft/page/n386/mode/1up"
+     },
+     {
+      "form": "anguria",
+      "family": "angurion",
+      "src": "foresti",
+      "where": "Piacenza",
+      "url": "https://archive.org/details/vocabolariopiac00foregoog/page/n37/mode/1up"
+     },
+     {
+      "form": "inguria",
+      "family": "angurion",
+      "src": "pariset",
+      "where": "Parma",
+      "url": "https://archive.org/details/vocabolarioparm00parigoog/page/n20/mode/1up"
+     }
+    ],
+    "cos": [
+     {
+      "form": "pastecca",
+      "family": "pateca",
+      "src": 13
+     }
+    ],
+    "srd": [
+     {
+      "form": "síndria",
+      "family": "sindria",
+      "src": 72
+     }
+    ],
+    "cit": [
+     {
+      "form": "cucombro",
+      "family": "cucumis",
+      "src": 10,
+      "where": "Marche"
+     },
+     {
+      "form": "cohomero",
+      "family": "cucumis",
+      "src": "fiorentino",
+      "where": "Toscana"
+     }
+    ],
+    "abr": [
+     {
+      "form": "cetróne",
+      "family": "citrone",
+      "src": 2
+     }
+    ],
+    "nap": [
+     {
+      "form": "mellone d'acqua",
+      "family": "melo",
+      "src": 50
+     },
+     {
+      "form": "mellone d'acqua",
+      "family": "melo",
+      "src": "andreoli",
+      "url": "https://archive.org/details/Vocabolario-napoletano-italiano-PHAIDRA_o_84154/page/n414"
+     },
+     {
+      "form": "mellone",
+      "family": "melo",
+      "src": 12
+     }
+    ],
+    "sal": [
+     {
+      "form": "melune d'acqua",
+      "family": "melo",
+      "src": "rohlfs-vds-1"
+     },
+     {
+      "form": "muloni sarginiscu",
+      "family": "melo",
+      "src": 69
+     },
+     {
+      "form": "melune sargeniscu",
+      "family": "melo",
+      "src": [
+       "rohlfs-vds-1",
+       "rohlfs-vds-2"
+      ]
+     }
+    ],
+    "scn": [
+     {
+      "form": "muluni d'acqua",
+      "family": "melo",
+      "src": 76
+     },
+     {
+      "form": "cucùmmaru",
+      "family": "cucumis",
+      "src": [
+       76,
+       79
+      ]
+     }
+    ],
+    "alt": [
+     {
+      "form": "mulàunə russə",
+      "family": "melo",
+      "src": "petronella"
+     },
+     {
+      "form": "mulàunə annacquə",
+      "family": "melo",
+      "src": "petronella"
+     }
+    ],
+    "oci": [
+     {
+      "form": "pastèca",
+      "family": "pateca",
+      "src": "frwk-oc",
+      "where": "occitano standard",
+      "url": "https://fr.wiktionary.org/wiki/past%C3%A8ca"
+     },
+     {
+      "form": "melon d'aiga",
+      "family": "melo",
+      "src": "frwk-oc",
+      "where": "occitano standard",
+      "url": "https://fr.wiktionary.org/wiki/past%C3%A8ca"
+     }
+    ],
+    "cal": [
+     {
+      "form": "melóne d'acqua",
+      "family": "melo",
+      "src": 4,
+      "url": "https://archive.org/details/ScerboDialettoCalabro/page/n113"
+     }
+    ],
+    "apu": [
+     {
+      "form": "milòne",
+      "family": "melo",
+      "src": "devincentiis",
+      "where": "Taranto",
+      "url": "https://archive.org/details/bub_gb_SrUYXFxbIlMC/page/n118"
+     }
+    ],
+    "mol": [
+     {
+      "form": "meleune",
+      "family": "melo",
+      "src": "cremonese",
+      "url": "https://archive.org/details/vocabolariodeldi00crem/page/n82",
+      "note": {
+       "it": "il vocabolario lo dà per mellone, popone e cocomero",
+       "en": "the vocabulary gives it for mellone, popone and cocomero (melon and watermelon)"
+      }
+     }
+    ],
+    "luc": [
+     {
+      "form": "mulòn'",
+      "family": "melo",
+      "src": "mennonna-muro",
+      "where": "Muro Lucano"
+     }
+    ]
+   },
+   "gaps": {
+    "cim": {
+     "it": "cercato in Schmeller, nel Wiktionary cimbro e nella tabella «watermelon» di Wiktionary.",
+     "en": "searched in Schmeller, the Cimbrian Wiktionary and the “watermelon” table of Wiktionary."
+    },
+    "mhn": {
+     "it": "cercato nel Wiktionary mòcheno; l’ALD non ha una carta dell’anguria.",
+     "en": "searched in the Mòcheno Wiktionary; the ALD has no map of the watermelon."
+    },
+    "grk": {
+     "it": "cercato in Morosi e nel repertorio del VDS di Rohlfs, che dà solo <i>pipòni</i> e <i>saracinico</i> sotto «melone» senza distinguere l’anguria.",
+     "en": "searched in Morosi and in the repertory of Rohlfs’ VDS, which gives only <i>pipòni</i> and <i>saracinico</i> under “melon” without telling the watermelon apart."
+    }
+   },
+   "ais": {
+    "map": 1372,
+    "title": "LA ZUCCA, legenda: l’anguria",
+    "url": "https://navigais-web.pd.istc.cnr.it/?map=1372&point=0"
+   },
+   "also": [
+    "cocomero",
+    "melone d'acqua",
+    "citrullus"
+   ]
+  },
+  {
+   "id": "domani",
+   "it": "domani",
+   "en": "tomorrow",
+   "intro": {
+    "it": "Il Nord, il Centro e per lo più la Sicilia dicono <i>domani</i>, dal latino tardo <i>de mane</i>, «di mattina»; la Sardegna e il Sud hanno conservato il latino classico <i>cras</i> (<i>cras</i>, <i>craje</i>, <i>crai</i>, <i>crè</i>), e il cimbro e il mòcheno hanno la parola tedesca, il grico quella greca.",
+    "en": "The North, the Center and most of Sicily say <i>domani</i>, from Late Latin <i>de mane</i>, “in the morning”; Sardinia and the South have kept Classical Latin <i>cras</i> (<i>cras</i>, <i>craje</i>, <i>crai</i>, <i>crè</i>), and Cimbrian and Mòcheno have the German word, Griko the Greek one."
+   },
+   "families": [
+    {
+     "id": "demane",
+     "label": {
+      "it": "domani",
+      "en": "domani"
+     },
+     "etymon": "lat. tardo dē māne",
+     "note": {
+      "it": "Dal latino tardo <i>de mane</i>, «di mattina», passato a voler dire «il giorno dopo», come il francese <i>demain</i> e il catalano <i>demà</i>; lo spagnolo <i>mañana</i> e il portoghese <i>amanhã</i> vengono dallo stesso <i>mane</i> per un’altra via.",
+      "en": "From Late Latin <i>de mane</i>, “in the morning”, which came to mean “the next day”, like French <i>demain</i> and Catalan <i>demà</i>; Spanish <i>mañana</i> and Portuguese <i>amanhã</i> come from the same <i>mane</i> by another path."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, de mane",
+       "url": "https://en.wiktionary.org/wiki/de_mane#Latin"
+      },
+      {
+       "title": "Treccani, domani",
+       "url": "https://www.treccani.it/vocabolario/domani/"
+      },
+      {
+       "title": "REW 2548 de mane",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "francese",
+       "lang_en": "French",
+       "form": "demain",
+       "url": "https://en.wiktionary.org/wiki/demain#French"
+      },
+      {
+       "lang_it": "catalano",
+       "lang_en": "Catalan",
+       "form": "demà",
+       "url": "https://en.wiktionary.org/wiki/demà#Catalan"
+      },
+      {
+       "lang_it": "occitano",
+       "lang_en": "Occitan",
+       "form": "deman",
+       "url": "https://en.wiktionary.org/wiki/deman#Occitan"
+      },
+      {
+       "lang_it": "romancio",
+       "lang_en": "Romansh",
+       "form": "damaun",
+       "url": "https://en.wiktionary.org/wiki/damaun#Romansh"
+      },
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "mañana",
+       "url": "https://en.wiktionary.org/wiki/mañana#Spanish"
+      },
+      {
+       "lang_it": "portoghese",
+       "lang_en": "Portuguese",
+       "form": "amanhã",
+       "url": "https://en.wiktionary.org/wiki/amanhã#Portuguese"
+      },
+      {
+       "lang_it": "rumeno",
+       "lang_en": "Romanian",
+       "form": "mâine",
+       "url": "https://en.wiktionary.org/wiki/mâine#Romanian"
+      }
+     ]
+    },
+    {
+     "id": "cras",
+     "label": {
+      "it": "crai",
+      "en": "crai"
+     },
+     "etymon": "lat. crās",
+     "note": {
+      "it": "Il latino classico <i>cras</i>, «domani», che l’italiano ha perso (resta in <i>crai e poscrai</i>) e che vive in Sardegna e nel Sud, dall’Abruzzo e dal Molise fino alla Calabria e alla Sicilia, accanto a <i>domani</i>; c’era anche nello spagnolo e nel portoghese antichi, che l’hanno sostituito con <i>mañana</i> e <i>amanhã</i>.",
+      "en": "Classical Latin <i>cras</i>, “tomorrow”, which Italian has lost (it survives in <i>crai e poscrai</i>) and which lives in Sardinia and in the South, from Abruzzo and Molise down to Calabria and Sicily, beside <i>domani</i>; Old Spanish and Old Portuguese had it too, and replaced it with <i>mañana</i> and <i>amanhã</i>."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, cras",
+       "url": "https://en.wiktionary.org/wiki/cras#Latin"
+      },
+      {
+       "title": "Treccani, crai",
+       "url": "https://www.treccani.it/vocabolario/crai/"
+      },
+      {
+       "title": "REW 2296 cras",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      },
+      {
+       "title": "Rohlfs, VDS I, s.v. crai",
+       "url": "https://publikationen.badw.de/de/000915996"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "spagnolo antico",
+       "lang_en": "Old Spanish",
+       "form": "cras",
+       "url": "https://en.wiktionary.org/wiki/cras#Old_Spanish"
+      },
+      {
+       "lang_it": "galiziano-portoghese antico",
+       "lang_en": "Old Galician-Portuguese",
+       "form": "cras",
+       "url": "https://en.wiktionary.org/wiki/cras#Old_Galician-Portuguese"
+      },
+      {
+       "lang_it": "italiano antico",
+       "lang_en": "Old Italian",
+       "form": "crai",
+       "url": "https://en.wiktionary.org/wiki/crai#Italian"
+      }
+     ]
+    },
+    {
+     "id": "morgen",
+     "label": {
+      "it": "morgen",
+      "en": "morgen"
+     },
+     "etymon": "m. alto ted. morgen",
+     "note": {
+      "it": "Il cimbro e il mòcheno hanno la parola tedesca, dal medio alto tedesco <i>morgen</i> «mattina, domani», la stessa dell’inglese <i>morrow</i>, con lo stesso passaggio da «mattina» a «domani» di <i>de mane</i>.",
+      "en": "Cimbrian and Mòcheno have the German word, from Middle High German <i>morgen</i>, “morning, tomorrow”, the same as English <i>morrow</i>, with the same shift from “morning” to “tomorrow” as <i>de mane</i>."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, mòrng (cimbro)",
+       "url": "https://en.wiktionary.org/wiki/mòrng#Cimbrian"
+      },
+      {
+       "title": "Wiktionary, morgen",
+       "url": "https://en.wiktionary.org/wiki/morgen#German"
+      },
+      {
+       "title": "Wiktionary, morrow",
+       "url": "https://en.wiktionary.org/wiki/morrow#English"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "tedesco",
+       "lang_en": "German",
+       "form": "morgen",
+       "url": "https://en.wiktionary.org/wiki/morgen#German"
+      },
+      {
+       "lang_it": "inglese",
+       "lang_en": "English",
+       "form": "morrow",
+       "url": "https://en.wiktionary.org/wiki/morrow#English"
+      },
+      {
+       "lang_it": "olandese",
+       "lang_en": "Dutch",
+       "form": "morgen",
+       "url": "https://en.wiktionary.org/wiki/morgen#Dutch"
+      }
+     ]
+    },
+    {
+     "id": "avrio",
+     "label": {
+      "it": "àvri",
+      "en": "àvri"
+     },
+     "etymon": "gr. aúrion",
+     "note": {
+      "it": "Il grico ha la parola greca, dal greco antico <i>aúrion</i> (Rohlfs), che vive nel greco di oggi <i>ávrio</i>.",
+      "en": "Griko has the Greek word, from Ancient Greek <i>aúrion</i> (Rohlfs), which lives on in Modern Greek <i>ávrio</i>."
+     },
+     "sources": [
+      {
+       "title": "Rohlfs, VDS III, s.v. àvri",
+       "url": "https://publikationen.badw.de/de/000916000"
+      },
+      {
+       "title": "Wiktionary, αὔριον",
+       "url": "https://en.wiktionary.org/wiki/αὔριον#Ancient_Greek"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "greco",
+       "lang_en": "Greek",
+       "form": "αύριο",
+       "url": "https://en.wiktionary.org/wiki/αύριο#Greek"
+      }
+     ]
+    }
+   ],
+   "forms": {
+    "pms": [
+     {
+      "form": "doman",
+      "family": "demane",
+      "src": 61
+     }
+    ],
+    "lmo": [
+     {
+      "form": "doman",
+      "family": "demane",
+      "src": [
+       37,
+       40
+      ]
+     },
+     {
+      "form": "duman",
+      "family": "demane",
+      "src": [
+       37,
+       40
+      ]
+     }
+    ],
+    "lij": [
+     {
+      "form": "doman",
+      "family": "demane",
+      "src": 32
+     }
+    ],
+    "vec": [
+     {
+      "form": "domàn",
+      "family": "demane",
+      "src": 83
+     },
+     {
+      "form": "doman",
+      "family": "demane",
+      "src": 90
+     }
+    ],
+    "fur": [
+     {
+      "form": "doman",
+      "family": "demane",
+      "src": [
+       19,
+       21
+      ]
+     }
+    ],
+    "lld": [
+     {
+      "form": "doman",
+      "family": "demane",
+      "src": [
+       25,
+       27
+      ]
+     },
+     {
+      "form": "duman",
+      "family": "demane",
+      "src": "ald",
+      "where": "Val Badia, Gherdëina",
+      "url": "https://www.ald.gwi.uni-muenchen.de/it/karte?nr=245&db=ald1"
+     }
+    ],
+    "eml": [
+     {
+      "form": "dman",
+      "family": "demane",
+      "src": "ferrari",
+      "where": "Bologna",
+      "url": "https://archive.org/details/vocabolariobolo02ferrgoog/page/n294/mode/1up"
+     },
+     {
+      "form": "dman",
+      "family": "demane",
+      "src": "morri",
+      "where": "Romagna",
+      "url": "https://archive.org/details/vocabolarioromag00morruoft/page/n284/mode/1up"
+     },
+     {
+      "form": "dman",
+      "family": "demane",
+      "src": "foresti",
+      "where": "Piacenza",
+      "url": "https://archive.org/details/vocabolariopiac00foregoog/page/n126/mode/1up"
+     },
+     {
+      "form": "dmân",
+      "family": "demane",
+      "src": "tatoeba-eml"
+     }
+    ],
+    "cim": [
+     {
+      "form": "morgen",
+      "family": "morgen",
+      "src": 5
+     },
+     {
+      "form": "mòrng",
+      "family": "morgen",
+      "src": 6
+     }
+    ],
+    "cos": [
+     {
+      "form": "dumane",
+      "family": "demane",
+      "src": 13
+     },
+     {
+      "form": "dumani",
+      "family": "demane",
+      "src": 13
+     }
+    ],
+    "srd": [
+     {
+      "form": "cras",
+      "family": "cras",
+      "src": 72
+     },
+     {
+      "form": "crasi",
+      "family": "cras",
+      "src": 72
+     }
+    ],
+    "cit": [
+     {
+      "form": "dimani",
+      "family": "demane",
+      "src": 9,
+      "where": "Lazio",
+      "url": "https://it.wikisource.org/wiki/Pagina:Sonetti_romaneschi_I.djvu/414"
+     },
+     {
+      "form": "dimà",
+      "family": "demane",
+      "src": "amerine",
+      "where": "Umbria"
+     }
+    ],
+    "abr": [
+     {
+      "form": "dumane",
+      "family": "demane",
+      "src": [
+       "finamore-ws",
+       "finamore"
+      ]
+     },
+     {
+      "form": "craje",
+      "family": "cras",
+      "src": "finamore",
+      "url": "https://archive.org/details/vocabolariodell03finagoog/page/n183"
+     },
+     {
+      "form": "cra",
+      "family": "cras",
+      "src": "finamore",
+      "url": "https://archive.org/details/vocabolariodell03finagoog/page/n183"
+     }
+    ],
+    "mol": [
+     {
+      "form": "addemeane",
+      "family": "demane",
+      "src": 44
+     },
+     {
+      "form": "dumane",
+      "family": "demane",
+      "src": 12
+     },
+     {
+      "form": "craje",
+      "family": "cras",
+      "src": "cremonese",
+      "url": "https://archive.org/details/vocabolariodeldi00crem/page/n51"
+     }
+    ],
+    "nap": [
+     {
+      "form": "dimane",
+      "family": "demane",
+      "src": 12
+     },
+     {
+      "form": "craje",
+      "family": "cras",
+      "src": [
+       45,
+       60
+      ]
+     },
+     {
+      "form": "crai",
+      "family": "cras",
+      "src": 52
+     }
+    ],
+    "apu": [
+     {
+      "form": "créje",
+      "family": "cras",
+      "src": 68
+     },
+     {
+      "form": "creja",
+      "family": "cras",
+      "src": "rohlfs-vds-1",
+      "where": "Taranto"
+     },
+     {
+      "form": "crei",
+      "family": "cras",
+      "src": "devincentiis",
+      "where": "Taranto",
+      "url": "https://archive.org/details/bub_gb_SrUYXFxbIlMC/page/n75"
+     }
+    ],
+    "alt": [
+     {
+      "form": "crè",
+      "family": "cras",
+      "src": "petronella"
+     },
+     {
+      "form": "cremenə",
+      "family": "cras",
+      "src": "petronella",
+      "note": {
+       "it": "anche «domattina»",
+       "en": "also “tomorrow morning”"
+      }
+     }
+    ],
+    "sal": [
+     {
+      "form": "crai",
+      "family": "cras",
+      "src": [
+       "rohlfs-vds-1",
+       "rohlfs-vds-3"
+      ]
+     }
+    ],
+    "luc": [
+     {
+      "form": "craié",
+      "family": "cras",
+      "src": "rizza",
+      "where": "Pignola"
+     },
+     {
+      "form": "crài",
+      "family": "cras",
+      "src": "mennonna"
+     },
+     {
+      "form": "rimàne",
+      "family": "demane",
+      "src": "mennonna"
+     }
+    ],
+    "cal": [
+     {
+      "form": "dumani",
+      "family": "demane",
+      "src": "rohlfs-cal-1",
+      "where": "Catanzaro, Reggio"
+     },
+     {
+      "form": "craji",
+      "family": "cras",
+      "src": [
+       "rohlfs-cal-1",
+       "rohlfs-cal-2"
+      ],
+      "where": "Cosenza"
+     },
+     {
+      "form": "domane",
+      "family": "demane",
+      "src": 4,
+      "url": "https://archive.org/details/ScerboDialettoCalabro/page/n54"
+     }
+    ],
+    "scn": [
+     {
+      "form": "dumani",
+      "family": "demane",
+      "src": 76
+     },
+     {
+      "form": "rumani",
+      "family": "demane",
+      "src": 76
+     },
+     {
+      "form": "crai",
+      "family": "cras",
+      "src": 80
+     }
+    ],
+    "grk": [
+     {
+      "form": "avri",
+      "family": "avrio",
+      "src": "morosi",
+      "url": "https://archive.org/details/studisuidialett00morogoog/page/n54"
+     },
+     {
+      "form": "àvri",
+      "family": "avrio",
+      "src": "rohlfs-vds-3"
+     },
+     {
+      "form": "àvri",
+      "family": "avrio",
+      "src": "rohlfs-cal-1",
+      "where": "Bova"
+     }
+    ],
+    "mhn": [
+     {
+      "form": "morng",
+      "family": "morgen",
+      "src": "wk-mhn",
+      "url": "https://en.wiktionary.org/wiki/morng"
+     }
+    ],
+    "oci": [
+     {
+      "form": "deman",
+      "family": "demane",
+      "src": "frwk-oc",
+      "where": "occitano standard",
+      "url": "https://fr.wiktionary.org/wiki/deman"
+     }
+    ]
+   },
+   "gaps": {},
+   "ais": {
+    "map": 347,
+    "title": "DOMANI",
+    "url": "https://navigais-web.pd.istc.cnr.it/?map=347"
+   },
+   "also": [
+    "dopodomani"
+   ]
+  },
+  {
+   "id": "zio",
+   "it": "zio",
+   "en": "uncle",
+   "intro": {
+    "it": "Il Nord dice per lo più <i>barba</i>, dal latino medievale <i>barbas</i>, e il Centro, il Sud e le isole <i>zio</i>, dal greco <i>theîos</i> attraverso il latino tardo; il grico ha sia il greco <i>tio</i> sia, a Sternatia, <i>vavro</i>, che Rohlfs lega allo stesso <i>barbas</i>.",
+    "en": "The North mostly says <i>barba</i>, from Medieval Latin <i>barbas</i>, and the Center, the South and the islands <i>zio</i>, from Greek <i>theîos</i> through Late Latin; Griko has both Greek <i>tio</i> and, at Sternatia, <i>vavro</i>, which Rohlfs links to the same <i>barbas</i>."
+   },
+   "families": [
+    {
+     "id": "thius",
+     "label": {
+      "it": "zio",
+      "en": "zio"
+     },
+     "etymon": "lat. tardo thīus, gr. theîos",
+     "note": {
+      "it": "Dal latino tardo <i>thius</i>, dal greco <i>theîos</i>, «zio»: parola in origine del Sud, che secondo il REW va prendendo il posto di <i>barba</i> anche nel Nord, ed è la stessa dello spagnolo e del portoghese <i>tío</i>, <i>tio</i>; il grico <i>tio</i> viene direttamente dal greco.",
+      "en": "From Late Latin <i>thius</i>, from Greek <i>theîos</i>, “uncle”: a word first of the South, which according to the REW is gradually displacing <i>barba</i> in the North too, and it is the same as Spanish <i>tío</i> and Portuguese <i>tio</i>; Griko <i>tio</i> comes straight from Greek."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, thius",
+       "url": "https://en.wiktionary.org/wiki/thius#Latin"
+      },
+      {
+       "title": "Treccani, zio",
+       "url": "https://www.treccani.it/vocabolario/zio/"
+      },
+      {
+       "title": "REW 8709 thius",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      },
+      {
+       "title": "Rohlfs, VDS II, s.v. tio",
+       "url": "https://publikationen.badw.de/de/006209134"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "tío",
+       "url": "https://en.wiktionary.org/wiki/tío#Spanish"
+      },
+      {
+       "lang_it": "portoghese",
+       "lang_en": "Portuguese",
+       "form": "tio",
+       "url": "https://en.wiktionary.org/wiki/tio#Portuguese"
+      },
+      {
+       "lang_it": "catalano",
+       "lang_en": "Catalan",
+       "form": "tio",
+       "url": "https://en.wiktionary.org/wiki/tio#Catalan"
+      },
+      {
+       "lang_it": "greco",
+       "lang_en": "Greek",
+       "form": "θείος",
+       "url": "https://en.wiktionary.org/wiki/θείος#Greek"
+      }
+     ]
+    },
+    {
+     "id": "barba",
+     "label": {
+      "it": "barba",
+      "en": "barba"
+     },
+     "etymon": "lat. mediev. barbas",
+     "note": {
+      "it": "Il latino medievale <i>barba, barbas</i>, «zio», attestato nel 764 in un documento longobardo, forse dalla barba, «traslato infantile per “uomo anziano”» (Treccani; il REW lo dice anch’esso una parola della lingua dei bambini), mentre Rohlfs, per il grico <i>vavro</i>, pensa a un longobardo <i>*barbas</i>. Copre quasi tutto il Nord, dal Piemonte al Friuli, e i cimbri l’hanno preso dal veneto.",
+      "en": "Medieval Latin <i>barba, barbas</i>, “uncle”, found in a Lombard charter of 764, perhaps from the beard, as a “children’s transfer” of the word for an old man (Treccani; the REW too calls it a nursery word), while Rohlfs, for Griko <i>vavro</i>, thinks of a Lombardic <i>*barbas</i>. It covers almost the whole North, from Piedmont to Friuli, and the Cimbrians took it from Venetian."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, barbas",
+       "url": "https://en.wiktionary.org/wiki/barbas#Latin"
+      },
+      {
+       "title": "Treccani, barba²",
+       "url": "https://www.treccani.it/vocabolario/barba2/"
+      },
+      {
+       "title": "REW 944 barba",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      },
+      {
+       "title": "Rohlfs, VDS III, s.v. vavro",
+       "url": "https://publikationen.badw.de/de/000916000"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "romancio",
+       "lang_en": "Romansh",
+       "form": "barba",
+       "url": "https://en.wiktionary.org/wiki/barbas#Latin"
+      },
+      {
+       "lang_it": "dalmatico",
+       "lang_en": "Dalmatian",
+       "form": "buarba",
+       "url": "https://en.wiktionary.org/wiki/barbas#Latin"
+      },
+      {
+       "lang_it": "greco dell’Epiro",
+       "lang_en": "Epirote Greek",
+       "form": "μπάρμπας",
+       "url": "https://publikationen.badw.de/de/000916000"
+      }
+     ]
+    },
+    {
+     "id": "avunculus",
+     "label": {
+      "it": "vuònculo",
+      "en": "vuònculo"
+     },
+     "etymon": "lat. avunculus",
+     "note": {
+      "it": "Il latino <i>avunculus</i>, «zio per parte di madre», da cui il francese <i>oncle</i> e, dal francese, l’inglese <i>uncle</i>; in napoletano è una forma antica.",
+      "en": "Latin <i>avunculus</i>, “maternal uncle”, whence French <i>oncle</i> and, from French, English <i>uncle</i>; in Neapolitan it is an old form."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, avunculus",
+       "url": "https://en.wiktionary.org/wiki/avunculus#Latin"
+      },
+      {
+       "title": "CNRTL, oncle",
+       "url": "https://www.cnrtl.fr/etymologie/oncle"
+      },
+      {
+       "title": "REW 838 avunculus",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "francese",
+       "lang_en": "French",
+       "form": "oncle",
+       "url": "https://en.wiktionary.org/wiki/oncle#French"
+      },
+      {
+       "lang_it": "inglese",
+       "lang_en": "English",
+       "form": "uncle",
+       "url": "https://en.wiktionary.org/wiki/uncle#English"
+      },
+      {
+       "lang_it": "rumeno",
+       "lang_en": "Romanian",
+       "form": "unchi",
+       "url": "https://en.wiktionary.org/wiki/unchi#Romanian"
+      },
+      {
+       "lang_it": "catalano",
+       "lang_en": "Catalan",
+       "form": "oncle",
+       "url": "https://en.wiktionary.org/wiki/oncle#Catalan"
+      }
+     ]
+    },
+    {
+     "id": "dado",
+     "label": {
+      "it": "dàdo",
+      "en": "dàdo"
+     },
+     "etymon": "",
+     "note": {},
+     "sources": [],
+     "cognates": []
+    }
+   ],
+   "forms": {
+    "pms": [
+     {
+      "form": "barba",
+      "family": "barba",
+      "src": 61
+     }
+    ],
+    "lmo": [
+     {
+      "form": "barba",
+      "family": "barba",
+      "src": 37
+     }
+    ],
+    "lij": [
+     {
+      "form": "barba",
+      "family": "barba",
+      "src": 32
+     }
+    ],
+    "vec": [
+     {
+      "form": "barba",
+      "family": "barba",
+      "src": 82
+     },
+     {
+      "form": "barbàn",
+      "family": "barba",
+      "src": 83
+     }
+    ],
+    "fur": [
+     {
+      "form": "barbe",
+      "family": "barba",
+      "src": 21
+     }
+    ],
+    "lld": [
+     {
+      "form": "berba",
+      "family": "barba",
+      "src": 25
+     },
+     {
+      "form": "berba",
+      "family": "barba",
+      "src": "ald",
+      "where": "Badia, Gherdëina, Fascia",
+      "url": "https://www.ald.gwi.uni-muenchen.de/it/karte?nr=5&db=ald2"
+     }
+    ],
+    "cim": [
+     {
+      "form": "barba",
+      "family": "barba",
+      "src": 6,
+      "url": "https://en.wiktionary.org/wiki/barba#Cimbrian"
+     }
+    ],
+    "mhn": [
+     {
+      "form": "barba",
+      "family": "barba",
+      "src": "wk-mhn",
+      "url": "https://en.wiktionary.org/wiki/barba#M%C3%B2cheno"
+     }
+    ],
+    "eml": [
+     {
+      "form": "barba",
+      "family": "barba",
+      "src": "ferrari",
+      "where": "Bologna, «voce rimasta ai contadini»",
+      "url": "https://archive.org/details/vocabolariobolo02ferrgoog/page/n174/mode/1up"
+     },
+     {
+      "form": "zién",
+      "family": "thius",
+      "src": 16
+     },
+     {
+      "form": "dàdo",
+      "family": "dado",
+      "src": 16
+     }
+    ],
+    "cos": [
+     {
+      "form": "ziu",
+      "family": "thius",
+      "src": 13
+     }
+    ],
+    "srd": [
+     {
+      "form": "tziu",
+      "family": "thius",
+      "src": 72
+     },
+     {
+      "form": "ziu",
+      "family": "thius",
+      "src": 72
+     }
+    ],
+    "cit": [
+     {
+      "form": "zzio",
+      "family": "thius",
+      "src": 9,
+      "where": "Lazio",
+      "url": "https://it.wikisource.org/wiki/Pagina:Sonetti_romaneschi_IV.djvu/323"
+     }
+    ],
+    "mol": [
+     {
+      "form": "zijene",
+      "family": "thius",
+      "src": 44
+     }
+    ],
+    "nap": [
+     {
+      "form": "zizìo",
+      "family": "thius",
+      "src": 55
+     },
+     {
+      "form": "vuònculo",
+      "family": "avunculus",
+      "src": 60
+     }
+    ],
+    "apu": [
+     {
+      "form": "ziàno",
+      "family": "thius",
+      "src": "devincentiis",
+      "where": "Taranto",
+      "url": "https://archive.org/details/bub_gb_SrUYXFxbIlMC/page/n227"
+     },
+     {
+      "form": "źjane",
+      "family": "thius",
+      "src": "nittidivito",
+      "where": "Bari",
+      "url": "https://archive.org/details/NittiDiVitoDialettoDiBariPartePrima/page/n11"
+     },
+     {
+      "form": "zi",
+      "family": "thius",
+      "src": "rohlfs-vds-2",
+      "where": "Taranto"
+     }
+    ],
+    "alt": [
+     {
+      "form": "zəjenə",
+      "family": "thius",
+      "src": "petronella"
+     },
+     {
+      "form": "zəzì",
+      "family": "thius",
+      "src": "petronella"
+     }
+    ],
+    "sal": [
+     {
+      "form": "ziu",
+      "family": "thius",
+      "src": "rohlfs-vds-2"
+     }
+    ],
+    "cal": [
+     {
+      "form": "ziànu",
+      "family": "thius",
+      "src": [
+       4,
+       "rohlfs-cal-2"
+      ],
+      "url": "https://archive.org/details/ScerboDialettoCalabro/page/n167"
+     },
+     {
+      "form": "ziu",
+      "family": "thius",
+      "src": "rohlfs-cal-2"
+     },
+     {
+      "form": "zu",
+      "family": "thius",
+      "src": [
+       "rohlfs-cal-1",
+       "rohlfs-cal-2"
+      ]
+     }
+    ],
+    "scn": [
+     {
+      "form": "ziu",
+      "family": "thius",
+      "src": 76
+     },
+     {
+      "form": "zianu",
+      "family": "thius",
+      "src": [
+       74,
+       76
+      ]
+     }
+    ],
+    "grk": [
+     {
+      "form": "tio",
+      "family": "thius",
+      "src": [
+       23,
+       "morosi",
+       "rohlfs-vds-2"
+      ]
+     },
+     {
+      "form": "vavro",
+      "family": "barba",
+      "src": "rohlfs-vds-3",
+      "where": "Sternatia"
+     }
+    ],
+    "oci": [
+     {
+      "form": "oncle",
+      "family": "avunculus",
+      "src": "frwk-oc",
+      "where": "occitano standard",
+      "url": "https://fr.wiktionary.org/wiki/oncle"
+     }
+    ],
+    "abr": [
+     {
+      "form": "zije",
+      "family": "thius",
+      "src": "finamore",
+      "url": "https://archive.org/details/vocabolariodell03finagoog/page/n329"
+     },
+     {
+      "form": "zi'",
+      "family": "thius",
+      "src": "finamore",
+      "url": "https://archive.org/details/vocabolariodell03finagoog/page/n329",
+      "note": {
+       "it": "davanti al nome",
+       "en": "before a name"
+      }
+     }
+    ],
+    "luc": [
+     {
+      "form": "ziàn'",
+      "family": "thius",
+      "src": "mennonna-muro",
+      "where": "Muro Lucano"
+     },
+     {
+      "form": "ziané",
+      "family": "thius",
+      "src": "rizza",
+      "where": "Pignola"
+     }
+    ]
+   },
+   "gaps": {},
+   "ais": {
+    "map": 19,
+    "title": "IL LORO ZIO",
+    "url": "https://navigais-web.pd.istc.cnr.it/?map=19"
+   },
+   "also": [
+    "zia"
+   ]
+  },
+  {
+   "id": "padella",
+   "it": "padella",
+   "en": "frying pan",
+   "intro": {
+    "it": "Accanto a <i>padella</i>, dal latino <i>patella</i>, il Sud ha conservato il latino <i>sartago</i>, che vive anche nello spagnolo <i>sartén</i>: ad Altamura la padella è la <i>sartàscənə</i>. Il Veneto e il Friuli dicono <i>fersora</i>, «quella per friggere», e cimbro, mòcheno e ladino hanno il tedesco <i>Pfanne</i>.",
+    "en": "Besides <i>padella</i>, from Latin <i>patella</i>, the South has kept Latin <i>sartago</i>, which also lives on in Spanish <i>sartén</i>: in Altamura the frying pan is the <i>sartàscənə</i>. Veneto and Friuli say <i>fersora</i>, “the one for frying”, and Cimbrian, Mòcheno and Ladin have German <i>Pfanne</i>."
+   },
+   "families": [
+    {
+     "id": "patella",
+     "label": {
+      "it": "padella",
+      "en": "padella"
+     },
+     "etymon": "lat. patella",
+     "note": {
+      "it": "Dal latino <i>patella</i>, «piatto, padellina», diminutivo di <i>patina</i> o di <i>patera</i> (le fonti non concordano): è la parola del Nord, del Centro, della Sicilia e della Sardegna, ed è la stessa del francese <i>poêle</i> e della <i>paella</i> catalana e spagnola, che prende il nome dalla padella in cui si cuoce.",
+      "en": "From Latin <i>patella</i>, “dish, small pan”, a diminutive of <i>patina</i> or of <i>patera</i> (the sources disagree): it is the word of the North, the Center, Sicily and Sardinia, and the same as French <i>poêle</i> and Catalan and Spanish <i>paella</i>, named after the pan it is cooked in."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, patella",
+       "url": "https://en.wiktionary.org/wiki/patella#Latin"
+      },
+      {
+       "title": "Treccani, padella",
+       "url": "https://www.treccani.it/vocabolario/padella/"
+      },
+      {
+       "title": "REW 6286 patella",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "francese",
+       "lang_en": "French",
+       "form": "poêle",
+       "url": "https://en.wiktionary.org/wiki/poêle#French"
+      },
+      {
+       "lang_it": "catalano",
+       "lang_en": "Catalan",
+       "form": "paella",
+       "url": "https://en.wiktionary.org/wiki/paella#Catalan"
+      },
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "paella",
+       "url": "https://en.wiktionary.org/wiki/paella#Spanish"
+      },
+      {
+       "lang_it": "occitano",
+       "lang_en": "Occitan",
+       "form": "padena",
+       "url": "https://en.wiktionary.org/wiki/padena#Occitan"
+      },
+      {
+       "lang_it": "portoghese",
+       "lang_en": "Portuguese",
+       "form": "padela",
+       "url": "https://en.wiktionary.org/wiki/padela#Portuguese"
+      },
+      {
+       "lang_it": "gallese",
+       "lang_en": "Welsh",
+       "form": "padell",
+       "url": "https://en.wiktionary.org/wiki/padell#Welsh"
+      }
+     ]
+    },
+    {
+     "id": "sartago",
+     "label": {
+      "it": "sartagine",
+      "en": "sartagine"
+     },
+     "etymon": "lat. sartāgo, sartāginem",
+     "note": {
+      "it": "Dal latino <i>sartago, sartaginem</i>, «padella», di origine incerta: l’italiano l’ha perso, ma vive nel Sud (l’altamurano <i>sartàscənə</i>, il lucano <i>sartàscina</i>, il molisano <i>sartaina</i>, il calabrese e il siciliano <i>sartània</i>), in Sardegna e nel portoghese <i>sertã</i>.",
+      "en": "From Latin <i>sartago, sartaginem</i>, “frying pan”, of uncertain origin: Italian has lost it, but it lives in the South (Altamurano <i>sartàscənə</i>, Lucanian <i>sartàscina</i>, Molisan <i>sartaina</i>, Calabrian and Sicilian <i>sartània</i>), in Sardinia and in Portuguese <i>sertã</i>."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, sartago",
+       "url": "https://en.wiktionary.org/wiki/sartago#Latin"
+      },
+      {
+       "title": "REW 7613 sartāgo",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "spagnolo",
+       "lang_en": "Spanish",
+       "form": "sartén",
+       "url": "https://en.wiktionary.org/wiki/sartén#Spanish"
+      },
+      {
+       "lang_it": "portoghese",
+       "lang_en": "Portuguese",
+       "form": "sertã",
+       "url": "https://en.wiktionary.org/wiki/sertã#Portuguese"
+      },
+      {
+       "lang_it": "galiziano",
+       "lang_en": "Galician",
+       "form": "sartaña",
+       "url": "https://en.wiktionary.org/wiki/sartaña#Galician"
+      },
+      {
+       "lang_it": "occitano",
+       "lang_en": "Occitan",
+       "form": "sartan",
+       "url": "https://en.wiktionary.org/wiki/sartago#Latin"
+      },
+      {
+       "lang_it": "basco",
+       "lang_en": "Basque",
+       "form": "zartagin",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ]
+    },
+    {
+     "id": "frixoria",
+     "label": {
+      "it": "fersora",
+      "en": "fersora"
+     },
+     "etymon": "lat. tardo frīxōria",
+     "note": {
+      "it": "Dal latino tardo <i>frixoria</i>, plurale di <i>frixorium</i>, «arnese per friggere», da <i>frigere</i> «friggere»: in Veneto e in Friuli e, a macchia, nel Sud (Rohlfs vi riconduce il salentino <i>firsola</i>).",
+      "en": "From Late Latin <i>frixoria</i>, plural of <i>frixorium</i>, “tool for frying”, from <i>frigere</i>, “to fry”: in Veneto and Friuli and, here and there, in the South (Rohlfs derives Salentino <i>firsola</i> from it)."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, frixorium",
+       "url": "https://en.wiktionary.org/wiki/frixorium#Latin"
+      },
+      {
+       "title": "Wiktionary, fersorie",
+       "url": "https://en.wiktionary.org/wiki/fersorie#Friulian"
+      },
+      {
+       "title": "REW 3524 *frixōria",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      },
+      {
+       "title": "Rohlfs, VDS I, s.v. firsöla",
+       "url": "https://publikationen.badw.de/de/000915996"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "francese antico",
+       "lang_en": "Old French",
+       "form": "fressouoir",
+       "url": "https://en.wiktionary.org/wiki/frixorium#Latin"
+      },
+      {
+       "lang_it": "italiano",
+       "lang_en": "Italian",
+       "form": "friggere",
+       "url": "https://en.wiktionary.org/wiki/friggere#Italian",
+       "gloss": "«friggere» / “to fry”"
+      }
+     ]
+    },
+    {
+     "id": "pfanne",
+     "label": {
+      "it": "fana",
+      "en": "fana"
+     },
+     "etymon": "ted. Pfanne",
+     "note": {
+      "it": "Il cimbro, il mòcheno e il ladino hanno la parola tedesca <i>Pfanne</i>, la stessa dell’inglese <i>pan</i>; che venga a sua volta dal latino <i>patina</i>, e sia quindi parente lontana di <i>padella</i>, è l’ipotesi prevalente, ma il REW la respinge.",
+      "en": "Cimbrian, Mòcheno and Ladin have the German word <i>Pfanne</i>, the same as English <i>pan</i>; that it comes in turn from Latin <i>patina</i>, and so is a distant relative of <i>padella</i>, is the prevailing view, but the REW rejects it."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, fanna (cimbro)",
+       "url": "https://en.wiktionary.org/wiki/fanna#Cimbrian"
+      },
+      {
+       "title": "Wiktionary, Pfanne",
+       "url": "https://en.wiktionary.org/wiki/Pfanne#German"
+      },
+      {
+       "title": "Wiktionary, pan",
+       "url": "https://en.wiktionary.org/wiki/pan#English"
+      },
+      {
+       "title": "REW 6199 panna",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "tedesco",
+       "lang_en": "German",
+       "form": "Pfanne",
+       "url": "https://en.wiktionary.org/wiki/Pfanne#German"
+      },
+      {
+       "lang_it": "inglese",
+       "lang_en": "English",
+       "form": "pan",
+       "url": "https://en.wiktionary.org/wiki/pan#English"
+      },
+      {
+       "lang_it": "olandese",
+       "lang_en": "Dutch",
+       "form": "pan",
+       "url": "https://en.wiktionary.org/wiki/pan#Dutch"
+      },
+      {
+       "lang_it": "svedese",
+       "lang_en": "Swedish",
+       "form": "panna",
+       "url": "https://en.wiktionary.org/wiki/panna#Swedish"
+      }
+     ]
+    },
+    {
+     "id": "tegella",
+     "label": {
+      "it": "tiella",
+      "en": "tiella"
+     },
+     "etymon": "lat. *tēgella",
+     "note": {
+      "it": "Da un latino <i>*tegella</i>, diminutivo di <i>tegula</i> «tegola, coperchio», la stessa base di <i>teglia</i>: in napoletano è la padella, nel Salento e in Sicilia più spesso la teglia.",
+      "en": "From a Latin <i>*tegella</i>, a diminutive of <i>tegula</i>, “tile, lid”, the same base as Italian <i>teglia</i>: in Neapolitan it is the frying pan, in Salento and Sicily more often the baking dish."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, tiella",
+       "url": "https://en.wiktionary.org/wiki/tiella#Italian"
+      },
+      {
+       "title": "REW 8614 *tegella",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      },
+      {
+       "title": "Rohlfs, VDS II, s.v. taedda",
+       "url": "https://publikationen.badw.de/de/006209134"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "portoghese",
+       "lang_en": "Portuguese",
+       "form": "tigela",
+       "url": "https://en.wiktionary.org/wiki/tigela#Portuguese",
+       "gloss": "«ciotola» / “bowl”"
+      },
+      {
+       "lang_it": "francese",
+       "lang_en": "French",
+       "form": "tuile",
+       "url": "https://en.wiktionary.org/wiki/tuile#French",
+       "gloss": "da tegula / from tegula"
+      },
+      {
+       "lang_it": "tedesco",
+       "lang_en": "German",
+       "form": "Ziegel",
+       "url": "https://en.wiktionary.org/wiki/Ziegel#German",
+       "gloss": "da tegula / from tegula"
+      }
+     ]
+    },
+    {
+     "id": "teganon",
+     "label": {
+      "it": "tigàni",
+      "en": "tigàni"
+     },
+     "etymon": "gr. tēgánion",
+     "note": {
+      "it": "Dal greco <i>tēgánion</i>, diminutivo di <i>tḗganon</i> «padella» (Rohlfs), da cui viene anche l’italiano <i>tegame</i>: il grico del Salento, il greco di Calabria e il calabrese l’hanno per la padella.",
+      "en": "From Greek <i>tēgánion</i>, a diminutive of <i>tḗganon</i>, “frying pan” (Rohlfs), which is also the source of Italian <i>tegame</i>: Griko of Salento, the Greek of Calabria and Calabrian use it for the frying pan."
+     },
+     "sources": [
+      {
+       "title": "Wiktionary, τηγάνιον",
+       "url": "https://en.wiktionary.org/wiki/τηγάνιον#Ancient_Greek"
+      },
+      {
+       "title": "Wiktionary, tegame",
+       "url": "https://en.wiktionary.org/wiki/tegame#Italian"
+      },
+      {
+       "title": "REW 8613 tēganum",
+       "url": "https://archive.org/stream/romanischesetymo03meyeuoft/romanischesetymo03meyeuoft_djvu.txt"
+      },
+      {
+       "title": "Rohlfs, Tre Calabrie II, s.v. tigàni",
+       "url": "https://publikationen.badw.de/de/003762957"
+      },
+      {
+       "title": "Morosi (1870), s.v. tiàni",
+       "url": "https://archive.org/details/studisuidialett00morogoog/page/n161"
+      }
+     ],
+     "cognates": [
+      {
+       "lang_it": "greco",
+       "lang_en": "Greek",
+       "form": "τηγάνι",
+       "url": "https://en.wiktionary.org/wiki/τηγάνι#Greek"
+      },
+      {
+       "lang_it": "italiano",
+       "lang_en": "Italian",
+       "form": "tegame",
+       "url": "https://en.wiktionary.org/wiki/tegame#Italian"
+      },
+      {
+       "lang_it": "albanese",
+       "lang_en": "Albanian",
+       "form": "tigan",
+       "url": "https://en.wiktionary.org/wiki/tigan#Albanian"
+      },
+      {
+       "lang_it": "serbo-croato",
+       "lang_en": "Serbo-Croatian",
+       "form": "tìgānj",
+       "url": "https://en.wiktionary.org/wiki/tiganj#Serbo-Croatian"
+      }
+     ]
+    }
+   ],
+   "forms": {
+    "pms": [
+     {
+      "form": "padèla",
+      "family": "patella",
+      "src": 64
+     },
+     {
+      "form": "pèila",
+      "family": "patella",
+      "src": 62
+     }
+    ],
+    "lmo": [
+     {
+      "form": "padela",
+      "family": "patella",
+      "src": 35
+     },
+     {
+      "form": "padèlla",
+      "family": "patella",
+      "src": 37
+     }
+    ],
+    "lij": [
+     {
+      "form": "poêla",
+      "family": "patella",
+      "src": 32
+     },
+     {
+      "form": "paela",
+      "family": "patella",
+      "src": 32
+     }
+    ],
+    "vec": [
+     {
+      "form": "farsòra",
+      "family": "frixoria",
+      "src": 82
+     },
+     {
+      "form": "fersòra",
+      "family": "frixoria",
+      "src": 83
+     },
+     {
+      "form": "paèla",
+      "family": "patella",
+      "src": 83
+     }
+    ],
+    "fur": [
+     {
+      "form": "fersorie",
+      "family": "frixoria",
+      "src": 21
+     },
+     {
+      "form": "padiele",
+      "family": "patella",
+      "src": 21
+     }
+    ],
+    "lld": [
+     {
+      "form": "fana",
+      "family": "pfanne",
+      "src": [
+       25,
+       "ald"
+      ]
+     },
+     {
+      "form": "farsoira",
+      "family": "frixoria",
+      "src": "ald",
+      "where": "Anpezo",
+      "url": "https://www.ald.gwi.uni-muenchen.de/it/karte?nr=461&db=ald2"
+     }
+    ],
+    "cim": [
+     {
+      "form": "fanna",
+      "family": "pfanne",
+      "src": 6
+     },
+     {
+      "form": "fånn",
+      "family": "pfanne",
+      "src": 6
+     }
+    ],
+    "eml": [
+     {
+      "form": "padèlla",
+      "family": "patella",
+      "src": "ferrari",
+      "where": "Bologna",
+      "url": "https://archive.org/details/vocabolariobolo02ferrgoog/page/n465/mode/1up"
+     },
+     {
+      "form": "padella",
+      "family": "patella",
+      "src": "morri",
+      "where": "Romagna",
+      "url": "https://archive.org/details/vocabolarioromag00morruoft/page/n549/mode/1up"
+     },
+     {
+      "form": "padella",
+      "family": "patella",
+      "src": "foresti",
+      "where": "Piacenza",
+      "url": "https://archive.org/details/vocabolariopiac00foregoog/page/n243/mode/1up"
+     }
+    ],
+    "srd": [
+     {
+      "form": "padèdda",
+      "family": "patella",
+      "src": 72
+     },
+     {
+      "form": "sartàghine",
+      "family": "sartago",
+      "src": 73
+     }
+    ],
+    "cit": [
+     {
+      "form": "padella",
+      "family": "patella",
+      "src": 9,
+      "where": "Lazio",
+      "url": "https://it.wikisource.org/wiki/Pagina:Sonetti_romaneschi_II.djvu/98"
+     }
+    ],
+    "abr": [
+     {
+      "form": "ferzóre",
+      "family": "frixoria",
+      "src": "finamore",
+      "url": "https://archive.org/details/vocabolariodell03finagoog/page/n198"
+     },
+     {
+      "form": "sartàjine",
+      "family": "sartago",
+      "src": "finamore",
+      "url": "https://archive.org/details/vocabolariodell03finagoog/page/n272",
+      "note": {
+       "it": "voce «plebea» per Finamore",
+       "en": "a “plebeian” word for Finamore"
+      }
+     },
+     {
+      "form": "frissora",
+      "family": "frixoria",
+      "src": "pescarapost"
+     }
+    ],
+    "mol": [
+     {
+      "form": "sartaina",
+      "family": "sartago",
+      "src": 44
+     },
+     {
+      "form": "vissaura",
+      "family": "frixoria",
+      "src": 44,
+      "note": {
+       "it": "Finamore dà <i>vessaure</i> fra le varianti di <i>ferzóre</i>",
+       "en": "Finamore lists <i>vessaure</i> among the variants of <i>ferzóre</i>"
+      }
+     }
+    ],
+    "nap": [
+     {
+      "form": "tiella",
+      "family": "tegella",
+      "src": 45
+     },
+     {
+      "form": "sartanio",
+      "family": "sartago",
+      "src": 60
+     }
+    ],
+    "apu": [
+     {
+      "form": "frizzòla",
+      "family": "frixoria",
+      "src": "devincentiis",
+      "where": "Taranto",
+      "url": "https://archive.org/details/bub_gb_SrUYXFxbIlMC/page/n93"
+     }
+    ],
+    "alt": [
+     {
+      "form": "sartàscənə",
+      "family": "sartago",
+      "src": "petronella"
+     },
+     {
+      "form": "frəsolə",
+      "family": "frixoria",
+      "src": "petronella"
+     }
+    ],
+    "sal": [
+     {
+      "form": "firsola",
+      "family": "frixoria",
+      "src": [
+       69,
+       "rohlfs-vds-1"
+      ],
+      "where": "Brindisi"
+     },
+     {
+      "form": "patèlla",
+      "family": "patella",
+      "src": "rohlfs-vds-3"
+     },
+     {
+      "form": "taedda",
+      "family": "tegella",
+      "src": "rohlfs-vds-2"
+     }
+    ],
+    "luc": [
+     {
+      "form": "sartània",
+      "family": "sartago",
+      "src": "rohlfs-cal-2",
+      "where": "Lucania, punto P a"
+     },
+     {
+      "form": "padiéddu",
+      "family": "patella",
+      "src": "mennonna"
+     },
+     {
+      "form": "sartàscina",
+      "family": "sartago",
+      "src": "mennonna"
+     }
+    ],
+    "cal": [
+     {
+      "form": "fressùra",
+      "family": "frixoria",
+      "src": 4,
+      "url": "https://archive.org/details/ScerboDialettoCalabro/page/n102"
+     },
+     {
+      "form": "frissura",
+      "family": "frixoria",
+      "src": "rohlfs-cal-1",
+      "where": "Catanzaro"
+     },
+     {
+      "form": "sartània",
+      "family": "sartago",
+      "src": "rohlfs-cal-2",
+      "where": "Cosenza"
+     },
+     {
+      "form": "tiganu",
+      "family": "teganon",
+      "src": "rohlfs-cal-2"
+     },
+     {
+      "form": "padèlla",
+      "family": "patella",
+      "src": "rohlfs-cal-2"
+     }
+    ],
+    "scn": [
+     {
+      "form": "padedda",
+      "family": "patella",
+      "src": [
+       76,
+       80
+      ]
+     },
+     {
+      "form": "sartànija",
+      "family": "sartago",
+      "src": 80
+     },
+     {
+      "form": "sartàina",
+      "family": "sartago",
+      "src": "traina",
+      "url": "https://it.wikisource.org/wiki/Nuovo_vocabolario_siciliano-italiano/SA"
+     },
+     {
+      "form": "tiedda",
+      "family": "tegella",
+      "src": 79
+     }
+    ],
+    "grk": [
+     {
+      "form": "tiàni",
+      "family": "teganon",
+      "src": "morosi",
+      "url": "https://archive.org/details/studisuidialett00morogoog/page/n161"
+     },
+     {
+      "form": "tigàni",
+      "family": "teganon",
+      "src": "rohlfs-cal-2",
+      "where": "Bova"
+     }
+    ],
+    "mhn": [
+     {
+      "form": "pfònn",
+      "family": "pfanne",
+      "src": "wk-mhn",
+      "url": "https://en.wiktionary.org/wiki/pf%C3%B2nn"
+     }
+    ],
+    "cos": [
+     {
+      "form": "padella",
+      "family": "patella",
+      "src": "infcor",
+      "url": "https://adecec.net/infcor/index.php?shared-word=54475"
+     },
+     {
+      "form": "frissoghja",
+      "family": "frixoria",
+      "src": "infcor",
+      "url": "https://adecec.net/infcor/index.php?shared-word=18419"
+     }
+    ],
+    "oci": [
+     {
+      "form": "padèla",
+      "family": "patella",
+      "src": "frwk-oc",
+      "where": "occitano standard",
+      "url": "https://fr.wiktionary.org/wiki/pad%C3%A8la"
+     },
+     {
+      "form": "sartan",
+      "family": "sartago",
+      "src": "frwk-oc",
+      "where": "occitano standard",
+      "url": "https://fr.wiktionary.org/wiki/sartan"
+     }
+    ]
+   },
+   "gaps": {},
+   "ais": {
+    "map": 961,
+    "title": "LA PADELLA",
+    "url": "https://navigais-web.pd.istc.cnr.it/?map=961"
+   },
+   "also": [
+    "tegame",
+    "sartagine",
+    "frying pan",
+    "skillet"
+   ]
+  }
+ ]
+}

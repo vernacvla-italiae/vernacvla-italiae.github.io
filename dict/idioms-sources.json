@@ -3,6 +3,7 @@
 "Proverbi gravinesi": "https://it.wikiquote.org/wiki/Proverbi_gravinesi",
 "Proverbi pugliesi": "https://it.wikiquote.org/wiki/Proverbi_pugliesi",
 "Proverbi tarantini": "https://it.wikiquote.org/wiki/Proverbi_tarantini",
+"Modi di dire tarantini": "https://it.wikiquote.org/wiki/Modi_di_dire_tarantini",
 "Proverbi calabresi": "https://it.wikiquote.org/wiki/Proverbi_calabresi",
 "Proverbi catanzaresi": "https://it.wikiquote.org/wiki/Proverbi_catanzaresi",
 "Proverbi filadelfiesi": "https://it.wikiquote.org/wiki/Proverbi_filadelfiesi",
@@ -54,5 +55,48 @@
 "Proverbi sardi": "https://it.wikiquote.org/wiki/Proverbi_sardi",
 "Proverbi bisiachi": "https://it.wikiquote.org/wiki/Proverbi_bisiachi",
 "Proverbi istriani": "https://it.wikiquote.org/wiki/Proverbi_istriani",
-"Proverbi veneti": "https://it.wikiquote.org/wiki/Proverbi_veneti"
+"Proverbi veneti": "https://it.wikiquote.org/wiki/Proverbi_veneti",
+"pitre": {
+"c": "G. Pitrè, Proverbi siciliani raccolti e confrontati con quelli degli altri dialetti d'Italia, Palermo 1880",
+"u": [
+"https://archive.org/details/afm3499.0008.001.umich.edu",
+"https://archive.org/details/afm3499.0009.001.umich.edu",
+"https://archive.org/details/afm3499.0010.001.umich.edu",
+"https://archive.org/details/afm3499.0011.001.umich.edu"
+],
+"n": "p",
+"l": "pd"
+},
+"duringsfeld": {
+"c": "I. e O. von Reinsberg-Düringsfeld, Sprichwörter der germanischen und romanischen Sprachen, Leipzig 1872-1875",
+"u": [
+"https://archive.org/details/sprichwrterder01druoft",
+"https://archive.org/details/sprichwrterder02dr"
+],
+"n": "no",
+"l": "pd"
+},
+"frisoni": {
+"c": "G. Frisoni, Dizionario moderno genovese-italiano, Genova 1910, Mille proverbi liguri",
+"u": [
+"https://archive.org/details/Dizionario-moderno-genovese-italiano-e-italiano-genovese-Arricchito-di-una-raccol-PHAIDRA_o_78919"
+],
+"l": "pd"
+},
+"ostermann": {
+"c": "V. Ostermann, Proverbi friulani, Udine 1876",
+"u": [
+"https://archive.org/details/OstermannProverbiFriulani"
+],
+"n": "p",
+"l": "pd"
+},
+"tiraboschi": {
+"c": "A. Tiraboschi, Raccolta di proverbi bergamaschi, Bergamo 1875",
+"u": [
+"https://it.wikisource.org/wiki/Pagina:Raccolta_di_proverbi_bergamaschi.djvu/"
+],
+"n": "p",
+"l": "CC BY-SA 4.0 (Wikisource)"
+}
 }
