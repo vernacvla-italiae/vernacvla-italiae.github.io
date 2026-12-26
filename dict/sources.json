@@ -276,6 +276,12 @@
   "dir": "lombardo/gambini-pavese"
  },
  {
+  "title": "lmo.wiktionary, Lombard words with their Italian or English equivalent",
+  "url": "https://dumps.wikimedia.org/lmowiktionary/latest/lmowiktionary-latest-pages-articles.xml.bz2",
+  "license": "CC BY-SA 4.0",
+  "dir": "lombardo/lmowiktionary"
+ },
+ {
   "title": "Manfredi, Dizionario pavese-italiano coll'aggiunta delle frasi più comuni (1874)",
   "url": "https://archive.org/details/dizionariopaves01manfgoog",
   "license": "public domain",
