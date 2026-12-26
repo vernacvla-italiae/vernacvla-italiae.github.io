@@ -387,7 +387,7 @@
       fs0.forEach(function (f) { if (seen.indexOf(f[1]) < 0) seen.push(f[1]); });
       var txt = fs0[0][1] + (fs0[0][2] ? '*' : '') + (seen.length > 1 ? '…' : '');
       probe.textContent = txt;
-      items.push({ v: v, w: w, p: p, mine: mine, txt: txt, w: probe.getComputedTextLength() || txt.length * fs * .6 });
+      items.push({ v: v, w: w, p: p, mine: mine, txt: txt, len: probe.getComputedTextLength() || txt.length * fs * .6 });
     });
     // the box of a line of text, from its top to its bottom, and the distance from its top to the baseline
     probe.textContent = 'Àg'; var tb = probe.getBBox(), th = tb.height || fs * 1.2, top = tb.height ? -tb.y : fs * .9;
@@ -402,9 +402,9 @@
       table(G.own, G.W, G.H, on, mineT);
       for (a = 0; a < 360; a += 15) for (r = 5; r <= 90; r += r < 20 ? 3 : 6) {
         var ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180), ex = it.p[0] + r * ca, ey = it.p[1] + r * sa;
-        var x = ca > .35 ? ex + gap : ca < -.35 ? ex - gap - it.w : ex - it.w / 2;
+        var x = ca > .35 ? ex + gap : ca < -.35 ? ex - gap - it.len : ex - it.len / 2;
         var y = sa > .35 ? ey + gap : sa < -.35 ? ey - gap - th : ey - th / 2;
-        var R = [x - 1.2, y - .4, it.w + 2.4, th + .8];
+        var R = [x - 1.2, y - .4, it.len + 2.4, th + .8];
         if (R[0] < PHONE[0] + 1 || R[1] < PHONE[1] + 1 || R[0] + R[2] > PHONE[0] + PHONE[2] - 1 || R[1] + R[3] > PHONE[1] + PHONE[3] - 1) continue;
         var cost = 4 * Math.abs(sa), ok = true, u, q, o, ci = [], cj = [];
         // the cells the label covers: the columns and rows met in steps of a cell from its corner

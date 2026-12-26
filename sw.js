@@ -11,7 +11,7 @@
    the forms, on Wikimedia Commons, are not kept, so that the cache does not grow with every one listened to.
    Bump V when the code of How to say it or the shape of its data change: the caches of the old version are
    then deleted. */
-var V = '5', SHELL = 'shell-' + V, RUN = 'run-' + V;
+var V = '6', SHELL = 'shell-' + V, RUN = 'run-' + V;
 var PRE = ['./', 'come-si-dice/csd.js', 'come-si-dice/meta.json', 'come-si-dice/map.svg', 'come-si-dice/rand.json',
            'come-si-dice/d/pa.json', 'come-si-dice/q/pa.json', 'logo/mark.svg', 'logo/icon-192.png', 'manifest.webmanifest'];
 // the files that go together with the page and the code: from the network first

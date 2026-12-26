@@ -249,6 +249,8 @@ def base_map():
     svg = re.search(r'<svg class="map".*?</svg>', index, re.S).group(0)
     svg = re.sub(r' class="d\d"', "", svg)
     svg = re.sub(r"<circle class=\"dot\"", "<circle", svg)
+    # the hatching of the regions with no form (.gap) has its own id, so that it is not a second "vhatch" on the page
+    svg = svg.replace('<pattern id="vhatch"', '<pattern id="hatch"', 1)
     dots = "".join(f'<circle data-v="{v}" cx="{x}" cy="{y}" r="5"><title>{t}</title></circle>' for v, (x, y, t) in DOTS.items())
     # Corsica, drawn in the map of index.html too, is moved first (or drawn from CORSICA if missing)
     m = re.search(r'<path data-v="cos"[^>]*?d="([^"]+)"[^>]*/>', svg)
