@@ -318,17 +318,20 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 .vtab { grid-column: 1; }
 .vcard { grid-column: 1; }
 /* the card beside the map, in sight while the table scrolls, only on a screen tall enough to read a good part of it;
-   a fade at its foot says that it goes on */
+   it never scrolls by itself: what does not fit is cut with a fade at its foot, and a button opens the card whole */
 @media (min-width: 64rem) and (min-height: 50rem) {
   .varieties { grid-template-columns: minmax(0, 1fr) 18rem; }
   .vside { display: flex; flex-direction: column; grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--navh) + var(--f8));
     max-height: calc(100vh - var(--navh) - var(--f13)); padding: 3px; }
   .vside .varmap { position: static; flex: none; }
   .vside .varmap .map { max-height: 40vh; }
-  .vside .vcard { margin: var(--f13) 0 0; overflow-y: auto; scrollbar-width: thin; min-height: 8rem; }
+  .vside .vcard { margin: var(--f13) 0 0; overflow: hidden; min-height: 8rem; flex: 0 1 auto; }
+  .vside.open { position: static; max-height: none; } .vside.open .vcard { overflow: visible; flex: none; }
   .vside .vcard dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .vside .vcard dd { margin-bottom: var(--f8); }
   .vside .vcard.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5rem), transparent); }
 }
+.vexp { display: none; margin: var(--f5) 0 0; align-self: flex-start; font-family: var(--mono); font-size: var(--s-075); color: var(--accent); background: none; border: 0; border-bottom: 1px solid currentColor; padding: var(--f5) 0; min-height: 24px; cursor: pointer; }
+.vexp.on { display: block; }
 .varieties td .vn { display: block; font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); }
 .varieties td.who a.join { color: var(--ink-faint); border-bottom-color: transparent; }
 .varieties td.who a.join:hover, .varieties td.who a.join:focus-visible { color: var(--link); border-bottom-color: var(--link); }
@@ -1939,14 +1942,26 @@ document.addEventListener('click', function (e) {
     if (window.vtr) window.vtr(card);
     more();
   }
-  // the card beside the map scrolls by itself (the CSS above): faded at its foot while there is more to read
-  var beside = matchMedia('(min-width: 64rem) and (min-height: 50rem)');
-  function more() { card.classList.toggle('more', beside.matches && card.scrollTop + card.clientHeight < card.scrollHeight - 4); }
-  card.addEventListener('scroll', more, { passive: true });
+  // the card beside the map is cut where the screen ends (the CSS above), faded at its foot while there is more to
+  // read, with a button that opens it whole (the side then scrolls with the page) and closes it again
+  var beside = matchMedia('(min-width: 64rem) and (min-height: 50rem)'), side = card.parentNode;
+  var exp = document.createElement('button'); exp.type = 'button'; exp.className = 'vexp'; side.appendChild(exp);
+  function more() {
+    var open = side.classList.contains('open'), cut = beside.matches && !open && card.clientHeight < card.scrollHeight - 4;
+    card.classList.toggle('more', cut);
+    exp.classList.toggle('on', beside.matches && (cut || open));
+    exp.setAttribute('aria-expanded', open ? 'true' : 'false');
+    exp.innerHTML = open ? L('show less ↑', 'mostra meno ↑') : L('show all ↓', 'mostra tutto ↓');
+    if (window.vtr) window.vtr(exp);
+  }
+  exp.addEventListener('click', function () {
+    side.classList.toggle('open'); more();
+    if (!side.classList.contains('open')) side.scrollIntoView({ block: 'nearest' });
+  });
   beside.addEventListener('change', more);
   addEventListener('resize', more);
   function chosen(v) {
-    show(v); window.pickVariety(v); card.scrollTop = 0;
+    side.classList.remove('open'); show(v); window.pickVariety(v);
     // beside the table the card is always in sight; above or below it, it is brought into view
     if (!beside.matches) card.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
