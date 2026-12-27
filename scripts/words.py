@@ -33,7 +33,7 @@ import autowords
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "come-si-dice"
-MAIL = "donato.meoli@outlook.com"
+MAIL = "vernacvla-italiae@googlegroups.com"
 
 # code: page of the variety, Italian name, English name (as in scripts/pages.py), and where its form is
 # written on the map: the point it refers to and the place of the label (x, y, text-anchor)
