@@ -56,6 +56,8 @@
  "prima": "denant",
  "dopo": "do",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ mëssera da 0 a 100 tan da vera che la traduziun é dlungia chëra de referimënt; denant y do él NLLB-200 3.3B sön nosc test, zënza y cun l'adatamënt a dötes les variétés, cuntan ma les frases dl test che n'á nia la frasa taliana o ingleza ti dac de alenamënt de degöna varieté; n é le numer de chëstes frases, y  segna na direziun che n'á manco co 50",
+ "mostra meno ↑": "mostra demanco ↑",
+ "mostra tutto ↓": "Mostra döt ↓",
  "una parola in italiano, in inglese o in dialetto": "na parora por talian, por inglesc o por dialet",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "T'es offline: chësta parora n'é nia ciamó memorisada söl aparat",
  "scrivi o incolla un testo": "Scrí o taia sö n test",

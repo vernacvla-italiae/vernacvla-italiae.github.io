@@ -45,6 +45,8 @@
  "prima": "primə",
  "dopo": "doppə",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ mesurə da 0 a 100 quandə 'a traduzione jè vicine a cheddə de referimendə; prima e doppə sò NLLB-200 3.3B sus a 'u test nuèstrə, senza e cu l'adattamendə a tuttə le varietà, cuntanne sulamende le frasce d'u test ca 'a frasce italiane o 'nglese non g'è jndr'à le date de addestramendə de nisciuna varietà; n jè 'u numere de ste frasce, e  signe 'na direzzione ca ne tène mene de 50",
+ "mostra meno ↑": "fà vedè mene ↑",
+ "mostra tutto ↓": "'ndruche tutte ↓",
  "una parola in italiano, in inglese o in dialetto": "na parolə jndr'à l'italianə, jndr'à l'ingləsitə o jndr'à lu dialettə",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Ste offline: sta parole non g'è angore reggistrate sus a 'u dispositive",
  "scrivi o incolla un testo": "scrivə o 'ngolle 'nu teste",

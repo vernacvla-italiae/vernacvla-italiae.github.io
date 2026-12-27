@@ -32,6 +32,8 @@
  "Valle d'Aosta e valli del Piemonte occidentale": "Val d'Aosta e valadas del Piemont occidental",
  "frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara": "frases o vòts de la varietat amb lor traduccion en italian o en anglés, d'ont lo modèl apren",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ mesura de 0 a 100 quant la traduccion es vesina a aquela de referéncia; abans e après son NLLB-200 3.3B sus nòstre test, sens e amb l'adaptacion a totas las varietats, contant solament las frasas del test que la frasa italiana o anglesa es pas dins las donadas de formacion de cap de varietat; n es lo nombre d'aquestas frasas, e  marca una direccion que n'a mens de 50",
+ "mostra meno ↑": "Mostrar mens ↑",
+ "mostra tutto ↓": "mostrar tot ↓",
  "una parola in italiano, in inglese o in dialetto": "un mot en italian, en anglés o en dialècte",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Sètz desconectat: aqueste mot es pas encara enregistrat sus l'aparelh",
  "scrivi o incolla un testo": "Escriure o apondre un tèxte",

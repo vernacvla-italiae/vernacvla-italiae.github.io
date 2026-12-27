@@ -60,6 +60,8 @@
  "prima": "prima",
  "dopo": "doppu",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ misura da 0 a 100 quantu la traduzzioni è vicinu a chidda di rifirimentu; prima e doppu sunnu NLLB-200 3.3B supra lu nostru test, senza e cu l'adattamentu a tutti li varietà, cuntannu sulu li frasi dû test la cui frasi taliana o ngrisi nun è ntê dati di addestramentu di nudda varietà; n è lu nùmmaru di sti frasi, e  signa na dirizzioni ca n'havi cchiù picca di 50",
+ "mostra meno ↑": "ammustra menu ↑",
+ "mostra tutto ↓": "ammustra tuttu ↓",
  "una parola in italiano, in inglese o in dialetto": "na palora 'n talianu, 'n ngrisi o 'n dialettu",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Tu sì offline: sta palora nun è ancora sarvata ntô dispusitivu",
  "scrivi o incolla un testo": "scrivi o incolla nu testu",

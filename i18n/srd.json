@@ -59,6 +59,8 @@
  "crediti": "crèditos",
  "prima": "in antis",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ mesurat dae 0 a 100 cantu sa tradutzione est acurtzu a cussa de riferimentu; in antis e a pustis sunt NLLB-200 3.3B in su test nostru, sena e cun s'adatamentu a totu sas variedades, contende petzi sas frases de su test chi sa frasa italiana o inglesa no est in sos datos de addestramentu de peruna variedade; n est su nùmeru de custas frases, e  signat una diretzione chi nd'at prus pagu de 50",
+ "mostra meno ↑": "ammustra prus pagu ↑",
+ "mostra tutto ↓": "ammustra totu ↓",
  "una parola in italiano, in inglese o in dialetto": "Una paràula in italianu, in inglesu o in dialetu",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Ses offline: custa paràula no est galu sarvada in su dispositivu",
  "scrivi o incolla un testo": "iscrìere o incollare unu testu",

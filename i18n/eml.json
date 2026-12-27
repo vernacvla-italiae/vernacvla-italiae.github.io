@@ -49,6 +49,8 @@
  "leggi": "léz",
  "dopo": "dòp",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ al misûra dal 0 al 100 quant la tradusiòun l'é višina a chèla 'd riferimèint; prima e dòp l'è NLLB-200 3.3B söl nòst test, sénsa e cun l'adatamèint a töte le varietà, cuntènd sôl le frasi dal test che la frasi italiàna o ingléza l'è mìa 'n d'i dàti ed alenamèint ed gnînta varietà; n l'è al nùmer ed ste frasi, e  al sègna 'na diresiòun ch'la n'à mìa ed 50",
+ "mostra meno ↑": "fà vèder ménga ↑",
+ "mostra tutto ↓": "Fêr vèder tòt ↓",
  "una parola in italiano, in inglese o in dialetto": "Una parola in italian, in inglès o in dialèt",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "T'ê offline: cla paròla ché l'é mìa ancóra salvâda söl dispositîf",
  "scrivi o incolla un testo": "Scrîver o inculêr un tèst",

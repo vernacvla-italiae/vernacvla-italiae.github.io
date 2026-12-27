@@ -49,6 +49,8 @@
  "crediti": "crèdite",
  "leggi": "lègge",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ misura da 0 a 100 quant'a traduzione è vicine a chella de referimende; prima e doppe sò NLLB-200 3.3B sopr'a test nuoste, senza e cu l'adattamende a tutte le varietà, cuntanne sulamende le frase d'u test ca 'a frase taliane o 'nglese non g'è jndr'à date de addestramende de nisciuna varietà; n è 'u numere de ste frase, e  segna 'na direzione ca ne tène cchiù picche de 50",
+ "mostra meno ↑": "fà vedè cchiù picca ↑",
+ "mostra tutto ↓": "Fà vedè tutte ↓",
  "una parola in italiano, in inglese o in dialetto": "Na paròula in taliànu, in ngrisi o in dialettu",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Tu si offline: sta parola nun è ancora reggistrata a 'u dispositive",
  "scrivi o incolla un testo": "Scrìve o 'ngulle nu teste",

@@ -57,6 +57,8 @@
  "prima": "prime",
  "dopo": "daspò",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ al misure di 0 a 100 cuant che la traduzion e je dongje di chê di riferiment; prime e dopo a son NLLB-200 3.3B sul nestri test, cence e cun adatament a dutis lis varietâts, contant dome lis frasis dal test la cui frase taliane o inglês no je tai dâts di alenament di nissune varietât; n al è il numar di chestis frasis, e  al segne une direzion che e à mancul di 50",
+ "mostra meno ↑": "mostre mancul ↑",
+ "mostra tutto ↓": "mostre dut ↓",
  "una parola in italiano, in inglese o in dialetto": "une peraule par talian, par inglês o par dialet",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Tu sês fûr rêt: cheste peraule no je ancjemò salvade sul dispositîf",
  "scrivi o incolla un testo": "scrivi o incolâ un test",

@@ -52,6 +52,8 @@
  "frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara": "frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara",
  "prima": "prima",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ el misura de 0 a 100 quant la traduzzion l'è visin a quella de riferiment; prima e dopu hinn NLLB-200 3.3B in del noster test, senza e con l'adattament a tute i varietà, contand domà i fras del test la cui fras italiana o inglese l'è minga in di dati de addestramento de nissuna varietà; n l'è el numer de ste fras chì, e  segna una direzzion che gh'ha meno de 50",
+ "mostra meno ↑": "mostra meno ↑",
+ "mostra tutto ↓": "mostra tut ↓",
  "una parola in italiano, in inglese o in dialetto": "una parolla in italian, in ingles o in dialett",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Te see offline: questa parolla chì l'è minga anmò salvada in del dispositiv",
  "scrivi o incolla un testo": "scriv o taca un test",

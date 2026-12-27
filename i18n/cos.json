@@ -55,6 +55,8 @@
  "prima": "prima",
  "dopo": "dopu",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ misura da 0 à 100 quantu a traduzzione hè vicina à quella di riferimentu; prima è dopu sò NLLB-200 3.3B nantu à a nostra prova, senza è cun l'adattamentu à tutte e varietà, cuntendu solu e frasi di a prova chì a frasi italiana o inglese ùn hè micca in i dati d'addestramentu di nisuna varietà; n hè u numeru di ste frasi, è  signa una direzzione chì ne hà menu di 50",
+ "mostra meno ↑": "Musthra menu ↑",
+ "mostra tutto ↓": "affissà tuttu ↓",
  "una parola in italiano, in inglese o in dialetto": "una parolla in talianu, in inglese o in dialettu",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Site offline: sta parolla ùn hè ancu arregistrata nant'à u vostru apparechju",
  "scrivi o incolla un testo": "scriviri o incullà un testu",

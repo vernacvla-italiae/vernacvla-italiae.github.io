@@ -41,6 +41,8 @@
  "coppie": "coppie",
  "frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara": "frasce o vôsce d'a varietà cu 'a traduzione lore jndr'à 'u taliane o jndr'à 'u 'nglese, da 'u quale 'u modelle 'mbare",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ mesure da 0 a 100 quande 'a traduzione jè vicine a chella de referimende; apprime e apprisse sò NLLB-200 3.3B sus a 'u teste nuèstre, sine e cu l'adattamende a tutte le varietà, conde sulamende le frase d'u teste ca 'a frase taliane o 'nglese non g'è jndr'à date de addestramende de nisciuna varietà; n jè 'u numere de ste frase, e  signe 'na direzione ca ne tène mene de 50",
+ "mostra meno ↑": "'ndruche mene ↑",
+ "mostra tutto ↓": "'ndruche tutte ↓",
  "una parola in italiano, in inglese o in dialetto": "'na paròule 'n italiàne, 'nglese o 'n dialètte",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Tu ste offline: sta parole non g'è angore reggistrate sus a 'u dispositive",
  "scrivi o incolla un testo": "scrive o 'ngolle 'nu teste",

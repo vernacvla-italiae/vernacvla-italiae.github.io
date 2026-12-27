@@ -41,6 +41,8 @@
  "Valle d'Aosta e valli del Piemonte occidentale": "Valle d'Aosta e valli d'u Piemonte occidentale",
  "frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara": "fràzze o vóce d'a varietà chə la traduzione lorə 'n taliàne o 'n'inglese, da che 'u mudeàle 'mpara",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "chrF++ misura da 0 a 100 quante 'a traduzione è vicina a chella de referimende; prime e doppe sò NLLB-200 3.3B sopr'a teste nuoste, senza e cu l'adattamende a tutte le varietà, cuntanne sulamende le frase d'u teste ca 'a frase taliane o 'nglese non g'è jndr'à date de addestramende de nisciuna varietà; n è 'u numere de ste frase, e  segna 'na direzione ca ne tène menu de 50",
+ "mostra meno ↑": "fà vedè mene ↑",
+ "mostra tutto ↓": "fà vedè tutte ↓",
  "una parola in italiano, in inglese o in dialetto": "na parólə mbəllàunə, mbəllàunə",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Tu ste offline: sta parole non g'è ancora reggistrate sus a 'u dispositive",
  "scrivi o incolla un testo": "scrìve o 'ngulle 'nu teste",

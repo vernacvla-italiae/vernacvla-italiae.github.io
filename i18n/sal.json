@@ -51,6 +51,8 @@
  "crediti": "crèditi",
  "dopo": "doppu",
  "chrF++ misura da 0 a 100 quanto la traduzione è vicina a quella di riferimento; prima e dopo sono NLLB-200 3.3B sul nostro test, senza e con l'adattamento a tutte le varietà, contando solo le frasi del test la cui frase italiana o inglese non è nei dati di addestramento di nessuna varietà; n è il numero di queste frasi, e — segna una direzione che ne ha meno di 50": "lu chrF++ misura da 0 a 100 quantu la traduzione è vicina a chedda de riferimentu; prima e doppu sunnu NLLB-200 3.3B supra lu nostru test, senza e cu l'adattamentu a tutte le varietà, cuntannu sulu le frasi du test la cui frasi taliana o ngrisa non è ntra li dati de addestramentu de nisciuna varietà; n è lu nummuru de ste frasi, e  segna na direzzione ca ne tene menu de 50",
+ "mostra meno ↑": "mmustra menu ↑",
+ "mostra tutto ↓": "fa vedè tutte ↓",
  "una parola in italiano, in inglese o in dialetto": "na parola in talianu, in ngrisi o in dialettu",
  "Sei offline: questa parola non è ancora salvata sul dispositivo": "Sì offline: sta parola nun è ancora sarvata a lu dispusitivu",
  "scrivi o incolla un testo": "scrìviri o 'ncullari nu testu",
