@@ -109,6 +109,7 @@ h1 .wordmark { display: block; width: min(100%, 26rem); height: auto; }
 .mottos figcaption { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); letter-spacing: .01em; margin-top: var(--f3); }
 .mottos figcaption i { font-family: var(--serif); font-size: var(--s-05); }
 @media (max-width: 30rem) { .mottos { margin: var(--f13) 0; gap: var(--f8); } .mottos figure { font-size: var(--s-05); max-width: none; } .mottos figure + figure { text-align: left; } }
+.mottos.below { margin: var(--f21) 0; }   /* on phones, under the translator (moved by the script at the end) */
 .standfirst { margin: 0 0 var(--f34); max-width: 33em; font-size: var(--s025); color: var(--ink-soft); font-weight: 300; }
 @media (max-width: 30rem) { .page { padding-top: calc(var(--f13) + 2.6rem); } .lang { top: var(--f13); } h1 .wordmark { width: min(100%, 18rem); } .standfirst { font-size: var(--s0); margin-bottom: var(--f13); } .mt { margin-bottom: var(--f13); } h1 { margin-bottom: var(--f5); } #translate { padding-top: var(--f13); } }
 section { border-top: 1px solid var(--rule); padding: var(--f21) 0 var(--f5); }
@@ -2067,6 +2068,19 @@ document.addEventListener('click', function (e) {
       if (sw.controller) send(); else sw.addEventListener('controllerchange', send);
     }).catch(function () {});
   });
+})();
+</script>
+<script>
+// on phones the epigraphs go under the translator, so that the box to translate stays on the first screen
+(function () {
+  var m = document.querySelector('.mottos'), home = m && m.nextElementSibling, tr = document.getElementById('translate');
+  if (!m || !home || !tr) return;
+  var q = matchMedia('(max-width: 30rem)');
+  function place() {
+    if (q.matches) { if (m.previousElementSibling !== tr) tr.after(m); m.classList.add('below'); }
+    else if (m.nextElementSibling !== home) { home.before(m); m.classList.remove('below'); }
+  }
+  place(); q.addEventListener('change', place);
 })();
 </script>
 </body>
