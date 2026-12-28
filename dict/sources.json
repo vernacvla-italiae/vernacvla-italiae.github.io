@@ -180,6 +180,18 @@
   "dir": "comuni/caccia-campanelli-cit"
  },
  {
+  "title": "Crocioni, Il dialetto di Arcevia (Ancona) (1906): forms of basic Italian concepts (cit)",
+  "url": "https://archive.org/details/ildialettodiarce00crocuoft/page/n72/mode/1up",
+  "license": "public domain",
+  "dir": "comuni/caccia-crocioni-cit"
+ },
+ {
+  "title": "en.wiktionary, cortello: forms of basic Italian concepts (cit)",
+  "url": "https://en.wiktionary.org/wiki/cortello",
+  "license": "CC BY-SA 4.0",
+  "dir": "comuni/caccia-en-wiktionary-cit"
+ },
+ {
   "title": "it.wikipedia (2 parts): forms of basic Italian concepts (cit)",
   "url": "https://it.wikipedia.org/wiki/Dialetti_marchigiani",
   "license": "CC BY-SA 4.0",
@@ -238,6 +250,12 @@
   "url": "https://www.adecec.net/infcor/index.php",
   "license": "permission of the holder",
   "dir": "corso/caccia-infcor-cos"
+ },
+ {
+  "title": "Wiktionary (English edition), via kaikki.org extraction, entry 'sdighjunu': forms of basic Italian concepts (cos)",
+  "url": "https://en.wiktionary.org/wiki/sdighjunu",
+  "license": "CC BY-SA 4.0",
+  "dir": "corso/caccia-wiktionary-cos"
  },
  {
   "title": "Corsican Wiktionary (co.wiktionary.org): headwords with their Italian, English and French translations",
@@ -406,6 +424,12 @@
   "url": "https://www.lfsag.unito.it/ark/calimera_ali.html",
   "license": "permission of the holder",
   "dir": "griko/caccia-lfsag-grk"
+ },
+ {
+  "title": "S. Tommasi, Katalisti o kosmo (Ghetonia 1996), vocabolario griko, as printed on the Castrignano dei Greci site: forms of basic Italian concepts (grk)",
+  "url": "https://castrignanodeigreci.it/dizionario-italiano-griko/",
+  "license": "CC BY-NC 4.0",
+  "dir": "griko/caccia-s-tommasi-grk"
  },
  {
   "title": "it.wikipedia, Dialetto grico: Glossario and Confronto lessicale",
@@ -738,10 +762,22 @@
   "dir": "molisano/caccia-d-ovidio-mol"
  },
  {
+  "title": "it.wikipedia, Dialetti molisani: forms of basic Italian concepts (mol)",
+  "url": "https://it.wikipedia.org/wiki/Dialetti_molisani",
+  "license": "CC BY-SA 4.0",
+  "dir": "molisano/caccia-it-wikipedia-mol"
+ },
+ {
   "title": "Volgarmente, il dizionario urbano (user-contributed): forms of basic Italian concepts (mol)",
   "url": "https://www.volgarmente.com/termini/diavulil",
   "license": "permission of the holder",
   "dir": "molisano/caccia-volgarmente-mol"
+ },
+ {
+  "title": "Wikibooks, An Introduction to the Molisan Language: Vocabulary (Swadesh list, Agnonese): forms of basic Italian concepts (mol)",
+  "url": "https://en.wikibooks.org/wiki/Molisan/Vocabulary",
+  "license": "CC BY-SA 4.0",
+  "dir": "molisano/caccia-wikibooks-mol"
  },
  {
   "title": "Cremonese, Vocabolario del dialetto agnonese (1893)",
@@ -766,6 +802,18 @@
   "url": "https://archive.org/details/Vocabolario-napoletano-italiano-PHAIDRA_o_84154/page/n667/mode/1up",
   "license": "public domain",
   "dir": "napoletano/caccia-andreoli-nap"
+ },
+ {
+  "title": "D'Ambra, Vocabolario napolitano-toscano domestico di arti e mestieri (1873): forms of basic Italian concepts (nap)",
+  "url": "https://archive.org/details/vocabolarionapo00ambrgoog/page/n367/mode/1up",
+  "license": "public domain",
+  "dir": "napoletano/caccia-d-ambra-nap"
+ },
+ {
+  "title": "Wiktionary (English edition), via kaikki.org extraction, entry 'fuoco': forms of basic Italian concepts (nap)",
+  "url": "https://en.wiktionary.org/wiki/fuoco",
+  "license": "CC BY-SA 4.0",
+  "dir": "napoletano/caccia-wiktionary-nap"
  },
  {
   "title": "Casilli, Nuovo vocabolario domestico in quattro lingue (1861-1863)",
@@ -970,6 +1018,12 @@
   "url": "https://kaikki.org/itwiktionary/Italiano/",
   "license": "CC BY-SA 4.0",
   "dir": "piemontese/wiktionary-traduzioni"
+ },
+ {
+  "title": "De Vincentiis, Vocabolario del dialetto tarantino in corrispondenza della lingua italiana (Taranto, 1872), Indice metodico italiano-tarantino: forms of basic Italian concepts (apu)",
+  "url": "https://archive.org/details/bub_gb_SrUYXFxbIlMC/page/n242/mode/1up",
+  "license": "public domain",
+  "dir": "pugliese/caccia-de-vincentiis-apu"
  },
  {
   "title": "Nitti di Vito (2 parts): forms of basic Italian concepts (apu)",
