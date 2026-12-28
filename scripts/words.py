@@ -301,6 +301,7 @@ TITLE_IT = [   # the English parts of the titles of dict/sources.json, in Italia
 ]
 LICENSE = {"public domain": ("pubblico dominio", "public domain"),
            "research use only": ("solo per la ricerca", "research use only"),
+           "permission of the holder": ("permesso del titolare", "permission of the holder"),
            "not stated (research use only)": ("non dichiarata, solo per la ricerca", "not stated; research use only"),
            "rights not verified (research use only)": ("diritti non verificati, solo per la ricerca", "rights not verified; research use only"),
            "all rights reserved (research use only)": ("tutti i diritti riservati, solo per la ricerca", "all rights reserved; research use only"),

@@ -200,6 +200,7 @@ LIC = {
     "free software licenses": ("free software licenses", "licenze libere"),
     "permission of the author": ("permission of the author", "permesso dell’autore"),
     "permission of the authors": ("permission of the authors", "permesso degli autori"),
+    "permission of the holder": ("permission of the holder", "permesso del titolare"),
 }
 
 

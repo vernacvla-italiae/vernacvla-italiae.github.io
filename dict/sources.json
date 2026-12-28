@@ -18,6 +18,12 @@
   "dir": "abruzzese/caccia-savini-abr"
  },
  {
+  "title": "Volgarmente, il dizionario urbano (user-contributed): forms of basic Italian concepts (abr)",
+  "url": "https://www.volgarmente.com/termini/psarell",
+  "license": "permission of the holder",
+  "dir": "abruzzese/caccia-volgarmente-abr"
+ },
+ {
   "title": "De Titta, Canzoni abruzzesi (1919), glosses of the footnotes",
   "url": "https://nap.wikisource.org/wiki/Canzoni_abruzzesi",
   "license": "public domain",
@@ -48,6 +54,12 @@
   "dir": "abruzzese/romani-abruzzesismi"
  },
  {
+  "title": "Petronella and Fiorenzo, Vocabolario del dialetto altamurano (dialettoaltamura.altervista.org, Wayback Machine copy) (2 parts): forms of basic Italian concepts (alt)",
+  "url": "https://web.archive.org/web/2020/http://dialettoaltamura.altervista.org/a.html",
+  "license": "permission of the holder",
+  "dir": "altamurano/caccia-petronella-and-fiorenzo-alt"
+ },
+ {
   "title": "Malara, Vocabolario dialettale calabro-reggino-italiano (1909): forms of basic Italian concepts (cal)",
   "url": "https://archive.org/details/vocabolariodiale00mala/page/n244/mode/1up",
   "license": "public domain",
@@ -58,6 +70,12 @@
   "url": "https://archive.org/details/MarzanoDizionarioEtimologicoCalabrese/page/n32/mode/1up",
   "license": "public domain",
   "dir": "calabrese/caccia-marzano-cal"
+ },
+ {
+  "title": "Rohlfs, Vocabolario supplementare dei dialetti delle Tre Calabrie (1966-1967), vol. (2 parts): forms of basic Italian concepts (cal)",
+  "url": "https://archive.org/details/vocabolario2/page/n271/mode/1up",
+  "license": "permission of the holder",
+  "dir": "calabrese/caccia-rohlfs-cal"
  },
  {
   "title": "De Gregorio, La grecità del dialetto calabrese (1930): lexicon headwords",
@@ -90,10 +108,34 @@
   "dir": "calabrese/scerbo-calabro"
  },
  {
+  "title": "Ferracin, Boniolo, Bortpuoch: Dizionario della lingua cimbra dei Tredici Comuni (Tzimbar APS, Giazza/Ljetzan): forms of basic Italian concepts (cim)",
+  "url": "https://tautsch.smallcodes.com/index.jsp",
+  "license": "permission of the holder",
+  "dir": "cimbro/caccia-ferracin-cim"
+ },
+ {
+  "title": "Le nostre parole / Unsere Wörter (3 parts): forms of basic Italian concepts (cim)",
+  "url": "https://www.isolelinguistiche.it/wp-content/uploads/2025/07/Le-Nostre-Parole-09-7comuni.pdf",
+  "license": "permission of the holder",
+  "dir": "cimbro/caccia-le-nostre-parole-cim"
+ },
+ {
+  "title": "Panieri, Bóartpuuch dar zimbrischen zungen von Siban Komàun / Dizionario del cimbro dei VII Comuni (Istituto di Cultura Cimbra di Roana): forms of basic Italian concepts (cim)",
+  "url": "https://dizionario.cimbri7comuni.it/index.jsp",
+  "license": "permission of the holder",
+  "dir": "cimbro/caccia-panieri-cim"
+ },
+ {
   "title": "ZIMBARBORT, Dizionario informatizzato cimbro (Istituto Cimbro / Kulturinstitut Lusérn), open data on Dati Trentino: forms of basic Italian concepts (cim)",
   "url": "https://dati.trentino.it/dataset/dizionario-informatizzato-cimbro",
   "license": "CC BY 4.0",
   "dir": "cimbro/caccia-zimbarbort-cim"
+ },
+ {
+  "title": "Le nostre parole / Unsere Wörter: Mòcheno and Cimbrian school booklets",
+  "url": "https://www.isolelinguistiche.it/wp-content/uploads/2025/07/Le-Nostre-Parole-{06-Fersina,07-Luserna,08-13comuni,09-7comuni}.pdf",
+  "license": "permission of the holder",
+  "dir": "cimbro/nostre-parole"
  },
  {
   "title": "Schmeller, Cimbrisches Wörterbuch (1855): Cimbrian words and phrases with German and Italian glosses",
@@ -132,6 +174,12 @@
   "dir": "comuni/belli-sonetti"
  },
  {
+  "title": "Campanelli, Fonetica del dialetto reatino (1896): forms of basic Italian concepts (cit)",
+  "url": "https://archive.org/details/CampanelliDialettoReatino/page/n119/mode/1up",
+  "license": "permission of the holder",
+  "dir": "comuni/caccia-campanelli-cit"
+ },
+ {
   "title": "it.wikipedia (2 parts): forms of basic Italian concepts (cit)",
   "url": "https://it.wikipedia.org/wiki/Dialetti_marchigiani",
   "license": "CC BY-SA 4.0",
@@ -142,6 +190,12 @@
   "url": "https://archive.org/details/trabalza-saggio-di-vocabolario-umbro-italiano/page/n48/mode/1up",
   "license": "public domain",
   "dir": "comuni/caccia-trabalza-cit"
+ },
+ {
+  "title": "Volgarmente, il dizionario urbano (user-contributed): forms of basic Italian concepts (cit)",
+  "url": "https://www.volgarmente.com/termini/gorba-o-gorbe",
+  "license": "permission of the holder",
+  "dir": "comuni/caccia-volgarmente-cit"
  },
  {
   "title": "Crocioni, Il dialetto di Arcevia (1906): lexical notes",
@@ -180,10 +234,22 @@
   "dir": "corso/caccia-apertium-cos-ita-cos"
  },
  {
+  "title": "INFCOR, Banca di dati di a lingua corsa (ADECEC): forms of basic Italian concepts (cos)",
+  "url": "https://www.adecec.net/infcor/index.php",
+  "license": "permission of the holder",
+  "dir": "corso/caccia-infcor-cos"
+ },
+ {
   "title": "Corsican Wiktionary (co.wiktionary.org): headwords with their Italian, English and French translations",
   "url": "https://dumps.wikimedia.org/cowiktionary/latest/cowiktionary-latest-pages-articles.xml.bz2",
   "license": "CC BY-SA",
   "dir": "corso/co-wiktionary"
+ },
+ {
+  "title": "INFCOR (ADECEC), Corsican dictionary database: headwords with Italian, French and English",
+  "url": "https://www.adecec.net/infcor/",
+  "license": "permission of the holder",
+  "dir": "corso/infcor"
  },
  {
   "title": "Viale, Canti popolari corsi con note (1855): the glosses",
@@ -264,6 +330,12 @@
   "dir": "emiliano/wiktionary-traduzioni"
  },
  {
+  "title": "PatoisVdA, Dizionari del patois francoprovenzale per comune (62 parts): forms of basic Italian concepts (frp)",
+  "url": "https://patoisvda.org/it/glossari-per-comune/charvensod_f/",
+  "license": "permission of the holder",
+  "dir": "francoprovenzale/caccia-patoisvda-frp"
+ },
+ {
   "title": "Cerlogne, Dictionnaire du patois valdôtain (1907)",
   "url": "https://archive.org/details/dictionnairedupa00cerluoft",
   "license": "public domain",
@@ -280,6 +352,12 @@
   "url": "https://kaikki.org/itwiktionary/Italiano/",
   "license": "CC BY-SA 4.0",
   "dir": "francoprovenzale/wiktionary-traduzioni"
+ },
+ {
+  "title": "Grant Dizionari Bilengâl Talian-Furlan (ARLeF, SuperDizionari): forms of basic Italian concepts (fur)",
+  "url": "https://superdizionari.arlef.it/ricerca",
+  "license": "permission of the holder",
+  "dir": "friulano/caccia-grant-dizionari-bilengal-fur"
  },
  {
   "title": "PanLex, Friulian words with their Italian equivalents (fur-000)",
@@ -324,10 +402,22 @@
   "dir": "friulano/wiktionary-traduzioni"
  },
  {
+  "title": "LFSAG (Univ. Torino), Griko of Calimera answering the ALI questionnaire: forms of basic Italian concepts (grk)",
+  "url": "https://www.lfsag.unito.it/ark/calimera_ali.html",
+  "license": "permission of the holder",
+  "dir": "griko/caccia-lfsag-grk"
+ },
+ {
   "title": "it.wikipedia, Dialetto grico: Glossario and Confronto lessicale",
   "url": "https://it.wikipedia.org/wiki/Dialetto_grico",
   "license": "CC BY-SA 4.0. Credit: the it.wikipedia contributors",
   "dir": "griko/itwiki-grico-glossario"
+ },
+ {
+  "title": "LFSAG, Griko of Calimera answering the ALI questionnaire",
+  "url": "https://www.lfsag.unito.it/ark/calimera_ali.html",
+  "license": "permission of the holder",
+  "dir": "griko/lfsag-calimera-ali"
  },
  {
   "title": "Rohlfs, Historische Grammatik der unteritalienischen Gräzität (1950) and Neue Beiträge (1962): quoted examples",
@@ -352,6 +442,24 @@
   "url": "https://github.com/schtailmuel/apertium-lld-ita",
   "license": "GPL-3.0",
   "dir": "ladino/apertium-lld-ita"
+ },
+ {
+  "title": "DILF, Dizionario italiano - ladino fassano (Istitut Cultural Ladin \"majon di fascegn\"), online edition: forms of basic Italian concepts (lld_fassan)",
+  "url": "https://dilf.ladintal.it/",
+  "license": "permission of the holder",
+  "dir": "ladino/caccia-dilf-lld-fassan"
+ },
+ {
+  "title": "Dizionario italiano - ladino della Val Badia (Istitut Ladin Micurà de Rü, 2016), online edition: forms of basic Italian concepts (lld)",
+  "url": "https://itavalbadia.ladinternet.it/",
+  "license": "permission of the holder",
+  "dir": "ladino/caccia-dizionario-italiano-ladino-lld"
+ },
+ {
+  "title": "Forni, Dizionario italiano - ladino gardenese (Istitut Ladin Micurà de Rü, 2013), online edition: forms of basic Italian concepts (lld_gherd)",
+  "url": "https://forniita.ladinternet.it/",
+  "license": "permission of the holder",
+  "dir": "ladino/caccia-forni-lld-gherd"
  },
  {
   "title": "PanLex, Fascian Ladin words with their Italian equivalents (lld-000)",
@@ -382,6 +490,12 @@
   "url": "https://archive.org/details/dizionariogenove00casauoft/page/n84",
   "license": "public domain",
   "dir": "ligure/caccia-casaccia-lij"
+ },
+ {
+  "title": "DEIZE, Diçionäio Elettrònico Italian-Zeneise (Conseggio pe-o patrimonio linguistico ligure): forms of basic Italian concepts (lij)",
+  "url": "https://conseggio.pages.dev/en/dictionary/deize/raccolto",
+  "license": "permission of the holder",
+  "dir": "ligure/caccia-deize-lij"
  },
  {
   "title": "Frisoni, Dizionario moderno genovese-italiano e italiano-genovese (1910), italiano-genovese part: forms of basic Italian concepts (lij)",
@@ -546,10 +660,58 @@
   "dir": "lombardo/wiktionary-traduzioni"
  },
  {
+  "title": "D'Ercole, Dizionario materano (WikiMatera PDF): forms of basic Italian concepts (luc)",
+  "url": "https://www.wikimatera.it/wp-content/uploads/2016/05/dizionario_dialetto_materano_matera.pdf",
+  "license": "permission of the holder",
+  "dir": "lucano/caccia-d-ercole-luc"
+ },
+ {
+  "title": "Mennonna, Un dialetto della Lucania, vol. 2: Vocabolario (Studi su Muro Lucano) (1977): forms of basic Italian concepts (luc)",
+  "url": "https://archive.org/details/a.-r.-mennonna-un-dialetto-della-lucania-vol.-2-studi-su-muro-lucano-vocabolario-1977/page/n28/mode/1up",
+  "license": "permission of the holder",
+  "dir": "lucano/caccia-mennonna-luc"
+ },
+ {
+  "title": "Molfese, Espressioni dialettali, modi di dire, detti santarcangiolesi (online vocabulary, lucania.one): forms of basic Italian concepts (luc)",
+  "url": "https://www.lucania.one/artistilucani/torremolfese/0voc.php",
+  "license": "permission of the holder",
+  "dir": "lucano/caccia-molfese-luc"
+ },
+ {
+  "title": "Rohlfs, Vocabolario supplementare dei dialetti delle Tre Calabrie (1966-1967), vol. (2 parts): forms of basic Italian concepts (luc)",
+  "url": "https://archive.org/details/vocabolarioar/page/n92/mode/1up",
+  "license": "permission of the holder",
+  "dir": "lucano/caccia-rohlfs-luc"
+ },
+ {
   "title": "Danzi, Poesie scelte in dialetto potentino (1912), glosses of the footnotes",
   "url": "https://it.wikisource.org/wiki/Poesie_scelte_in_dialetto_potentino",
   "license": "public domain",
   "dir": "lucano/danzi-potentino"
+ },
+ {
+  "title": "Mennonna, I dialetti gallitalici della Lucania, vol. 2, Vocabolario (1987)",
+  "url": "https://archive.org/details/a.-r.-mennonna-i-dialetti-gallitalici-della-lucania-vol.-2-1987",
+  "license": "permission of the holder",
+  "dir": "lucano/mennonna-gallitalici-vocabolario"
+ },
+ {
+  "title": "Mennonna, Un dialetto della Lucania (Muro Lucano), vol. 2, Vocabolario (1977)",
+  "url": "https://archive.org/details/a.-r.-mennonna-un-dialetto-della-lucania-vol.-2-studi-su-muro-lucano-vocabolario-1977",
+  "license": "permission of the holder",
+  "dir": "lucano/mennonna-vocabolario"
+ },
+ {
+  "title": "Bersntoler Beirterpònk, dizionario mòcheno-italiano/tedesco (Bersntoler Kulturinstitut / Istituto Culturale Mòcheno): forms of basic Italian concepts (mhn)",
+  "url": "https://beirterponk.bersntol.it/index.jsp",
+  "license": "permission of the holder",
+  "dir": "mocheno/caccia-bersntoler-beirterponk-mhn"
+ },
+ {
+  "title": "Le nostre parole / De insern beirter / Unsere Wörter, Valle del Fersina (ed. U. Patuzzi, Comitato unitario delle isole linguistiche storiche germaniche in (2 parts): forms of basic Italian concepts (mhn)",
+  "url": "https://www.isolelinguistiche.it/wp-content/uploads/2025/07/Le-Nostre-Parole-06-Fersina.pdf",
+  "license": "permission of the holder",
+  "dir": "mocheno/caccia-le-nostre-parole-mhn"
  },
  {
   "title": "Wiktionary, Mòcheno lemmas with Italian through the English gloss",
@@ -574,6 +736,12 @@
   "url": "https://archive.org/details/archivioglottolo04fireuoft/page/n171/mode/1up",
   "license": "public domain",
   "dir": "molisano/caccia-d-ovidio-mol"
+ },
+ {
+  "title": "Volgarmente, il dizionario urbano (user-contributed): forms of basic Italian concepts (mol)",
+  "url": "https://www.volgarmente.com/termini/diavulil",
+  "license": "permission of the holder",
+  "dir": "molisano/caccia-volgarmente-mol"
  },
  {
   "title": "Cremonese, Vocabolario del dialetto agnonese (1893)",
@@ -762,6 +930,12 @@
   "dir": "piemontese/ferraro-monferrino"
  },
  {
+  "title": "LFSAG, word list of Bagnolo Piemonte",
+  "url": "https://www.lfsag.unito.it/ark/bagnolo.html",
+  "license": "permission of the holder",
+  "dir": "piemontese/lfsag-bagnolo"
+ },
+ {
   "title": "PanLex, Piedmontese glossaries (pms-000, pms-002)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
   "license": "CC BY-NC-SA 4.0",
@@ -798,6 +972,12 @@
   "dir": "piemontese/wiktionary-traduzioni"
  },
  {
+  "title": "Nitti di Vito (2 parts): forms of basic Italian concepts (apu)",
+  "url": "https://archive.org/details/DiVitoLiricheDialettaliBaresi",
+  "license": "permission of the holder",
+  "dir": "pugliese/caccia-nitti-di-vito-apu"
+ },
+ {
   "title": "roa-tara.wikipedia, article (18 parts): forms of basic Italian concepts (apu)",
   "url": "https://roa-tara.wikipedia.org/wiki/Àrvule",
   "license": "CC BY-SA 4.0",
@@ -816,10 +996,22 @@
   "dir": "pugliese/wiktionary-glosse-tarantino"
  },
  {
+  "title": "LFSAG (Univ. Torino), answers to the Carta dei Dialetti Italiani questionnaire: forms of basic Italian concepts (sal)",
+  "url": "https://www.lfsag.unito.it/ark/supersano.html",
+  "license": "permission of the holder",
+  "dir": "salentino/caccia-lfsag-sal"
+ },
+ {
   "title": "Rohlfs, Vocabolario dei dialetti (4 parts): forms of basic Italian concepts (sal)",
   "url": "https://publikationen.badw.de/de/000916000",
   "license": "CC BY",
   "dir": "salentino/caccia-rohlfs-sal"
+ },
+ {
+  "title": "LFSAG, Salentine answers to the questionnaire of the Carta dei Dialetti Italiani (Gallipoli, Supersano)",
+  "url": "https://www.lfsag.unito.it/ark/gallipoli.html",
+  "license": "permission of the holder",
+  "dir": "salentino/lfsag-cdi"
  },
  {
   "title": "Pepe, Piccolo vocabolario metodico del dialetto della provincia di Lecce (1896)",

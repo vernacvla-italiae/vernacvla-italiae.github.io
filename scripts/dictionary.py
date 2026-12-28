@@ -6,7 +6,8 @@ from the variety), and dict/sources.json lists the sources (title, url, license,
 data, by which scripts/autowords.py and come-si-dice/words.json name a source, since a new folder shifts the
 indices). Only the lexicons whose
 license lets them be published are read (public domain, CC0, GPL, and CC BY in all its forms, the
-non-commercial ones too, which a site without commerce that credits each source may publish); those for
+non-commercial ones too, which a site without commerce that credits each source may publish, and those used with the
+permission of their author or holder); those for
 research only are left out, and so are those whose sample was too noisy (NOISY). The words that the
 converters keep out of the training pairs, spelled as their gloss (casa = casa) or shorter than 3 letters
 (ca = casa), come from dict-only.tsv beside them and only fill the places the other entries leave free. A
@@ -25,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(sys.argv[1])
-OPEN = re.compile(r"public domain|CC0|CC BY|GPL", re.I)
+OPEN = re.compile(r"public domain|CC0|CC BY|GPL|^permission of the", re.I)
 CLOSED = re.compile(r"research use only|not redistributed|protected|not verified|have not verified|riserva", re.I)
 PER_WORD = 6
 # sources left out until they are cleaned: OCR or alignment errors in a sample of their entries
