@@ -6,6 +6,12 @@
   "dir": "abruzzese/de-titta"
  },
  {
+  "title": "Finamore, Vocabolario dell'uso abruzzese (1880)",
+  "url": "https://archive.org/details/vocabolariodell00finagoog",
+  "license": "public domain",
+  "dir": "abruzzese/finamore-1880"
+ },
+ {
   "title": "Finamore, Dialetto e lingua (1898)",
   "url": "https://archive.org/details/FinamoreDialettoLingua",
   "license": "public domain",
@@ -36,6 +42,18 @@
   "dir": "calabrese/dorsa-calabria"
  },
  {
+  "title": "Malara, Vocabolario dialettale calabro-reggino-italiano (1909)",
+  "url": "https://archive.org/details/vocabolariodiale00mala",
+  "license": "public domain",
+  "dir": "calabrese/malara"
+ },
+ {
+  "title": "Marzano, Dizionario etimologico del dialetto calabrese (1928): headwords",
+  "url": "https://archive.org/details/MarzanoDizionarioEtimologicoCalabrese",
+  "license": "public domain",
+  "dir": "calabrese/marzano-lemmi"
+ },
+ {
   "title": "Scerbo, Sul dialetto calabro (1886)",
   "url": "https://archive.org/details/ScerboDialettoCalabro",
   "license": "public domain",
@@ -52,6 +70,12 @@
   "url": "https://kaikki.org/dictionary/Cimbrian/",
   "license": "CC BY-SA 4.0",
   "dir": "cimbro/wiktionary-glosse"
+ },
+ {
+  "title": "Test Cimbrian Wiktionary on the Wikimedia Incubator (Wt/cim)",
+  "url": "https://incubator.wikimedia.org/wiki/Wt/cim",
+  "license": "CC BY-SA 4.0",
+  "dir": "cimbro/wiktionary-incubator"
  },
  {
   "title": "Wiktionary translation tables into Cimbrian",
@@ -72,6 +96,12 @@
   "dir": "comuni/belli-sonetti"
  },
  {
+  "title": "Crocioni, Il dialetto di Arcevia (1906): lexical notes",
+  "url": "https://archive.org/details/ildialettodiarce00crocuoft",
+  "license": "public domain",
+  "dir": "comuni/crocioni-arcevia"
+ },
+ {
   "title": "Giangiacomi, Il vernacolo anconitano (1932): locutions and glosses",
   "url": "https://archive.org/details/sorieesturielelassediudanconailvernacoloanconitano",
   "license": "public domain",
@@ -88,6 +118,12 @@
   "url": "https://en.wikibooks.org/wiki/Neapolitan",
   "license": "CC BY-SA 4.0",
   "dir": "comuni/wikibooks-sud"
+ },
+ {
+  "title": "Apertium cos-ita: bilingual dictionary Corsican - Italian",
+  "url": "https://github.com/apertium/apertium-cos-ita",
+  "license": "GPL-3.0",
+  "dir": "corso/apertium-cos-ita"
  },
  {
   "title": "Corsican Wiktionary (co.wiktionary.org): headwords with their Italian, English and French translations",
@@ -174,6 +210,18 @@
   "dir": "friulano/panlex"
  },
  {
+  "title": "Pirona, Vocabolario friulano (1871)",
+  "url": "https://archive.org/details/pironavocabolariofriulano",
+  "license": "public domain",
+  "dir": "friulano/pirona"
+ },
+ {
+  "title": "Pirona, Vocabolario botanico friulano (1862)",
+  "url": "https://archive.org/details/SBL0165034",
+  "license": "public domain",
+  "dir": "friulano/pirona-botanico"
+ },
+ {
   "title": "Scala, Piccolo vocabolario domestico friulano-italiano (1870)",
   "url": "",
   "license": "public domain",
@@ -186,10 +234,22 @@
   "dir": "friulano/wiktionary-glosse"
  },
  {
+  "title": "Test Friulian Wiktionary on the Wikimedia Incubator (Wt/fur)",
+  "url": "https://incubator.wikimedia.org/wiki/Wt/fur",
+  "license": "CC BY-SA 4.0",
+  "dir": "friulano/wiktionary-incubator"
+ },
+ {
   "title": "Wiktionary translation tables into Friulian",
   "url": "",
   "license": "CC BY-SA 4.0",
   "dir": "friulano/wiktionary-traduzioni"
+ },
+ {
+  "title": "it.wikipedia, Dialetto grico: Glossario and Confronto lessicale",
+  "url": "https://it.wikipedia.org/wiki/Dialetto_grico",
+  "license": "CC BY-SA 4.0. Credit: the it.wikipedia contributors",
+  "dir": "griko/itwiki-grico-glossario"
  },
  {
   "title": "Rohlfs, Historische Grammatik der unteritalienischen Gräzität (1950) and Neue Beiträge (1962): quoted examples",
@@ -270,10 +330,28 @@
   "dir": "ligure/wiktionary-traduzioni"
  },
  {
+  "title": "Banfi, Vocabolario milanese-italiano (1870): headwords",
+  "url": "https://archive.org/details/vocabolariomilan00banfuoft",
+  "license": "public domain",
+  "dir": "lombardo/banfi-voci"
+ },
+ {
+  "title": "Cherubini, Vocabolario milanese-italiano (1839-1856): headwords",
+  "url": "https://archive.org/details/vocabolariomila03unkngoog",
+  "license": "public domain",
+  "dir": "lombardo/cherubini-voci"
+ },
+ {
   "title": "Gambini, Vocabolario pavese-italiano (1850)",
   "url": "https://archive.org/details/vocabolario-pavese-italiano-ed-italiano",
   "license": "public domain",
   "dir": "lombardo/gambini-pavese"
+ },
+ {
+  "title": "it.wiktionary, Lombard entries with the Italian equivalents of their definitions",
+  "url": "https://kaikki.org/itwiktionary/Lombardo/",
+  "license": "CC BY-SA 4.0",
+  "dir": "lombardo/itwiktionary-equivalenti"
  },
  {
   "title": "lmo.wiktionary, Lombard words with their Italian or English equivalent",
@@ -340,6 +418,12 @@
   "url": "https://it.wikisource.org/wiki/Poesie_scelte_in_dialetto_potentino",
   "license": "public domain",
   "dir": "lucano/danzi-potentino"
+ },
+ {
+  "title": "Wiktionary, Mòcheno lemmas with Italian through the English gloss",
+  "url": "https://en.wiktionary.org/wiki/Category:M%C3%B2cheno_lemmas",
+  "license": "CC BY-SA 4.0",
+  "dir": "mocheno/wiktionary-pivot-en"
  },
  {
   "title": "Altobello, Da lu fronte. Lettere de nu campuasciane (1918), glosses of the footnotes",
@@ -546,6 +630,12 @@
   "dir": "piemontese/wiktionary-traduzioni"
  },
  {
+  "title": "De Vincentiis, Vocabolario del dialetto tarantino (1872)",
+  "url": "https://archive.org/details/bub_gb_LBhJNPG2zHQC",
+  "license": "public domain",
+  "dir": "pugliese/devincentiis-tarantino"
+ },
+ {
   "title": "Wiktionary, Tarantino headwords with their glosses",
   "url": "https://kaikki.org/dictionary/Tarantino/",
   "license": "CC BY-SA 4.0",
@@ -576,10 +666,22 @@
   "dir": "sardo/panlex"
  },
  {
+  "title": "Porru, Dizionariu sardu-italianu (1866), letters A-O: headwords with their first Italian gloss",
+  "url": "https://archive.org/details/dizionariusardui00porruoft",
+  "license": "public domain",
+  "dir": "sardo/porru-dizionariu"
+ },
+ {
   "title": "Rolla, Fauna popolare sarda (1895)",
   "url": "https://it.wikisource.org/wiki/Fauna_popolare_sarda",
   "license": "public domain",
   "dir": "sardo/rolla-fauna"
+ },
+ {
+  "title": "Spano, Vocabolario italiano-sardo (1852): Italian headwords with their Sardinian forms",
+  "url": "https://archive.org/details/vocabolariosardo00spanuoft",
+  "license": "public domain",
+  "dir": "sardo/spano-italiano-sardo"
  },
  {
   "title": "Wiktionary, Sardinian headwords with their English glosses",
@@ -598,6 +700,12 @@
   "url": "https://wikisource.org/wiki/Centona",
   "license": "public domain",
   "dir": "siciliano/martoglio-note"
+ },
+ {
+  "title": "Mortillaro, Nuovo dizionario siciliano-italiano (1876), headwords",
+  "url": "https://archive.org/details/nuovodizionarios00mort",
+  "license": "public domain",
+  "dir": "siciliano/mortillaro"
  },
  {
   "title": "PanLex, Sicilian glossaries (scn-000, scn-001)",
@@ -622,6 +730,12 @@
   "url": "https://dumps.wikimedia.org/scnwiktionary/latest/",
   "license": "CC BY-SA 4.0",
   "dir": "siciliano/scn-wiktionary"
+ },
+ {
+  "title": "Traina, Nuovo vocabolario siciliano-italiano (1868), headwords",
+  "url": "https://it.wikisource.org/wiki/Nuovo_vocabolario_siciliano-italiano",
+  "license": "public domain",
+  "dir": "siciliano/traina-lemmi"
  },
  {
   "title": "Wiktionary, Sicilian headwords with their glosses",
@@ -660,6 +774,12 @@
   "dir": "veneto/goldoni-note"
  },
  {
+  "title": "it.wiktionary, Venetian entries: Italian glosses not in wiktionary-glosse",
+  "url": "https://it.wiktionary.org/wiki/Categoria:Parole_in_veneto",
+  "license": "CC BY-SA 4.0",
+  "dir": "veneto/itwiktionary-glosse"
+ },
+ {
   "title": "Kosovitz, Dizionario-vocabolario del dialetto triestino (1890), pages not yet proofread",
   "url": "https://it.wikisource.org/wiki/Indice:Dizionario_triestino_(1890).djvu",
   "license": "public domain",
@@ -672,6 +792,12 @@
   "dir": "veneto/ninni-rusticana"
  },
  {
+  "title": "Pajello, Dizionario vicentino-italiano (1896): headwords",
+  "url": "https://archive.org/details/dizionariovicent00paje",
+  "license": "public domain",
+  "dir": "veneto/pajello-lemmi"
+ },
+ {
   "title": "PanLex, Venetian words with their Italian equivalents (vec-000)",
   "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings",
   "license": "CC BY-NC-SA 4.0",
@@ -682,6 +808,12 @@
   "url": "",
   "license": "public domain",
   "dir": "veneto/paoletti"
+ },
+ {
+  "title": "Ricci, Vocabolario trentino-italiano (1904)",
+  "url": "https://archive.org/details/VocabolarioTrentino",
+  "license": "public domain",
+  "dir": "veneto/ricci-trentino"
  },
  {
   "title": "vec.wiktionary, Venetian words with their Italian or English equivalent",

@@ -47,8 +47,8 @@ DICT_ONLY = {
     "siciliano/biundi", "siciliano/panlex", "siciliano/scn-wiktionary", "siciliano/wiktionary-glosse",
     "veneto/goldoni-note", "veneto/panlex", "veneto/wiktionary-glosse"
 }
-NOISY = {"malara", "frisoni", "melchiori", "mattioli", "patriarchi", "ricci-trentino", "azzolini", "cesarini-sforza",
-         "nazari-bellunese", "nazari-veneziano", "nazari-vicentino", "vecwikisource-glosse", "pirona",
+NOISY = {"frisoni", "melchiori", "mattioli", "patriarchi", "azzolini", "cesarini-sforza",
+         "nazari-bellunese", "nazari-veneziano", "nazari-vicentino", "vecwikisource-glosse",
          "ostermann-proverbi", "contursi-domestico", "santalbino", "angiolini", "casaccia", "arrighi-milanese",
          "bertoldo-bolognese"}
 # corpora of sentences, whose short rows are titles or fragments rather than entries
