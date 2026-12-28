@@ -1,5 +1,23 @@
 [
  {
+  "title": "Finamore, Vocabolario dell'uso (2 parts): forms of basic Italian concepts (abr)",
+  "url": "https://archive.org/details/vocabolariodell00finagoog/page/n126/mode/1up",
+  "license": "public domain",
+  "dir": "abruzzese/caccia-finamore-abr"
+ },
+ {
+  "title": "it.wikipedia, Dialetto aquilano: forms of basic Italian concepts (abr)",
+  "url": "https://it.wikipedia.org/wiki/Dialetto_aquilano",
+  "license": "CC BY-SA 4.0",
+  "dir": "abruzzese/caccia-it-wikipedia-abr"
+ },
+ {
+  "title": "Savini, La grammatica ed il lessico del dialetto teramano (1881): Saggio di lessico: forms of basic Italian concepts (abr)",
+  "url": "https://archive.org/details/lagrammaticaedi01savigoog/page/n145/mode/1up",
+  "license": "public domain",
+  "dir": "abruzzese/caccia-savini-abr"
+ },
+ {
   "title": "De Titta, Canzoni abruzzesi (1919), glosses of the footnotes",
   "url": "https://nap.wikisource.org/wiki/Canzoni_abruzzesi",
   "license": "public domain",
@@ -30,6 +48,18 @@
   "dir": "abruzzese/romani-abruzzesismi"
  },
  {
+  "title": "Malara, Vocabolario dialettale calabro-reggino-italiano (1909): forms of basic Italian concepts (cal)",
+  "url": "https://archive.org/details/vocabolariodiale00mala/page/n244/mode/1up",
+  "license": "public domain",
+  "dir": "calabrese/caccia-malara-cal"
+ },
+ {
+  "title": "Marzano, Dizionario etimologico del dialetto calabrese (1928): forms of basic Italian concepts (cal)",
+  "url": "https://archive.org/details/MarzanoDizionarioEtimologicoCalabrese/page/n32/mode/1up",
+  "license": "public domain",
+  "dir": "calabrese/caccia-marzano-cal"
+ },
+ {
   "title": "De Gregorio, La grecità del dialetto calabrese (1930): lexicon headwords",
   "url": "https://archive.org/details/DeGregorioLaGrecitaDelDialettoCalabrese",
   "license": "public domain",
@@ -58,6 +88,12 @@
   "url": "https://archive.org/details/ScerboDialettoCalabro",
   "license": "public domain",
   "dir": "calabrese/scerbo-calabro"
+ },
+ {
+  "title": "ZIMBARBORT, Dizionario informatizzato cimbro (Istituto Cimbro / Kulturinstitut Lusérn), open data on Dati Trentino: forms of basic Italian concepts (cim)",
+  "url": "https://dati.trentino.it/dataset/dizionario-informatizzato-cimbro",
+  "license": "CC BY 4.0",
+  "dir": "cimbro/caccia-zimbarbort-cim"
  },
  {
   "title": "Schmeller, Cimbrisches Wörterbuch (1855): Cimbrian words and phrases with German and Italian glosses",
@@ -96,6 +132,18 @@
   "dir": "comuni/belli-sonetti"
  },
  {
+  "title": "it.wikipedia (2 parts): forms of basic Italian concepts (cit)",
+  "url": "https://it.wikipedia.org/wiki/Dialetti_marchigiani",
+  "license": "CC BY-SA 4.0",
+  "dir": "comuni/caccia-it-wikipedia-cit"
+ },
+ {
+  "title": "Trabalza, Saggio di vocabolario umbro-italiano (1905): forms of basic Italian concepts (cit)",
+  "url": "https://archive.org/details/trabalza-saggio-di-vocabolario-umbro-italiano/page/n48/mode/1up",
+  "license": "public domain",
+  "dir": "comuni/caccia-trabalza-cit"
+ },
+ {
   "title": "Crocioni, Il dialetto di Arcevia (1906): lexical notes",
   "url": "https://archive.org/details/ildialettodiarce00crocuoft",
   "license": "public domain",
@@ -124,6 +172,12 @@
   "url": "https://github.com/apertium/apertium-cos-ita",
   "license": "GPL-3.0",
   "dir": "corso/apertium-cos-ita"
+ },
+ {
+  "title": "Apertium cos-ita bilingual dictionary (apertium-cos-ita.cos-ita.dix): forms of basic Italian concepts (cos)",
+  "url": "https://github.com/apertium/apertium-cos-ita/blob/master/apertium-cos-ita.cos-ita.dix",
+  "license": "GPL-3.0",
+  "dir": "corso/caccia-apertium-cos-ita-cos"
  },
  {
   "title": "Corsican Wiktionary (co.wiktionary.org): headwords with their Italian, English and French translations",
@@ -160,6 +214,30 @@
   "url": "https://archive.org/details/vocabolariodome00azzigoog",
   "license": "public domain",
   "dir": "emiliano/azzi-ferrarese"
+ },
+ {
+  "title": "Coronedi Berti, Vocabolario bolognese italiano (2 parts): forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/vocabolariobolo02bertgoog/page/n352/mode/1up",
+  "license": "public domain",
+  "dir": "emiliano/caccia-coronedi-berti-eml"
+ },
+ {
+  "title": "Foresti, Vocabolario piacentino-italiano (1836): forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/vocabolariopiac00foregoog/page/n424/mode/1up",
+  "license": "public domain",
+  "dir": "emiliano/caccia-foresti-eml"
+ },
+ {
+  "title": "Morri, Vocabolario romagnolo-italiano (1840): forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/vocabolarioromag00morruoft/page/n274/mode/1up",
+  "license": "public domain",
+  "dir": "emiliano/caccia-morri-eml"
+ },
+ {
+  "title": "Peschieri, Dizionario parmigiano-italiano (1836): forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/dizionarioparmi00pescgoog/page/n359/mode/1up",
+  "license": "public domain",
+  "dir": "emiliano/caccia-peschieri-eml"
  },
  {
   "title": "Galvani, Saggio di un glossario modenese (1868)",
@@ -300,6 +378,24 @@
   "dir": "ladino/wiktionary-traduzioni"
  },
  {
+  "title": "Casaccia, Dizionario genovese-italiano (1876): forms of basic Italian concepts (lij)",
+  "url": "https://archive.org/details/dizionariogenove00casauoft/page/n84",
+  "license": "public domain",
+  "dir": "ligure/caccia-casaccia-lij"
+ },
+ {
+  "title": "Frisoni, Dizionario moderno genovese-italiano e italiano-genovese (1910), italiano-genovese part: forms of basic Italian concepts (lij)",
+  "url": "https://archive.org/details/Dizionario-moderno-genovese-italiano-e-italiano-genovese-Arricchito-di-una-raccol-PHAIDRA_o_78919/page/n365",
+  "license": "public domain",
+  "dir": "ligure/caccia-frisoni-lij"
+ },
+ {
+  "title": "Wiktionary, translations of 'dove' (bird of the family Columbidae): forms of basic Italian concepts (lij)",
+  "url": "https://en.wiktionary.org/wiki/dove",
+  "license": "CC BY-SA 4.0",
+  "dir": "ligure/caccia-wiktionary-lij"
+ },
+ {
   "title": "Olivieri, Dizionario genovese-italiano (1851)",
   "url": "https://archive.org/details/dizionariogenov00olivgoog",
   "license": "public domain",
@@ -334,6 +430,42 @@
   "url": "https://archive.org/details/vocabolariomilan00banfuoft",
   "license": "public domain",
   "dir": "lombardo/banfi-voci"
+ },
+ {
+  "title": "Angiolini, Vocabolario milanese-italiano (1897), Repertorio italiano-milanese: forms of basic Italian concepts (lmo)",
+  "url": "https://archive.org/details/vocabolariomilan00angiuoft/page/n1062",
+  "license": "public domain",
+  "dir": "lombardo/caccia-angiolini-lmo"
+ },
+ {
+  "title": "Banfi, Vocabolario milanese-italiano (1870): forms of basic Italian concepts (lmo)",
+  "url": "https://archive.org/details/vocabolariomilan00banfuoft",
+  "license": "public domain",
+  "dir": "lombardo/caccia-banfi-lmo"
+ },
+ {
+  "title": "Gagliardi, Vocabolario bresciano e toscano (1759): forms of basic Italian concepts (lmo_east)",
+  "url": "https://archive.org/details/bub_gb_cu3wa1osEPQC/page/n239/mode/1up",
+  "license": "public domain",
+  "dir": "lombardo/caccia-gagliardi-lmo-east"
+ },
+ {
+  "title": "Melchiori, Vocabolario bresciano-italiano, vol. (2 parts): forms of basic Italian concepts (lmo_east)",
+  "url": "https://archive.org/details/vocabolariobresc01melc/page/n153/mode/1up",
+  "license": "public domain",
+  "dir": "lombardo/caccia-melchiori-lmo-east"
+ },
+ {
+  "title": "Tiraboschi, Vocabolario dei dialetti bergamaschi antichi e moderni (1873): forms of basic Italian concepts (lmo_east)",
+  "url": "https://archive.org/details/vocabolariodeid01tiragoog/page/n541/mode/1up",
+  "license": "public domain",
+  "dir": "lombardo/caccia-tiraboschi-lmo-east"
+ },
+ {
+  "title": "Zappettini, Vocabolario bergamasco-italiano (1859): forms of basic Italian concepts (lmo_east)",
+  "url": "https://archive.org/details/vocabolarioberga00zappuoft/page/n334/mode/1up",
+  "license": "public domain",
+  "dir": "lombardo/caccia-zappettini-lmo-east"
  },
  {
   "title": "Cherubini, Vocabolario milanese-italiano (1839-1856): headwords",
@@ -432,6 +564,18 @@
   "dir": "molisano/altobello-fronte"
  },
  {
+  "title": "Cremonese, Vocabolario del dialetto agnonese (1893): forms of basic Italian concepts (mol)",
+  "url": "https://archive.org/details/vocabolariodeldi00crem/page/n85/mode/1up",
+  "license": "public domain",
+  "dir": "molisano/caccia-cremonese-mol"
+ },
+ {
+  "title": "D'Ovidio, Fonetica del dialetto di Campobasso, Archivio glottologico italiano 4 (1878): forms of basic Italian concepts (mol)",
+  "url": "https://archive.org/details/archivioglottolo04fireuoft/page/n171/mode/1up",
+  "license": "public domain",
+  "dir": "molisano/caccia-d-ovidio-mol"
+ },
+ {
   "title": "Cremonese, Vocabolario del dialetto agnonese (1893)",
   "url": "https://archive.org/details/vocabolariodeldi00crem",
   "license": "public domain",
@@ -448,6 +592,12 @@
   "url": "https://it.wikisource.org/wiki/Indice:Basile_-_Lu_cunto_de_li_cunti,_Vol.I.djvu",
   "license": "public domain",
   "dir": "napoletano/basile-croce-note"
+ },
+ {
+  "title": "Andreoli, Vocabolario napoletano-italiano (1887): forms of basic Italian concepts (nap)",
+  "url": "https://archive.org/details/Vocabolario-napoletano-italiano-PHAIDRA_o_84154/page/n667/mode/1up",
+  "license": "public domain",
+  "dir": "napoletano/caccia-andreoli-nap"
  },
  {
   "title": "Casilli, Nuovo vocabolario domestico in quattro lingue (1861-1863)",
@@ -570,6 +720,24 @@
   "dir": "piemontese/azeglio-ignorante"
  },
  {
+  "title": "Dissionari Italian-Piemontèis (pms.wikisource): forms of basic Italian concepts (pms)",
+  "url": "https://pms.wikisource.org/wiki/Dissionari_Italian-Piemont%C3%A8is/o",
+  "license": "CC BY-SA 4.0",
+  "dir": "piemontese/caccia-dissionari-italian-piemonteis-pms"
+ },
+ {
+  "title": "Ponza, Vocabolario piemontese-italiano e italiano-piemontese (1847), italiano-piemontese part: forms of basic Italian concepts (pms)",
+  "url": "https://archive.org/details/vocabolariopiem05ponzgoog/page/n659",
+  "license": "public domain",
+  "dir": "piemontese/caccia-ponza-pms"
+ },
+ {
+  "title": "Sant'Albino, Gran dizionario piemontese-italiano (1859): forms of basic Italian concepts (pms)",
+  "url": "https://archive.org/details/grandizionariopi00sant",
+  "license": "public domain",
+  "dir": "piemontese/caccia-sant-albino-pms"
+ },
+ {
   "title": "Corso elementare di Piemontese, Glossario minimo and Gramàtica piemontèisa (pms.wikisource)",
   "url": "https://pms.wikisource.org/wiki/Lenga_piemontèisa/Corso_elementare_di_Piemontese",
   "license": "CC BY-SA 4.0",
@@ -630,6 +798,12 @@
   "dir": "piemontese/wiktionary-traduzioni"
  },
  {
+  "title": "roa-tara.wikipedia, article (18 parts): forms of basic Italian concepts (apu)",
+  "url": "https://roa-tara.wikipedia.org/wiki/Àrvule",
+  "license": "CC BY-SA 4.0",
+  "dir": "pugliese/caccia-roa-tara-wikipedia-apu"
+ },
+ {
   "title": "De Vincentiis, Vocabolario del dialetto tarantino (1872)",
   "url": "https://archive.org/details/bub_gb_LBhJNPG2zHQC",
   "license": "public domain",
@@ -642,6 +816,12 @@
   "dir": "pugliese/wiktionary-glosse-tarantino"
  },
  {
+  "title": "Rohlfs, Vocabolario dei dialetti (4 parts): forms of basic Italian concepts (sal)",
+  "url": "https://publikationen.badw.de/de/000916000",
+  "license": "CC BY",
+  "dir": "salentino/caccia-rohlfs-sal"
+ },
+ {
   "title": "Pepe, Piccolo vocabolario metodico del dialetto della provincia di Lecce (1896)",
   "url": "https://archive.org/details/piccolovocabolar00pepe",
   "license": "public domain",
@@ -652,6 +832,24 @@
   "url": "https://github.com/apertium/apertium-srd-ita",
   "license": "GPL-3.0",
   "dir": "sardo/apertium-srd-ita"
+ },
+ {
+  "title": "Apertium srd-ita bilingual dictionary (apertium-srd-ita.srd-ita.dix): forms of basic Italian concepts (srd)",
+  "url": "https://github.com/apertium/apertium-srd-ita/blob/master/apertium-srd-ita.srd-ita.dix",
+  "license": "GPL-3.0",
+  "dir": "sardo/caccia-apertium-srd-ita-srd"
+ },
+ {
+  "title": "Spano, Vocabolario sardo-italiano e italiano-sardo (1851-52) (2 parts): forms of basic Italian concepts (srd)",
+  "url": "https://archive.org/details/vocabolariosard00spangoog/page/n687/mode/1up",
+  "license": "public domain",
+  "dir": "sardo/caccia-spano-srd"
+ },
+ {
+  "title": "Wikizionario, pranzo (Traduzione): forms of basic Italian concepts (srd)",
+  "url": "https://it.wiktionary.org/wiki/pranzo",
+  "license": "CC BY-SA 4.0",
+  "dir": "sardo/caccia-wikizionario-srd"
  },
  {
   "title": "Deledda, footnotes to the Sardinian of her novels and stories",
@@ -694,6 +892,12 @@
   "url": "https://archive.org/details/vocabolariomanua00biun",
   "license": "public domain",
   "dir": "siciliano/biundi"
+ },
+ {
+  "title": "Traina, Nuovo vocabolario siciliano-italiano (1868), it.wikisource: forms of basic Italian concepts (scn)",
+  "url": "https://it.wikisource.org/wiki/Nuovo_vocabolario_siciliano-italiano/QU",
+  "license": "public domain",
+  "dir": "siciliano/caccia-traina-scn"
  },
  {
   "title": "Martoglio, Centona (1948), the notes to the poems",
@@ -766,6 +970,12 @@
   "url": "https://archive.org/details/dizionariodeldi00boergoog",
   "license": "public domain",
   "dir": "veneto/boerio-indice"
+ },
+ {
+  "title": "Boerio, Dizionario del dialetto veneziano (1867): forms of basic Italian concepts (vec)",
+  "url": "https://archive.org/details/dizionariodeldi00boergoog/page/n301/mode/1up",
+  "license": "public domain",
+  "dir": "veneto/caccia-boerio-vec"
  },
  {
   "title": "Goldoni, Opere complete: the author's glosses of his Venetian lines",
