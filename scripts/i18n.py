@@ -38,14 +38,15 @@ def norm(s):
 
 
 class Texts(HTMLParser):
-    """The whole text of each element marked data-l="it", links included: a sentence is
+    """The whole text of each element marked data-l="it" (but not translate="no"), links included: a sentence is
     translated whole, and the page puts its links back around their names."""
     def __init__(self):
         super().__init__()
         self.tag, self.depth, self.buf, self.out = None, 0, [], []
 
     def handle_starttag(self, tag, attrs):
-        if self.tag is None and dict(attrs).get("data-l") == "it":
+        a = dict(attrs)
+        if self.tag is None and a.get("data-l") == "it" and a.get("translate") != "no":   # translate="no": kept in Italian (the translations of the epigraphs)
             self.tag, self.depth, self.buf = tag, 1, []
         elif tag == self.tag:
             self.depth += 1

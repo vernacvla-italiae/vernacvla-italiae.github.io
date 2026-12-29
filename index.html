@@ -105,6 +105,7 @@ h1 .wordmark { display: block; width: min(100%, 26rem); height: auto; }
 .mottos .v { display: block; }   /* the stanza, one verse per line */   /* the stanza breaks only between its lines */
 .mottos a { color: inherit; border-bottom: 1px dotted var(--ink-faint); }
 .mottos a:hover, .mottos a:focus-visible { color: var(--link); border-bottom-color: var(--link); }
+.mottos .tr { margin: var(--f3) 0 0; font-family: var(--serif); font-style: italic; font-size: var(--s-05); color: var(--ink-faint); line-height: 1.3; }
 .mottos figcaption { font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint); letter-spacing: .01em; margin-top: var(--f3); }
 .mottos figcaption i { font-family: var(--serif); font-size: var(--s-05); }
 @media (max-width: 30rem) { .mottos { margin: var(--f13) 0; gap: var(--f8); } .mottos figure { font-size: var(--s-05); max-width: none; } .mottos figure + figure { text-align: left; align-self: flex-start; } }
@@ -572,10 +573,14 @@ window.answer = function (b, ok, done) {
 <div class="mottos">
   <figure>
     <blockquote lang="la" translate="no"><a href="https://en.wikipedia.org/wiki/De_vulgari_eloquentia" data-href-it="https://it.wikipedia.org/wiki/De_vulgari_eloquentia" title="Dante, De vulgari eloquentia">Vulgarem locutionem</a> asserimus, quam sine omni regula, <a href="https://la.wikisource.org/wiki/De_Vulgari_Eloquentia/Liber_I" title="De vulgari eloquentia I, Wikisource">nutricem imitantes</a>, accipimus</blockquote>
+    <p class="tr" data-l="en" translate="no">We call vernacular the speech that we learn without any rule, by imitating our nurse</p>
+    <p class="tr" data-l="it" lang="it" translate="no">Chiamiamo volgare la lingua che apprendiamo senza alcuna regola, imitando la nutrice</p>
     <figcaption translate="no">Dante, <i>De vulgari eloquentia</i> I, 1</figcaption>
   </figure>
   <figure>
     <blockquote lang="scn" translate="no"><span class="v"><a href="https://en.wikipedia.org/wiki/Ignazio_Buttitta" data-href-it="https://it.wikipedia.org/wiki/Ignazio_Buttitta" title="Ignazio Buttitta">Un populu</a></span> <span class="v">diventa poviru e servu</span> <span class="v">quannu ci arrubbanu <a href="https://en.wikipedia.org/wiki/Sicilian_language" data-href-it="https://it.wikipedia.org/wiki/Lingua_siciliana" title="Sicilian language" data-title-it="Lingua siciliana">a lingua</a></span> <span class="v">addutata di patri:</span> <span class="v">è persu pi sempri</span></blockquote>
+    <p class="tr" data-l="en" translate="no">A people becomes poor and enslaved when the language inherited from their fathers is stolen: it is lost forever</p>
+    <p class="tr" data-l="it" lang="it" translate="no">Un popolo diventa povero e servo quando gli rubano la lingua ereditata dai padri: è perso per sempre</p>
     <figcaption translate="no">Ignazio Buttitta, <i>Lingua e dialettu</i></figcaption>
   </figure>
 </div>
