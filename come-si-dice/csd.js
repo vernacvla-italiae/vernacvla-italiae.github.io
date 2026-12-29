@@ -173,7 +173,7 @@
           (note ? ' <span class="small">' + bi(note.it, note.en) + '</span>' : '') + '</div>';
       }).join('') + '</td></tr>';
     });
-    h += '<h4>' + bi('Forme', 'Forms') + '</h4><table class="forms"><tr><th>' + bi('varietà', 'variety') + '</th><th>' + bi('forme e fonti', 'forms and sources') + '</th></tr>' + rows + '</table>';
+    h += '<h4>' + bi('Forme', 'Forms') + '</h4><table class="forms"><tr><th>' + biT('varietà', 'variety') + '</th><th>' + bi('forme e fonti', 'forms and sources') + '</th></tr>' + rows + '</table>';
     if (gaps.length) h += '<p class="gaps">' + bi('Nessuna forma nei dizionari che abbiamo per', 'No form in the dictionaries we have for') + ' ' +
       gaps.map(function (c) {
         return '<a class="pr" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Come si dice ' + it + ' in ' + VAR[c][0]) + '">' + bi(esc(VAR[c][0]), esc(VAR[c][1])) + '</a>';
