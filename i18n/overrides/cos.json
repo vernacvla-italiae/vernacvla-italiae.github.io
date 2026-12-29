@@ -15,7 +15,7 @@
  "Mòcheno": "Mòchenu",
  "coppie": "coppie",
  "riconoscimenti": "crediti",
- "approfondimenti": "leghji",
+ "leggi": "leghji",
  "svuota": "viota",
  "I dati vengono dai testi elencati, con fonte e licenza, nel codice della pipeline (sources.py): grazie ai loro autori ed editori, e per il siciliano ad Arba Sicula, Gaetano Cipolla e Arthur Dieli.": "I dati venenu da i testi listati, cù fonte è licenza, in u codice di a pipeline (sources.py): grazie à i so autori è editori, è per u sicilianu à Arba Sicula, Gaetano Cipolla è Arthur Dieli.",
  "presente": "presente",
@@ -76,5 +76,6 @@
  "Cimbro": "Cimbru",
  "mòcheno": "mòchenu",
  "francoprovenzale": "francoprovenzale",
- "Francoprovenzale": "Francoprovenzale"
+ "Francoprovenzale": "Francoprovenzale",
+ "Sei offline: il traduttore richiede una connessione a internet.": "Site fora di linea: u traduttore hà bisognu di a reta."
 }

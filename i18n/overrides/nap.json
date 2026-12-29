@@ -4,7 +4,7 @@
  "link": "link",
  "correggi": "curregge",
  "Mòcheno": "Mòcheno",
- "approfondimenti": "liegge",
+ "leggi": "liegge",
  "Lombardo": "Lombardo",
  "Corso": "Corso",
  "Dolomiti": "Dolomiti",
@@ -64,5 +64,6 @@
  "Cimbro": "Cimbro",
  "mòcheno": "mòcheno",
  "francoprovenzale": "francoprovenzale",
- "Francoprovenzale": "Francoprovenzale"
+ "Francoprovenzale": "Francoprovenzale",
+ "curatore": "mantentore"
 }

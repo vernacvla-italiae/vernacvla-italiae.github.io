@@ -588,6 +588,18 @@
   "dir": "griko/caccia-lfsag-grk"
  },
  {
+  "title": "E. A. Poe, Il corvo, tradotto in italiano e in greco-salentino da Vito D. Palumbo, Calimera, V. Taube 1903 (archive.org PoeIlCorvo), book p. 25 (PDF p. 23): forms of basic Italian concepts (grk)",
+  "url": "https://archive.org/details/PoeIlCorvo",
+  "license": "public domain",
+  "dir": "griko/caccia-palumbo-corvo-grk"
+ },
+ {
+  "title": "V. D. Palumbo (5 parts): forms of basic Italian concepts (grk)",
+  "url": "http://www.ciuricepedi.it/fiaba-105-o-kunto-mo-signoro-mea-ce-i-signura-mali/",
+  "license": "CC BY-NC 4.0",
+  "dir": "griko/caccia-palumbo-grk"
+ },
+ {
   "title": "Rohlfs (4 parts): forms of basic Italian concepts (grk)",
   "url": "https://publikationen.badw.de/de/000916000",
   "license": "CC BY",
@@ -1036,6 +1048,12 @@
   "url": "https://archive.org/details/vocabolarionapo00ambrgoog/page/n367/mode/1up",
   "license": "public domain",
   "dir": "napoletano/caccia-d-ambra-nap"
+ },
+ {
+  "title": "De Ritis, Vocabolario napoletano lessigrafico e storico, vol. 1 (1845), p. 331: forms of basic Italian concepts (nap)",
+  "url": "https://archive.org/details/bub_gb_HRK5Tw5COm0C/page/n380/mode/1up",
+  "license": "public domain",
+  "dir": "napoletano/caccia-de-ritis-nap"
  },
  {
   "title": "Volpe, Vocabolario napolitano-italiano tascabile (1869): forms of basic Italian concepts (nap)",
