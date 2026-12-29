@@ -102,7 +102,7 @@ h1 .wordmark { display: block; width: min(100%, 26rem); height: auto; }
 .mottos figure { margin: 0; font-size: var(--s0); max-width: 100%; }
 .mottos figure + figure { text-align: right; align-self: flex-end; }
 .mottos blockquote { margin: 0; font-family: var(--serif); font-style: italic; color: var(--ink); line-height: 1.236; }
-.mottos .v { display: block; }   /* the stanza, one verse per line */   /* the stanza breaks only between its lines */
+.mottos .v { white-space: nowrap; }   /* the stanza on one line, broken only between verses */   /* the stanza breaks only between its lines */
 .mottos a { color: inherit; border-bottom: 1px dotted var(--ink-faint); }
 .mottos a:hover, .mottos a:focus-visible { color: var(--link); border-bottom-color: var(--link); }
 .mottos .tr { margin: var(--f3) 0 0; font-family: var(--serif); font-style: italic; font-size: var(--s-05); color: var(--ink-faint); line-height: 1.3; }
