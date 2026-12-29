@@ -888,6 +888,12 @@
   "dir": "lucano/caccia-d-ercole-luc"
  },
  {
+  "title": "ICCD, Catalogo generale dei Beni Culturali, scheda BDM 17 00032883 A (vanga, Montescaglioso; rilevamento Silvestrini E., 1975): forms of basic Italian concepts (luc)",
+  "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD5712788",
+  "license": "CC BY 4.0",
+  "dir": "lucano/caccia-iccd-luc"
+ },
+ {
   "title": "it.wikipedia (5 parts): forms of basic Italian concepts (luc)",
   "url": "https://it.wikipedia.org/wiki/Dialetti_dell%27area_arcaica_calabro-lucana",
   "license": "CC BY-SA 4.0",
@@ -1018,6 +1024,12 @@
   "url": "https://archive.org/details/Vocabolario-napoletano-italiano-PHAIDRA_o_84154/page/n667/mode/1up",
   "license": "public domain",
   "dir": "napoletano/caccia-andreoli-nap"
+ },
+ {
+  "title": "Ceraso, Vocabolario napoletano-italiano (1906): forms of basic Italian concepts (nap)",
+  "url": "https://archive.org/details/CerasoVocabolarioNapoletanoItaliano/page/n45/mode/1up",
+  "license": "public domain",
+  "dir": "napoletano/caccia-ceraso-nap"
  },
  {
   "title": "D'Ambra, Vocabolario napolitano-toscano domestico di arti e mestieri (1873): forms of basic Italian concepts (nap)",
@@ -1312,6 +1324,12 @@
   "url": "https://publikationen.badw.de/de/000916000",
   "license": "CC BY",
   "dir": "salentino/caccia-rohlfs-sal"
+ },
+ {
+  "title": "Romano (2 parts): forms of basic Italian concepts (sal)",
+  "url": "https://iris.unito.it/handle/2318/1725297",
+  "license": "permission of the holder",
+  "dir": "salentino/caccia-romano-sal"
  },
  {
   "title": "LFSAG, Salentine answers to the questionnaire of the Carta dei Dialetti Italiani (Gallipoli, Supersano)",
