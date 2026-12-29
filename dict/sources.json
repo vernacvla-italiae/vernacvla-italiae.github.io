@@ -1,5 +1,11 @@
 [
  {
+  "title": "AIS (22 parts): forms of basic Italian concepts (abr)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=318&point=618",
+  "license": "permission of the holder",
+  "dir": "abruzzese/caccia-ais-abr"
+ },
+ {
   "title": "Bindi, Pochi abruzzesismi d'origine latina (Atri 1888): forms of basic Italian concepts (abr)",
   "url": "https://archive.org/details/pochiabruzzesis00bindgoog/page/n33/mode/1up",
   "license": "public domain",
@@ -78,6 +84,12 @@
   "dir": "calabrese/caccia-accattatis-cal"
  },
  {
+  "title": "AIS (11 parts): forms of basic Italian concepts (cal)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=342&point=761",
+  "license": "permission of the holder",
+  "dir": "calabrese/caccia-ais-cal"
+ },
+ {
   "title": "en.wikipedia, Languages of Calabria: forms of basic Italian concepts (cal)",
   "url": "https://en.wikipedia.org/wiki/Languages_of_Calabria",
   "license": "CC BY-SA 4.0",
@@ -102,6 +114,12 @@
   "dir": "calabrese/caccia-marzano-cal"
  },
  {
+  "title": "Papanti, I parlari italiani in Certaldo alla festa del V centenario di Messer Giovanni Boccacci (Livorno, Vigo, 1875): forms of basic Italian concepts (cal)",
+  "url": "https://archive.org/details/iparlariitalian00unkngoog/page/n175/mode/1up",
+  "license": "public domain",
+  "dir": "calabrese/caccia-papanti-cal"
+ },
+ {
   "title": "Rohlfs, Vocabolario supplementare dei dialetti delle Tre Calabrie (1966-1967), vol. (2 parts): forms of basic Italian concepts (cal)",
   "url": "https://archive.org/details/vocabolario2/page/n271/mode/1up",
   "license": "permission of the holder",
@@ -112,6 +130,12 @@
   "url": "https://archive.org/details/ScerboDialettoCalabro/page/n92/mode/1up",
   "license": "public domain",
   "dir": "calabrese/caccia-scerbo-cal"
+ },
+ {
+  "title": "Zuccagni-Orlandini, Raccolta di dialetti italiani con illustrazioni etnologiche (Firenze, 1864), Dialogo tra un padrone e il suo servitore, Traduzione nel dialetto calabrese (L. Gallucci): forms of basic Italian concepts (cal)",
+  "url": "https://archive.org/details/raccoltadidialet00zuccuoft/page/n377/mode/1up",
+  "license": "public domain",
+  "dir": "calabrese/caccia-zuccagni-orlandini-cal"
  },
  {
   "title": "De Gregorio, La grecità del dialetto calabrese (1930): lexicon headwords",
@@ -234,16 +258,34 @@
   "dir": "comuni/belli-sonetti"
  },
  {
+  "title": "AIS (9 parts): forms of basic Italian concepts (cit)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=33&point=652",
+  "license": "permission of the holder",
+  "dir": "comuni/caccia-ais-cit"
+ },
+ {
   "title": "Giuseppe Gioachino Belli, Sonetti romaneschi (ed. Morandi), Wikisource: forms of basic Italian concepts (cit)",
   "url": "https://it.wikisource.org/wiki/Pagina:Sonetti_romaneschi_I.djvu/314",
   "license": "public domain",
   "dir": "comuni/caccia-belli-cit"
  },
  {
+  "title": "Berneri (2 parts): forms of basic Italian concepts (cit)",
+  "url": "https://archive.org/details/bub_gb_W8aaHj0TIKMC/page/n101",
+  "license": "public domain",
+  "dir": "comuni/caccia-berneri-cit"
+ },
+ {
   "title": "Campanelli, Fonetica del dialetto reatino (1896): forms of basic Italian concepts (cit)",
   "url": "https://archive.org/details/CampanelliDialettoReatino/page/n119/mode/1up",
   "license": "permission of the holder",
   "dir": "comuni/caccia-campanelli-cit"
+ },
+ {
+  "title": "Compagnoni, Raccolta di voci romane e marchiane poste per ordine di alfabeto con le toscane corrispondenti (Osimo 1768): forms of basic Italian concepts (cit)",
+  "url": "https://books.google.it/books?id=MjxJAAAAMAAJ&pg=PA121",
+  "license": "public domain",
+  "dir": "comuni/caccia-compagnoni-cit"
  },
  {
   "title": "Crocioni, Il dialetto di Arcevia (Ancona) (1906): forms of basic Italian concepts (cit)",
@@ -264,6 +306,12 @@
   "dir": "comuni/caccia-en-wiktionary-cit"
  },
  {
+  "title": "Gianandrea, Canti popolari marchigiani (1875): forms of basic Italian concepts (cit)",
+  "url": "https://archive.org/details/cantipopolarima00giangoog/page/n61/mode/1up",
+  "license": "public domain",
+  "dir": "comuni/caccia-gianandrea-cit"
+ },
+ {
   "title": "it.wikipedia (2 parts): forms of basic Italian concepts (cit)",
   "url": "https://it.wikipedia.org/wiki/Dialetti_marchigiani",
   "license": "CC BY-SA 4.0",
@@ -274,6 +322,12 @@
   "url": "https://archive.org/details/costumiesuperst00bergoog/page/n74/mode/1up",
   "license": "public domain",
   "dir": "comuni/caccia-pigorini-beri-cit"
+ },
+ {
+  "title": "Sindici, XIV leggende della Campagna romana (1902): forms of basic Italian concepts (cit)",
+  "url": "https://archive.org/details/xivleggendedell00sindgoog/page/n32/mode/1up",
+  "license": "public domain",
+  "dir": "comuni/caccia-sindici-cit"
  },
  {
   "title": "Ruggero Torelli (2 parts): forms of basic Italian concepts (cit)",
@@ -504,10 +558,22 @@
   "dir": "emiliano/wiktionary-traduzioni"
  },
  {
+  "title": "AIS (2 parts): forms of basic Italian concepts (frp)",
+  "url": "https://navigais-web.pd.istc.cnr.it/",
+  "license": "permission of the holder",
+  "dir": "francoprovenzale/caccia-ais-frp"
+ },
+ {
   "title": "Cerlogne, Dictionnaire du patois valdôtain, précédé de la petite grammaire (1907): forms of basic Italian concepts (frp)",
   "url": "https://archive.org/details/dictionnairedupa00cerluoft/page/n313",
   "license": "public domain",
   "dir": "francoprovenzale/caccia-cerlogne-frp"
+ },
+ {
+  "title": "Nigra (2 parts): forms of basic Italian concepts (frp)",
+  "url": "https://archive.org/details/archivioglottolo03fireuoft/page/n21/mode/1up",
+  "license": "public domain",
+  "dir": "francoprovenzale/caccia-nigra-frp"
  },
  {
   "title": "PatoisVdA, Dizionari del patois francoprovenzale per comune (62 parts): forms of basic Italian concepts (frp)",
@@ -582,10 +648,22 @@
   "dir": "friulano/wiktionary-traduzioni"
  },
  {
+  "title": "AIS (6 parts): forms of basic Italian concepts (grk)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=1207&point=748",
+  "license": "permission of the holder",
+  "dir": "griko/caccia-ais-grk"
+ },
+ {
   "title": "LFSAG (Univ. Torino), Griko of Calimera answering the ALI questionnaire: forms of basic Italian concepts (grk)",
   "url": "https://www.lfsag.unito.it/ark/calimera_ali.html",
   "license": "permission of the holder",
   "dir": "griko/caccia-lfsag-grk"
+ },
+ {
+  "title": "Morosi (4 parts): forms of basic Italian concepts (grk)",
+  "url": "https://archive.org/details/studisuidialett02morogoog/page/n16/mode/1up",
+  "license": "public domain",
+  "dir": "griko/caccia-morosi-grk"
  },
  {
   "title": "E. A. Poe, Il corvo, tradotto in italiano e in greco-salentino da Vito D. Palumbo, Calimera, V. Taube 1903 (archive.org PoeIlCorvo), book p. 25 (PDF p. 23): forms of basic Italian concepts (grk)",
@@ -706,6 +784,12 @@
   "url": "",
   "license": "CC BY-SA 4.0",
   "dir": "ladino/wiktionary-traduzioni"
+ },
+ {
+  "title": "AIS, Sprach- und Sachatlas Italiens und der Südschweiz (Jaberg & Jud 1928-1940), map 1427 Il badile (la pala); la vanga, via NavigAIS: forms of basic Italian concepts (lij)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=1427&point=184",
+  "license": "permission of the holder",
+  "dir": "ligure/caccia-ais-lij"
  },
  {
   "title": "Casaccia, Dizionario genovese-italiano (1876): forms of basic Italian concepts (lij)",
@@ -894,10 +978,28 @@
   "dir": "lombardo/wiktionary-traduzioni"
  },
  {
+  "title": "AIS (40 parts): forms of basic Italian concepts (luc)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=526&point=733",
+  "license": "permission of the holder",
+  "dir": "lucano/caccia-ais-luc"
+ },
+ {
+  "title": "Casetti e Imbriani (3 parts): forms of basic Italian concepts (luc)",
+  "url": "https://archive.org/details/cantipopolaride00unkngoog/page/n53/mode/1up",
+  "license": "public domain",
+  "dir": "lucano/caccia-casetti-e-imbriani-luc"
+ },
+ {
   "title": "D'Ercole, Dizionario materano (WikiMatera PDF): forms of basic Italian concepts (luc)",
   "url": "https://www.wikimatera.it/wp-content/uploads/2016/05/dizionario_dialetto_materano_matera.pdf",
   "license": "permission of the holder",
   "dir": "lucano/caccia-d-ercole-luc"
+ },
+ {
+  "title": "De Salvio, Studies in the dialect of Basilicata, PMLA 30 (1915) (author died 1950): forms of basic Italian concepts (luc)",
+  "url": "https://archive.org/details/jstor-456977/page/n4/mode/1up",
+  "license": "public domain",
+  "dir": "lucano/caccia-de-salvio-luc"
  },
  {
   "title": "ICCD, Catalogo generale dei Beni Culturali, scheda BDM 17 00032883 A (vanga, Montescaglioso; rilevamento Silvestrini E., 1975): forms of basic Italian concepts (luc)",
@@ -922,6 +1024,24 @@
   "url": "https://www.lucania.one/artistilucani/torremolfese/0voc.php",
   "license": "permission of the holder",
   "dir": "lucano/caccia-molfese-luc"
+ },
+ {
+  "title": "L. Ordine, Canti popolari basilischi e salernitani, in Giambattista Basile, archivio di letteratura popolare e dialettale, anno III n.3 (1885), p.23: forms of basic Italian concepts (luc)",
+  "url": "https://archive.org/details/giambattistabas00unkngoog",
+  "license": "public domain",
+  "dir": "lucano/caccia-ordine-luc"
+ },
+ {
+  "title": "Papanti, I parlari italiani in Certaldo alla festa del V centenario di Messer Giovanni Boccacci (Livorno, Vigo, 1875): forms of basic Italian concepts (luc)",
+  "url": "https://archive.org/details/iparlariitalian00unkngoog/page/n124/mode/1up",
+  "license": "public domain",
+  "dir": "lucano/caccia-papanti-luc"
+ },
+ {
+  "title": "Pasquarelli (2 parts): forms of basic Italian concepts (luc)",
+  "url": "https://archive.org/details/ArchivioPerLoStudioDelleTradizioni15/page/n85",
+  "license": "public domain",
+  "dir": "lucano/caccia-pasquarelli-luc"
  },
  {
   "title": "Rohlfs, Vocabolario supplementare dei dialetti delle Tre Calabrie (1966-1967), vol. (2 parts): forms of basic Italian concepts (luc)",
@@ -966,6 +1086,18 @@
   "dir": "mocheno/caccia-le-nostre-parole-mhn"
  },
  {
+  "title": "Schmeller, J. A., Sogenanntes Cimbrisches Wörterbuch, ed. J. Bergmann (Wien 1855), entry rund (p. 162 [224]); key 'Perg. Pergine in Tirol': forms of basic Italian concepts (mhn)",
+  "url": "https://archive.org/details/bub_gb_GCtUAAAAcAAJ/page/n167/mode/1up",
+  "license": "public domain",
+  "dir": "mocheno/caccia-schmeller-mhn"
+ },
+ {
+  "title": "Tirolischer Sprachatlas (Klein, Schmitt, Kühebacher 1965-1971), vol. III map 97 'Almpferch', via VerbaAlpina (version 23/2), concept C644 PFERCH (UMZÄUNUNG FÜR NUTZTIERE): forms of basic Italian concepts (mhn)",
+  "url": "https://www.verba-alpina.gwi.uni-muenchen.de/?api=1&action=getRecord&id=C644&version=232&format=json",
+  "license": "CC BY-SA 4.0",
+  "dir": "mocheno/caccia-tirolischer-sprachatlas-mhn"
+ },
+ {
   "title": "Wiktionary (6 parts): forms of basic Italian concepts (mhn)",
   "url": "https://en.wiktionary.org/wiki/gèlt#M%C3%B2cheno",
   "license": "CC BY-SA 4.0",
@@ -984,6 +1116,18 @@
   "dir": "molisano/altobello-fronte"
  },
  {
+  "title": "AIS (45 parts): forms of basic Italian concepts (mol)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=31&point=666",
+  "license": "permission of the holder",
+  "dir": "molisano/caccia-ais-mol"
+ },
+ {
+  "title": "Amorosa, Riccia nella storia e nel folk-lore (1903): forms of basic Italian concepts (mol)",
+  "url": "https://books.google.com/books?id=eX4uAAAAYAAJ&pg=PA322",
+  "license": "public domain",
+  "dir": "molisano/caccia-amorosa-mol"
+ },
+ {
   "title": "Cremonese, Vocabolario del dialetto agnonese (1893): forms of basic Italian concepts (mol)",
   "url": "https://archive.org/details/vocabolariodeldi00crem/page/n85/mode/1up",
   "license": "public domain",
@@ -996,10 +1140,34 @@
   "dir": "molisano/caccia-d-ovidio-mol"
  },
  {
+  "title": "Fruscella, La lingua parlata di Montagano nel Sannio (Firenze 1866): forms of basic Italian concepts (mol)",
+  "url": "https://archive.org/details/bub_gb_pKKYJx7hwy4C/page/n7/mode/1up",
+  "license": "public domain",
+  "dir": "molisano/caccia-fruscella-mol"
+ },
+ {
+  "title": "A. Garbini, Antroponimie ed omonimie nel campo della zoologia popolare, II: Omonimie, vol. 1 (Verona 1925): forms of basic Italian concepts (mol)",
+  "url": "https://archive.org/details/2-Omonimie-vol-1-PHAIDRA_o_90366/page/n1070",
+  "license": "public domain",
+  "dir": "molisano/caccia-garbini-mol"
+ },
+ {
   "title": "it.wikipedia, Dialetti molisani: forms of basic Italian concepts (mol)",
   "url": "https://it.wikipedia.org/wiki/Dialetti_molisani",
   "license": "CC BY-SA 4.0",
   "dir": "molisano/caccia-it-wikipedia-mol"
+ },
+ {
+  "title": "Melillo, Canti del popolo di Campobasso, in Giambattista Basile. Archivio di letteratura popolare, anno II (1884), n. 6, p. 43: forms of basic Italian concepts (mol)",
+  "url": "https://archive.org/details/giambattistabas01unkngoog/page/n157/mode/1up",
+  "license": "public domain",
+  "dir": "molisano/caccia-melillo-mol"
+ },
+ {
+  "title": "Papanti (8 parts): forms of basic Italian concepts (mol)",
+  "url": "https://archive.org/details/iparlariitalian00unkngoog/page/n323/mode/1up",
+  "license": "public domain",
+  "dir": "molisano/caccia-papanti-mol"
  },
  {
   "title": "Volgarmente, il dizionario urbano (user-contributed): forms of basic Italian concepts (mol)",
@@ -1272,6 +1440,30 @@
   "dir": "piemontese/wiktionary-traduzioni"
  },
  {
+  "title": "Abbatescianni, Fonologia del dialetto barese, in Annuario del R. Istituto tecnico e nautico di Bari (Bari 1896): forms of basic Italian concepts (apu)",
+  "url": "https://books.google.it/books?id=aPfq3VPfy9AC&pg=PA67",
+  "license": "public domain",
+  "dir": "pugliese/caccia-abbatescianni-apu"
+ },
+ {
+  "title": "AIS (18 parts): forms of basic Italian concepts (apu)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=1152&point=706",
+  "license": "permission of the holder",
+  "dir": "pugliese/caccia-ais-apu"
+ },
+ {
+  "title": "Anonimo, Cenni storici e filologici intorno a Canosa e al dialetto Canosino, in Giambattista Basile. Archivio di letteratura popolare, anno II n. 10 (Napoli, 15 ottobre 1884), p. 80: forms of basic Italian concepts (apu)",
+  "url": "https://archive.org/details/giambattistabas01unkngoog/page/n194/mode/1up",
+  "license": "public domain",
+  "dir": "pugliese/caccia-anonimo-canosa-apu"
+ },
+ {
+  "title": "De Noto, Appunti di fonetica sul dialetto di Taranto (vocalismo e consonantismo) (Trani 1897), BSB copy L.lat.f. 711 g: forms of basic Italian concepts (apu)",
+  "url": "https://www.digitale-sammlungen.de/en/view/bsb11814533?page=42",
+  "license": "public domain",
+  "dir": "pugliese/caccia-de-noto-apu"
+ },
+ {
   "title": "De Vincentiis, Vocabolario del dialetto tarantino in corrispondenza della lingua italiana (Taranto, 1872), Indice metodico italiano-tarantino: forms of basic Italian concepts (apu)",
   "url": "https://archive.org/details/bub_gb_SrUYXFxbIlMC/page/n242/mode/1up",
   "license": "public domain",
@@ -1302,16 +1494,52 @@
   "dir": "pugliese/caccia-nitti-di-vito-apu"
  },
  {
+  "title": "Papanti (11 parts): forms of basic Italian concepts (apu)",
+  "url": "https://archive.org/details/iparlariitalian00villgoog/page/n198/mode/1up",
+  "license": "public domain",
+  "dir": "pugliese/caccia-papanti-apu"
+ },
+ {
   "title": "roa-tara.wikipedia, article (18 parts): forms of basic Italian concepts (apu)",
   "url": "https://roa-tara.wikipedia.org/wiki/Àrvule",
   "license": "CC BY-SA 4.0",
   "dir": "pugliese/caccia-roa-tara-wikipedia-apu"
  },
  {
+  "title": "G.-D. Rossignoli, Un po' di appunti allo anonimo scrittore dei Cenni storici e del dialetto di Canosa (lettera, Canosa di Puglia 21 gennaio 1885), in Giambattista Basile. Archivio di letteratura popolare, anno III (Napoli 1885), pp. 15-16: forms of basic Italian concepts (apu)",
+  "url": "https://archive.org/details/giambattistabas00unkngoog/page/n26/mode/1up",
+  "license": "public domain",
+  "dir": "pugliese/caccia-rossignoli-apu"
+ },
+ {
+  "title": "Salvioni, Appunti diversi sui dialetti meridionali (Studi romanzi 6, Roma 1909): forms of basic Italian concepts (apu)",
+  "url": "https://archive.org/details/SalvioniAppuntiDiversi/page/n35/mode/1up",
+  "license": "public domain",
+  "dir": "pugliese/caccia-salvioni-apu"
+ },
+ {
+  "title": "Schneegans, review of Abbatescianni, Fonologia del dialetto barese, and Nitti di Vito, Il dialetto di Bari, Zeitschrift für romanische Philologie 21 (1897): forms of basic Italian concepts (apu)",
+  "url": "https://archive.org/details/zeitschriftfrr21tbuoft/page/n432/mode/1up",
+  "license": "public domain",
+  "dir": "pugliese/caccia-schneegans-apu"
+ },
+ {
+  "title": "Villani, Vocabolario domestico del dialetto foggiano (Napoli 1929; Carlo Villani, Foggia 1855 - Napoli 1931), digitised by the Biblioteca provinciale La Magna Capitana, Foggia (Internet Culturale): forms of basic Italian concepts (apu)",
+  "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3Awww.internetculturale.sbn.it%2FTeca%3A20%3ANT0000%3ANAP0052061&teca=MagTeca%20-%20ICCU&mode=all",
+  "license": "public domain",
+  "dir": "pugliese/caccia-villani-apu"
+ },
+ {
   "title": "Zingarelli, Il dialetto di Cerignola, Archivio glottologico italiano 15 (1899-1901): forms of basic Italian concepts (apu)",
   "url": "https://archive.org/details/archivioglottolo15fireuoft/page/n97/mode/1up",
   "license": "public domain",
   "dir": "pugliese/caccia-zingarelli-apu"
+ },
+ {
+  "title": "Zuccagni-Orlandini, Raccolta di dialetti italiani con illustrazioni etnologiche (Firenze 1864), Dialogo ... tradotto nel dialetto di Foggia: forms of basic Italian concepts (apu)",
+  "url": "https://archive.org/details/raccoltadidialet00zuccuoft/page/n387/mode/1up",
+  "license": "public domain",
+  "dir": "pugliese/caccia-zuccagni-orlandini-apu"
  },
  {
   "title": "De Vincentiis, Vocabolario del dialetto tarantino (1872)",
@@ -1326,6 +1554,18 @@
   "dir": "pugliese/wiktionary-glosse-tarantino"
  },
  {
+  "title": "AIS (5 parts): forms of basic Italian concepts (sal)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=984&point=729",
+  "license": "permission of the holder",
+  "dir": "salentino/caccia-ais-sal"
+ },
+ {
+  "title": "Gorgoni (3 parts): forms of basic Italian concepts (sal)",
+  "url": "https://archive.org/details/GorgoniVocabolarioAgronomico/page/n170/mode/1up",
+  "license": "public domain",
+  "dir": "salentino/caccia-gorgoni-sal"
+ },
+ {
   "title": "it.wikipedia, Dialetto leccese: forms of basic Italian concepts (sal)",
   "url": "https://it.wikipedia.org/wiki/Dialetto_leccese",
   "license": "CC BY-SA 4.0",
@@ -1336,6 +1576,18 @@
   "url": "https://www.lfsag.unito.it/ark/supersano.html",
   "license": "permission of the holder",
   "dir": "salentino/caccia-lfsag-sal"
+ },
+ {
+  "title": "Pietro Pellizzari, Fiabe e canzoni popolari del contado di Maglie in Terra d'Otranto (Maglie 1881), fiaba in dialetto p. 22 con traduzione italiana dell'autore p. 28: forms of basic Italian concepts (sal)",
+  "url": "https://archive.org/details/fiabe-e-canzoni-popolari-del-contado-di",
+  "license": "public domain",
+  "dir": "salentino/caccia-pellizzari-sal"
+ },
+ {
+  "title": "Vittorio Pepe, Piccolo vocabolario metodico del dialetto della provincia di Lecce tradotto in lingua italiana (Brindisi 1896), p. 13: forms of basic Italian concepts (sal)",
+  "url": "https://archive.org/details/piccolovocabolar00pepe/page/n18/mode/1up",
+  "license": "public domain",
+  "dir": "salentino/caccia-pepe-sal"
  },
  {
   "title": "Rohlfs, Vocabolario dei dialetti (4 parts): forms of basic Italian concepts (sal)",
@@ -1518,6 +1770,12 @@
   "dir": "veneto/boerio-indice"
  },
  {
+  "title": "AIS, Sprach- und Sachatlas Italiens und der Südschweiz (Jaberg & Jud 1928-1940), map 444 Il topo (piccolo), via NavigAIS: forms of basic Italian concepts (vec)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=444&point=364",
+  "license": "permission of the holder",
+  "dir": "veneto/caccia-ais-vec"
+ },
+ {
   "title": "Boerio, Dizionario del dialetto veneziano (1867): forms of basic Italian concepts (vec)",
   "url": "https://archive.org/details/dizionariodeldi00boergoog/page/n301/mode/1up",
   "license": "public domain",
@@ -1528,6 +1786,12 @@
   "url": "https://archive.org/details/dizionariovicen00pajegoog/page/n109/mode/1up",
   "license": "public domain",
   "dir": "veneto/caccia-pajello-vec"
+ },
+ {
+  "title": "Sografi, Le convenienze teatrali, farsa, in Il teatro moderno applaudito, tomo I (Venezia 1799) [leaf 34]: forms of basic Italian concepts (vec)",
+  "url": "https://archive.org/details/bub_gb_sFT_m3a0hCUC/page/n34/mode/1up",
+  "license": "public domain",
+  "dir": "veneto/caccia-sografi-vec"
  },
  {
   "title": "Goldoni, Opere complete: the author's glosses of his Venetian lines",
