@@ -168,16 +168,40 @@
   "dir": "calabrese/scerbo-calabro"
  },
  {
+  "title": "Bidese, Il cimbro, Linguistik online 130 (6/24): forms of basic Italian concepts (cim)",
+  "url": "https://doi.org/10.13092/lo.129.11151",
+  "license": "CC BY 4.0",
+  "dir": "cimbro/caccia-bidese-cim"
+ },
+ {
   "title": "F. e C. Cipolla, Dei coloni tedeschi nei XIII Comuni veronesi, Archivio glottologico italiano VIII (1882-84), lessico, p. 204: forms of basic Italian concepts (cim)",
   "url": "https://archive.org/details/archivioglottolo08fireuoft/page/n213/mode/1up",
   "license": "public domain",
   "dir": "cimbro/caccia-cipolla-cim"
  },
  {
+  "title": "Piermodesto Dalla Costa, Vil bourt vome preghtan bia preghtent i Cimbri / Molti vocaboli del parlar come parlano i Cimbri (Padova 1763), Dittionario cimbrico: forms of basic Italian concepts (cim)",
+  "url": "https://archive.org/details/10583525bsb/page/n38/mode/1up",
+  "license": "public domain",
+  "dir": "cimbro/caccia-dalla-costa-cim"
+ },
+ {
   "title": "Ferracin, Boniolo, Bortpuoch: Dizionario della lingua cimbra dei Tredici Comuni (Tzimbar APS, Giazza/Ljetzan): forms of basic Italian concepts (cim)",
   "url": "https://tautsch.smallcodes.com/index.jsp",
   "license": "permission of the holder",
   "dir": "cimbro/caccia-ferracin-cim"
+ },
+ {
+  "title": "Wiktionnaire (4 parts): forms of basic Italian concepts (cim)",
+  "url": "https://fr.wiktionary.org/wiki/but",
+  "license": "CC BY-SA 4.0",
+  "dir": "cimbro/caccia-fr-wiktionary-cim"
+ },
+ {
+  "title": "Wikipedia (2 parts): forms of basic Italian concepts (cim)",
+  "url": "https://it.wikipedia.org/wiki/Lingua_cimbra#Breve_elenco_comparativo",
+  "license": "CC BY-SA 4.0",
+  "dir": "cimbro/caccia-it-wikipedia-cim"
  },
  {
   "title": "Le nostre parole / Unsere Wörter (3 parts): forms of basic Italian concepts (cim)",
@@ -192,10 +216,22 @@
   "dir": "cimbro/caccia-panieri-cim"
  },
  {
+  "title": "Marco Pezzo (2 parts): forms of basic Italian concepts (cim)",
+  "url": "https://archive.org/details/deicimbriverones00pezz/page/n73/mode/1up",
+  "license": "public domain",
+  "dir": "cimbro/caccia-pezzo-cim"
+ },
+ {
   "title": "Schmeller, Sogenanntes cimbrisches Wörterbuch (1855): forms of basic Italian concepts (cim)",
   "url": "https://archive.org/details/bub_gb_GCtUAAAAcAAJ/page/n182",
   "license": "public domain",
   "dir": "cimbro/caccia-schmeller-cim"
+ },
+ {
+  "title": "VerbaAlpina version 23/2, crowdsourcing data, community record Luserna (A19522): forms of basic Italian concepts (cim)",
+  "url": "https://www.verba-alpina.gwi.uni-muenchen.de/?api=1&action=getRecord&id=A19522&version=232&format=json",
+  "license": "CC BY-SA 4.0",
+  "dir": "cimbro/caccia-verbaalpina-cim"
  },
  {
   "title": "Wiktionary (3 parts): forms of basic Italian concepts (cim)",
@@ -726,6 +762,42 @@
   "dir": "ladino/apertium-lld-ita"
  },
  {
+  "title": "AIS, Sprach- und Sachatlas Italiens und der Südschweiz (Jaberg & Jud 1928-1940), map 166 \"respirare\", via NavigAIS: forms of basic Italian concepts (lld)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=166&point=305",
+  "license": "permission of the holder",
+  "dir": "ladino/caccia-ais-lld"
+ },
+ {
+  "title": "AIS (7 parts): forms of basic Italian concepts (lld_fassan)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=166&point=313",
+  "license": "permission of the holder",
+  "dir": "ladino/caccia-ais-lld-fassan"
+ },
+ {
+  "title": "AIS (8 parts): forms of basic Italian concepts (lld_gherd)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=166&point=312",
+  "license": "permission of the holder",
+  "dir": "ladino/caccia-ais-lld-gherd"
+ },
+ {
+  "title": "ALD-I (5 parts): forms of basic Italian concepts (lld)",
+  "url": "https://www.ald.gwi.uni-muenchen.de/karte/?nr=84&db=ald1",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-ald-lld"
+ },
+ {
+  "title": "ALD-I (23 parts): forms of basic Italian concepts (lld_fassan)",
+  "url": "https://www.ald.gwi.uni-muenchen.de/karte/?nr=87&db=ald1",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-ald-lld-fassan"
+ },
+ {
+  "title": "ALD-I (44 parts): forms of basic Italian concepts (lld_gherd)",
+  "url": "https://www.ald.gwi.uni-muenchen.de/karte/?nr=84&db=ald1",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-ald-lld-gherd"
+ },
+ {
   "title": "Alton, Die ladinischen Idiome in Ladinien, Gröden, Fassa, Buchenstein, Ampezzo (1879): forms of basic Italian concepts (lld)",
   "url": "https://archive.org/details/dieladinischeni01altogoog/page/n288",
   "license": "public domain",
@@ -736,6 +808,12 @@
   "url": "https://archive.org/details/dieladinischeni01altogoog/page/n385",
   "license": "public domain",
   "dir": "ladino/caccia-alton-lld-fassan"
+ },
+ {
+  "title": "Alton, Die ladinischen Idiome in Ladinien, Gröden, Fassa, Buchenstein, Ampezzo (1879): forms of basic Italian concepts (lld_gherd)",
+  "url": "https://archive.org/details/dieladinischeni01altogoog/page/n370",
+  "license": "public domain",
+  "dir": "ladino/caccia-alton-lld-gherd"
  },
  {
   "title": "DILF, Dizionario italiano - ladino fassano (Istitut Cultural Ladin \"majon di fascegn\"), online edition: forms of basic Italian concepts (lld_fassan)",
@@ -750,6 +828,18 @@
   "dir": "ladino/caccia-dizionario-italiano-ladino-lld"
  },
  {
+  "title": "en.wiktionary (4 parts): forms of basic Italian concepts (lld_fassan)",
+  "url": "https://en.wiktionary.org/wiki/sablon",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-en-wiktionary-lld-fassan"
+ },
+ {
+  "title": "en.wiktionary (8 parts): forms of basic Italian concepts (lld_gherd)",
+  "url": "https://en.wiktionary.org/wiki/sablon",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-en-wiktionary-lld-gherd"
+ },
+ {
   "title": "Forni, Dizionario italiano - ladino gardenese (Istitut Ladin Micurà de Rü, 2013), online edition: forms of basic Italian concepts (lld_gherd)",
   "url": "https://forniita.ladinternet.it/",
   "license": "permission of the holder",
@@ -760,6 +850,48 @@
   "url": "https://archive.org/details/ladinischeworterausdendolomi/page/n112",
   "license": "public domain",
   "dir": "ladino/caccia-gartner-lld-gherd"
+ },
+ {
+  "title": "lld.wikipedia, Ferata (trasport): forms of basic Italian concepts (lld_fassan)",
+  "url": "https://lld.wikipedia.org/wiki/Ferata_(trasport)",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-lld-wikipedia-lld-fassan"
+ },
+ {
+  "title": "lld.wikipedia (9 parts): forms of basic Italian concepts (lld_gherd)",
+  "url": "https://lld.wikipedia.org/wiki/Film",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-lld-wikipedia-lld-gherd"
+ },
+ {
+  "title": "Vian, Gröden, der Grödner und seine Sprache (1864): forms of basic Italian concepts (lld_fassan)",
+  "url": "https://archive.org/details/grdendergrdneru00viangoog/page/n127",
+  "license": "public domain",
+  "dir": "ladino/caccia-vian-lld-fassan"
+ },
+ {
+  "title": "Vian, Gröden, der Grödner und seine Sprache (1864): forms of basic Italian concepts (lld_gherd)",
+  "url": "https://archive.org/details/grdendergrdneru00viangoog/page/n113",
+  "license": "public domain",
+  "dir": "ladino/caccia-vian-lld-gherd"
+ },
+ {
+  "title": "Videsott, Vocabolar dl ladin leterar (VLL) 1, 2020: forms of basic Italian concepts (lld)",
+  "url": "https://library.oapen.org/handle/20.500.12657/22501",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-videsott-lld"
+ },
+ {
+  "title": "Videsott, Vocabolar dl ladin leterar (VLL), 2020: forms of basic Italian concepts (lld_fassan)",
+  "url": "https://library.oapen.org/handle/20.500.12657/22501",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-videsott-lld-fassan"
+ },
+ {
+  "title": "Videsott, Vocabolar dl ladin leterar (VLL) 1, 2020: forms of basic Italian concepts (lld_gherd)",
+  "url": "https://library.oapen.org/handle/20.500.12657/22501",
+  "license": "CC BY-SA 4.0",
+  "dir": "ladino/caccia-videsott-lld-gherd"
  },
  {
   "title": "PanLex, Fascian Ladin words with their Italian equivalents (lld-000)",
