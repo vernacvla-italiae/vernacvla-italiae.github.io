@@ -38,6 +38,7 @@
  "Valle d'Aosta e valli del Piemonte occidentale": "Val d'Aoste e valle d'u Piemonte occidentale",
  "coppie": "coppie",
  "frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara": "frasce o vôsce d'a varietà cu 'a traduzione lore jndr'à 'u taliane o jndr'à 'u 'nglese, da 'u quale 'u modelle 'mbare",
+ "curatori": "curature",
  "chrF++ misura da 0 a 100 quanto la traduzione si avvicina a quella di riferimento; prima e dopo sono i punteggi di NLLB-200 3.3B sul nostro insieme di test, senza e con l'adattamento a tutte le varietà, calcolati solo sulle frasi di test la cui versione italiana o inglese non compare nei dati di addestramento di alcuna varietà; n è il numero di queste frasi, e — indica una direzione che ne ha meno di 50": "chrF++ mesure da 0 a 100 quande 'a traduzione s'avvicine a quidde de referimende; apprime e apprisse sò le pundegge de NLLB-200 3.3B sus a 'u 'nzieme nuèstre de teste, senza e cu l'adattamende a tutte le varietà, calcolate sulamende sus a le frase de teste ca 'a versione taliane o 'nglese non ge compare jndr'à le date de addestramende de nisciuna varietà; n jè 'u numere de ste frase, e  indiche 'na direzione ca ne tène mene de 50",
  "mostra meno ↑": "'ndruche mene ↑",
  "mostra tutto ↓": "'ndruche tutte ↓",

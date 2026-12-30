@@ -34,6 +34,7 @@
  "Puglia": "Puglia",
  "Valle d'Aosta e valli del Piemonte occidentale": "Val d'Aosta e valadas del Piemont occidental",
  "frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara": "frases o vòts de la varietat amb lor traduccion en italian o en anglés, d'ont lo modèl apren",
+ "curatori": "curators",
  "chrF++ misura da 0 a 100 quanto la traduzione si avvicina a quella di riferimento; prima e dopo sono i punteggi di NLLB-200 3.3B sul nostro insieme di test, senza e con l'adattamento a tutte le varietà, calcolati solo sulle frasi di test la cui versione italiana o inglese non compare nei dati di addestramento di alcuna varietà; n è il numero di queste frasi, e — indica una direzione che ne ha meno di 50": "chrF++ mesura de 0 a 100 çò que la traduccion s'apròpa a aquela de referéncia; abans e après son los punts de NLLB-200 3.3B sus nòstre ensemblo de tèst, sens e amb l'adaptacion a totas las varietats, calculats solament sus las frasas de tèst que la version italiana o anglesa apareis pas dins las donadas d'entraïnament de cap de varietat; n es lo nombre d'aquestas frasas, e indica una direccion qu'a mens de 50",
  "mostra meno ↑": "Mostrar mens ↑",
  "mostra tutto ↓": "mostrar tot ↓",

@@ -40,6 +40,7 @@
  "Lazio, Umbria, Marche, Toscana": "Lazio, Umbria, Marche, Toscana",
  "Valle d'Aosta e valli del Piemonte occidentale": "Valle d'Aosta e valli d'u Piemonte occidentale",
  "frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara": "fràzze o vóce d'a varietà chə la traduzione lorə 'n taliàne o 'n'inglese, da che 'u mudeàle 'mpara",
+ "curatori": "curaturə",
  "chrF++ misura da 0 a 100 quanto la traduzione si avvicina a quella di riferimento; prima e dopo sono i punteggi di NLLB-200 3.3B sul nostro insieme di test, senza e con l'adattamento a tutte le varietà, calcolati solo sulle frasi di test la cui versione italiana o inglese non compare nei dati di addestramento di alcuna varietà; n è il numero di queste frasi, e — indica una direzione che ne ha meno di 50": "chrF++ misura da 0 a 100 quande 'a traduzione s'avvicina a chella de referimende; prime e doppe sò le puntegge de NLLB-200 3.3B sopr'a 'nzieme de teste, senza e cu l'adattamende a tutte le varietà, calcolate sulamende sus'a le frase de teste la cui versione italiana o inglese non compare dint'a le date de addestramende de nisciuna varietà; n è 'u numere de ste frase, e  indiche 'na direzione che ne tène mene de 50",
  "mostra meno ↑": "fà vedè mene ↑",
  "mostra tutto ↓": "fà vedè tutte ↓",
