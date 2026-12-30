@@ -367,6 +367,7 @@ footer { border-top: 1px solid var(--rule); margin-top: var(--f34); padding-top:
 .varieties tr[data-v]:hover td, .varieties tr.sel td { background: var(--tone-2); }
 .varieties td button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 .varieties td.who a { white-space: nowrap; }
+.varieties td.who .refs, dd .refs { display: block; font-size: var(--s-075); color: var(--ink-faint); }
 .varieties tr[data-v]:hover td:first-child, .varieties tr.sel td:first-child { color: var(--accent); }
 .map [data-v] { cursor: pointer; }
 .map path.sel, .map circle.sel { stroke: var(--ink); stroke-width: 1.6; }
@@ -981,7 +982,7 @@ window.answer = function (b, ok, done) {
 <table>
   <tr><th><span data-l="en">variety</span><span data-l="it" lang="it">varietà</span></th><th><span data-l="en">parallel pairs</span><span data-l="it" lang="it">coppie parallele</span></th><th><span data-l="en">maintainer</span><span data-l="it" lang="it">curatore</span></th></tr>
   <tr data-v="srd"><td><button type="button">Sardu</button><span class="vn"><span data-l="en">Sardinian</span><span data-l="it" lang="it">sardo</span></span></td><td>350 609</td><td class="who"><a class="join" href="mailto:vernacvla-italiae@googlegroups.com?subject=Vernacvla%20Itali%C3%A6%3A%20Sardu"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
-  <tr data-v="lmo"><td><button type="button">Lombard</button><span class="vn"><span data-l="it" lang="it">lombardo</span></span></td><td>251 546</td><td class="who"><a href="https://github.com/edoardosignoroni">Edi Signoroni</a></td></tr>
+  <tr data-v="lmo"><td><button type="button">Lombard</button><span class="vn"><span data-l="it" lang="it">lombardo</span></span></td><td>251 546</td><td class="who" data-f="1"><a href="https://github.com/edoardosignoroni">Edi Signoroni</a><span class="refs"><a href="https://aclanthology.org/2026.loresmt-1.5/"><span data-l="en">paper</span><span data-l="it" lang="it">articolo</span></a> · <a href="https://github.com/edoardosignoroni/paci-mt">PacìMT</a> · <a href="https://huggingface.co/datasets/Audhwer/paci-mt-data"><span data-l="en">data</span><span data-l="it" lang="it">dati</span></a> · <a href="https://github.com/edoardosignoroni/lmo_graphia"><span data-l="en">orthographies</span><span data-l="it" lang="it">grafie</span></a></span></td></tr>
   <tr data-v="vec"><td><button type="button">Vèneto</button><span class="vn"><span data-l="en">Venetian</span><span data-l="it" lang="it">veneto</span></span></td><td>173 692</td><td class="who"><a class="join" href="mailto:vernacvla-italiae@googlegroups.com?subject=Vernacvla%20Itali%C3%A6%3A%20V%C3%A8neto"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
   <tr data-v="lij"><td><button type="button">Ligure</button><span class="vn"><span data-l="en">Ligurian</span></span></td><td>156 328</td><td class="who"><a class="join" href="mailto:vernacvla-italiae@googlegroups.com?subject=Vernacvla%20Itali%C3%A6%3A%20Ligure"><span data-l="en">join</span><span data-l="it" lang="it">unisciti</span></a></td></tr>
   <tr data-v="scn"><td><button type="button">Sicilianu</button><span class="vn"><span data-l="en">Sicilian</span><span data-l="it" lang="it">siciliano</span></span></td><td>148 422</td><td class="who"><a href="https://www.wdowiak.me">Eryk Wdowiak</a></td></tr>
@@ -1947,7 +1948,7 @@ document.addEventListener('click', function (e) {
     var h = '<h3>' + native + '</h3><div class="sub">' + d.name + ' &middot; ' + d.area + ' &middot; ' + d.code + '</div>' + (d.note ? '<p class="note">' + d.note + '</p>' : '') + '<dl>';
     h += '<dt>' + L('pairs', 'coppie') + '</dt><dd><span class="num">' + document.querySelector('#varieties tr[data-v="' + v + '"] td:nth-child(2)').textContent + '</span>' +
       '<span class="fine">' + L('sentences or entries of the variety with their translation into Italian or English, from which the model learns', 'frasi o voci della varietà con la loro traduzione in italiano o in inglese, da cui il modello impara') + '</span></dd>';
-    h += '<dt>' + L('maintainer', 'curatore') + '</dt><dd>' + document.querySelector('#varieties tr[data-v="' + v + '"] td.who').innerHTML + '</dd>';
+    h += '<dt>' + L('maintainer', document.querySelector('#varieties tr[data-v="' + v + '"] td.who').dataset.f ? 'curatrice' : 'curatore') + '</dt><dd>' + document.querySelector('#varieties tr[data-v="' + v + '"] td.who').innerHTML + '</dd>';
     var src = SRC[v] || [];
     h += '<dt>' + L('main sources', 'fonti principali') + '</dt><dd><ul>' + src.map(function (s) {
       var t = s[5] !== s[0] ? L(s[0], s[5]) : s[0], lic = s[6] !== s[2] ? L(s[2], s[6]) : s[2];
