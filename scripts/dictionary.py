@@ -108,7 +108,8 @@ def lexicon(d):
             # a lexicon: most entries one or two words on the side of the variety; in a vocabulary with
             # phrases besides (at least half the rows short) only the short rows are taken, below
             short = sum(len(r["text"].split()) <= 2 for r in rows)
-            if name == "lexicon.tsv" or rows and (short > .9 * len(rows) or
+            # a word hunt (caccia-*) gives the names of one concept, multiword ones too ("bųtū́ dẹl vẹ̄́tęr")
+            if name == "lexicon.tsv" or d.name.startswith("caccia-") or rows and (short > .9 * len(rows) or
                                                   short >= .5 * len(rows) and not SENTENCES.search(d.name)):
                 return rows, read(d / "dict-only.tsv")
     return [], []

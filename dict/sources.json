@@ -852,6 +852,12 @@
   "dir": "lombardo/banfi-voci"
  },
  {
+  "title": "AIS, Sprach- und Sachatlas Italiens und der Südschweiz (Jaberg & Jud 1928-1940), map 130 L'ombellico, via NavigAIS: forms of basic Italian concepts (lmo_east)",
+  "url": "https://navigais-web.pd.istc.cnr.it/?map=130&point=229",
+  "license": "permission of the holder",
+  "dir": "lombardo/caccia-ais-lmo-east"
+ },
+ {
   "title": "Angiolini, Vocabolario milanese-italiano (1897), Repertorio italiano-milanese: forms of basic Italian concepts (lmo)",
   "url": "https://archive.org/details/vocabolariomilan00angiuoft/page/n1062",
   "license": "public domain",
