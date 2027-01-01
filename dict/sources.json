@@ -72,6 +72,12 @@
   "dir": "abruzzese/romani-abruzzesismi"
  },
  {
+  "title": "Vocabolario del dialetto altamurano, Italiano-Dialetto (G. Petronella and B. Fiorenzo), Wayback copy: forms of basic Italian concepts (alt)",
+  "url": "https://web.archive.org/web/2020/http://dialettoaltamura.altervista.org/",
+  "license": "permission of the holder",
+  "dir": "altamurano/caccia-dialettoaltamura-alt"
+ },
+ {
   "title": "Petronella and Fiorenzo, Vocabolario del dialetto altamurano (dialettoaltamura.altervista.org, Wayback Machine copy) (2 parts): forms of basic Italian concepts (alt)",
   "url": "https://web.archive.org/web/2020/http://dialettoaltamura.altervista.org/a.html",
   "license": "permission of the holder",
@@ -438,10 +444,22 @@
   "dir": "corso/caccia-apertium-cos-ita-cos"
  },
  {
+  "title": "Domenico Carlotti, Racconti e leggende di Cirnu bella, con un piccolo lessico (1930): forms of basic Italian concepts (cos)",
+  "url": "https://bucullezzione.univ-corse.fr/s/bucullezzione/item/2031",
+  "license": "public domain",
+  "dir": "corso/caccia-carlotti-cos"
+ },
+ {
   "title": "F. D. Falcucci, Vocabolario dei dialetti, geografia e costumi della Corsica (Cagliari 1915), p. 357: forms of basic Italian concepts (cos)",
   "url": "https://books.google.it/books?id=JfwlAAAAMAAJ&pg=PA357",
   "license": "public domain",
   "dir": "corso/caccia-falcucci-cos"
+ },
+ {
+  "title": "Wiktionnaire contributors; extraction by Tatu Ylonen (kaikki.org), French Wiktionary (Wiktionnaire), Corsican entries, as extracted by kaikki.org (wiktextract): forms of basic Italian concepts (cos)",
+  "url": "https://fr.wiktionary.org/wiki/attitudina",
+  "license": "CC BY-SA 4.0",
+  "dir": "corso/caccia-fr-wiktionary-cos"
  },
  {
   "title": "Guarnerio, Note etimologiche e lessicali corse (Rendiconti R. Ist. Lombardo XLVIII, 1915): forms of basic Italian concepts (cos)",
@@ -516,6 +534,18 @@
   "dir": "emiliano/azzi-ferrarese"
  },
  {
+  "title": "Nuovo dizionario usuale tascabile del dialetto bolognese: forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/nuovodizionario00auregoog",
+  "license": "public domain",
+  "dir": "emiliano/caccia-aureli-eml"
+ },
+ {
+  "title": "Vocabolario domestico ferrarese-italiano: forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/vocabolariodome00azzigoog",
+  "license": "public domain",
+  "dir": "emiliano/caccia-azzi-eml"
+ },
+ {
   "title": "Coronedi Berti, Vocabolario bolognese italiano (2 parts): forms of basic Italian concepts (eml)",
   "url": "https://archive.org/details/vocabolariobolo02bertgoog/page/n352/mode/1up",
   "license": "public domain",
@@ -540,6 +570,12 @@
   "dir": "emiliano/caccia-foresti-eml"
  },
  {
+  "title": "Vocabolario parmigiano-italiano (4 parts): forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/vocabolarioparm03malagoog",
+  "license": "public domain",
+  "dir": "emiliano/caccia-malaspina-eml"
+ },
+ {
   "title": "Maranesi, Piccolo vocabolario del dialetto modenese (1869): forms of basic Italian concepts (eml)",
   "url": "https://archive.org/details/piccolovocabola00maragoog/page/n23/mode/1up",
   "license": "public domain",
@@ -558,10 +594,28 @@
   "dir": "emiliano/caccia-morri-eml"
  },
  {
+  "title": "Vocabolario portatile ferrarese-italiano: forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/vocabolarioporta00nannuoft",
+  "license": "public domain",
+  "dir": "emiliano/caccia-nannini-eml"
+ },
+ {
+  "title": "Piccolo dizionario parmigiano-italiano ad uso delle scuole e delle famiglie: forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/piccolodizionar00parigoog",
+  "license": "public domain",
+  "dir": "emiliano/caccia-pariset-eml"
+ },
+ {
   "title": "Peschieri, Dizionario parmigiano-italiano (1836): forms of basic Italian concepts (eml)",
   "url": "https://archive.org/details/dizionarioparmi00pescgoog/page/n359/mode/1up",
   "license": "public domain",
   "dir": "emiliano/caccia-peschieri-eml"
+ },
+ {
+  "title": "Vocabolario compendiato tascabile del dialetto bolognese: forms of basic Italian concepts (eml)",
+  "url": "https://archive.org/details/vocabolariocomp00tonigoog",
+  "license": "public domain",
+  "dir": "emiliano/caccia-toni-eml"
  },
  {
   "title": "Vocabolario reggiano-italiano (1832): forms of basic Italian concepts (eml)",
@@ -688,6 +742,18 @@
   "url": "https://navigais-web.pd.istc.cnr.it/?map=1207&point=748",
   "license": "permission of the holder",
   "dir": "griko/caccia-ais-grk"
+ },
+ {
+  "title": "Vocabolario griko-italiano (from S. Tommasi, Katalisti o kosmo, Ghetonia 1996), on Ciuri ce Pedi: forms of basic Italian concepts (grk)",
+  "url": "http://www.ciuricepedi.it/vocabolario-griko-italiano/",
+  "license": "CC BY-NC 4.0",
+  "dir": "griko/caccia-ciuricepedi-grk"
+ },
+ {
+  "title": "Wiktionnaire, Catégorie:griko (1363 entries): forms of basic Italian concepts (grk)",
+  "url": "https://fr.wiktionary.org/wiki/l%C3%ACmini",
+  "license": "CC BY-SA 4.0",
+  "dir": "griko/caccia-fr-wiktionary-grk"
  },
  {
   "title": "LFSAG (Univ. Torino), Griko of Calimera answering the ALI questionnaire: forms of basic Italian concepts (grk)",
@@ -1014,10 +1080,22 @@
   "dir": "lombardo/caccia-gagliardi-lmo-east"
  },
  {
+  "title": "Vocabolario pavese-italiano ed italiano-pavese: forms of basic Italian concepts (lmo)",
+  "url": "https://archive.org/details/vocabolario-pavese-italiano-ed-italiano",
+  "license": "public domain",
+  "dir": "lombardo/caccia-gambini-lmo"
+ },
+ {
   "title": "Melchiori, Vocabolario bresciano-italiano, vol. (2 parts): forms of basic Italian concepts (lmo_east)",
   "url": "https://archive.org/details/vocabolariobresc01melc/page/n153/mode/1up",
   "license": "public domain",
   "dir": "lombardo/caccia-melchiori-lmo-east"
+ },
+ {
+  "title": "Vocabolario dei dialetti della città e diocesi di Como: forms of basic Italian concepts (lmo)",
+  "url": "https://archive.org/details/vocabolariodeid00montgoog",
+  "license": "public domain",
+  "dir": "lombardo/caccia-monti-lmo"
  },
  {
   "title": "Rosa, Dialetti, costumi e tradizioni nelle provincie di Bergamo e di Brescia (1870): forms of basic Italian concepts (lmo_east)",
@@ -1512,6 +1590,12 @@
   "dir": "piemontese/caccia-sant-albino-pms"
  },
  {
+  "title": "Dizionario piemontese, italiano, latino e francese: forms of basic Italian concepts (pms)",
+  "url": "https://archive.org/details/dizionariopiemo00zallgoog",
+  "license": "public domain",
+  "dir": "piemontese/caccia-zalli-pms"
+ },
+ {
   "title": "Corso elementare di Piemontese, Glossario minimo and Gramàtica piemontèisa (pms.wikisource)",
   "url": "https://pms.wikisource.org/wiki/Lenga_piemontèisa/Corso_elementare_di_Piemontese",
   "license": "CC BY-SA 4.0",
@@ -1698,6 +1782,12 @@
   "dir": "salentino/caccia-ais-sal"
  },
  {
+  "title": "Wiktionnaire, Catégorie:salentin (509 entries): forms of basic Italian concepts (sal)",
+  "url": "https://fr.wiktionary.org/wiki/vacca",
+  "license": "CC BY-SA 4.0",
+  "dir": "salentino/caccia-fr-wiktionary-sal"
+ },
+ {
   "title": "Gorgoni (3 parts): forms of basic Italian concepts (sal)",
   "url": "https://archive.org/details/GorgoniVocabolarioAgronomico/page/n170/mode/1up",
   "license": "public domain",
@@ -1824,10 +1914,28 @@
   "dir": "siciliano/biundi"
  },
  {
+  "title": "en.wiktionary contributors; extraction by kaikki.org (T. Ylonen), English Wiktionary, Sicilian entries (kaikki.org wiktextract JSONL) (2026): forms of basic Italian concepts (scn)",
+  "url": "https://kaikki.org/dictionary/Sicilian/",
+  "license": "CC BY-SA 4.0",
+  "dir": "siciliano/caccia-en-wiktionary-scn"
+ },
+ {
   "title": "Mortillaro, Nuovo dizionario siciliano-italiano (1876): forms of basic Italian concepts (scn)",
   "url": "https://archive.org/details/nuovodizionarios00mort/page/n668/mode/1up",
   "license": "public domain",
   "dir": "siciliano/caccia-mortillaro-scn"
+ },
+ {
+  "title": "Rosario Rocca, Dizionario siciliano-italiano (1839): forms of basic Italian concepts (scn)",
+  "url": "https://www.digitale-sammlungen.de/view/bsb10524000",
+  "license": "public domain",
+  "dir": "siciliano/caccia-rocca-scn"
+ },
+ {
+  "title": "scn.wiktionary contributors, Wikizziunariu (scn.wiktionary), dump of all main-namespace pages (entries of Sicilian and of other languages, described in Sicilian) (2026): forms of basic Italian concepts (scn)",
+  "url": "https://dumps.wikimedia.org/scnwiktionary/latest/scnwiktionary-latest-pages-articles.xml.bz2",
+  "license": "CC BY-SA 4.0",
+  "dir": "siciliano/caccia-scn-wiktionary-scn"
  },
  {
   "title": "Traina, Nuovo vocabolario siciliano-italiano (1868), it.wikisource: forms of basic Italian concepts (scn)",
@@ -1914,16 +2022,46 @@
   "dir": "veneto/caccia-ais-vec"
  },
  {
+  "title": "Vocabolario vernacolo-italiano pei distretti roveretano e trentino: forms of basic Italian concepts (vec)",
+  "url": "https://archive.org/details/vocabolariovern00azzogoog",
+  "license": "public domain",
+  "dir": "veneto/caccia-azzolini-vec"
+ },
+ {
   "title": "Boerio, Dizionario del dialetto veneziano (1867): forms of basic Italian concepts (vec)",
   "url": "https://archive.org/details/dizionariodeldi00boergoog/page/n301/mode/1up",
   "license": "public domain",
   "dir": "veneto/caccia-boerio-vec"
  },
  {
+  "title": "Vocabolario del dialetto antico vicentino (secoli XIV-XVI): forms of basic Italian concepts (vec)",
+  "url": "https://archive.org/details/vocabolariodeldi00bortuoft",
+  "license": "public domain",
+  "dir": "veneto/caccia-bortolan-vec"
+ },
+ {
+  "title": "Dizionario-vocabolario del dialetto triestino e della lingua italiana, 2nd ed.: forms of basic Italian concepts (vec)",
+  "url": "https://it.wikisource.org/wiki/Indice:Dizionario_triestino_(1890).djvu",
+  "license": "public domain",
+  "dir": "veneto/caccia-kosovitz-vec"
+ },
+ {
+  "title": "Dizionario veneziano-italiano e regole di grammatica (2 parts): forms of basic Italian concepts (vec)",
+  "url": "https://archive.org/details/NazariDizionarioVenezianoItaliano",
+  "license": "public domain",
+  "dir": "veneto/caccia-nazari-vec"
+ },
+ {
   "title": "Pajello, Dizionario vicentino-italiano e italiano-vicentino (1896): forms of basic Italian concepts (vec)",
   "url": "https://archive.org/details/dizionariovicen00pajegoog/page/n109/mode/1up",
   "license": "public domain",
   "dir": "veneto/caccia-pajello-vec"
+ },
+ {
+  "title": "Vocabolario trentino-italiano: forms of basic Italian concepts (vec)",
+  "url": "https://archive.org/details/VocabolarioTrentino",
+  "license": "public domain",
+  "dir": "veneto/caccia-ricci-vec"
  },
  {
   "title": "Sografi, Le convenienze teatrali, farsa, in Il teatro moderno applaudito, tomo I (Venezia 1799) [leaf 34]: forms of basic Italian concepts (vec)",
